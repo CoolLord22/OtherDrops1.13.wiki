@@ -1,0 +1,1 @@
+Please refer to the [OtherDrops Legacy Wiki](https://github.com/CoolLord22/OtherDropsLegacy/wiki)!

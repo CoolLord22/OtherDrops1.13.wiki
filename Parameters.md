@@ -85,5 +85,5 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 **flags:**
 > Specifies one or more binary conditions that must hold (use the square bracket format to indicate multiple flag requirements). 
 >> `**Currently supported flags**`
->>> `**IN_MOB_ARENA**` allow the drop event to occur in MobArena arenas
+>>> `**IN_MOB_ARENA**` allow the drop event to occur in MobArena arenas  
 >>> `**UNIQUE**` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.

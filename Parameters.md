@@ -37,7 +37,10 @@ On those conditions, you can also specify multiples values using brackets and co
 You can also create a negative condition by placing a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
 **tool:**  
-> The drop will trigger only if the player is using the specified tool(s)
+> The drop will trigger only if the player is using the specified tool(s).
+
+**itemrequirement:**  
+> The drop will trigger only if the player have the specified item(s) on his inventory. _(**`itemrequirement: ITEM/q#QUANTITY`**)_
 
 **world:**  
 > World(s) in which this drop can trigger. (Negative matches allowed)

@@ -7,7 +7,7 @@ A: OtherDrops 3.2.7 support all minecraft version above 1.13. For all version be
 
 Q: Does OtherDrops support items with custom names and lores?
 ---
-A: In short, yes! OtherDrops allows you to drop items with custom lores, and even specify them as tools! In order to do so, follow the following format: `ITEM_ID@~CustomName;lore line 1;line 2;line 3`<sup>[[2]](#fn2 "Footnote 2")</sup> where  
+A: In short, yes! OtherDrops allows you to drop items with custom lores, and even specify them as tools! In order to do so, follow the following format: `ITEM_ID@~CustomName;lore line 1;line 2;line 3`<sup>[[1]](#fn1 "Footnote 1")</sup> where  
   - `ITEM_ID` is the item you're specifying
   - `CustomName` is the name of the item (supports &x color codes)
   - `lore line 1`, `line 2`, and `line 3` are the lines of lore (supports &x color codes)

@@ -6,8 +6,9 @@ A "**trigger:**" (alias: **trig:**) parameter determines the means by which the 
 
 Values :
 
--- | --
+<!--StartFragment-->
 BREAK: | Triggers when a block breaks or an entity is destroyed. (This is the default action trigger and doesn't need to be specified.)
+-- | --
 LEFT_CLICK: | Triggers when you left-click a block/entity.
 RIGHT_CLICK: | Triggers when you right-click a block/entity.
 LEAF_DECAY: | Triggers when a LEAVES block decays naturally.
@@ -24,3 +25,4 @@ PLAYER_RESPAWN | Triggers when a player re-spawns
 CONSUME_ITEM | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
 BLOCK_GROW | Triggers when a block(Plants) grow a stage
 PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
+<!--EndFragment-->

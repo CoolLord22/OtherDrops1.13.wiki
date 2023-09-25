@@ -20,7 +20,7 @@ A: You can drop, and specify, certain entities with custom names. You should use
 
 Q: Can I use enchantments on my tool/dropped items?
 ---
-A: You can specify as many enchantments as you want on your items. Use the format `ITEM_ID@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomNameData`<sup>[[2]](#fn2 "Footnote 2")</sup> where  
+A: You can specify as many enchantments as you want on your items. Use the format `ITEM_ID@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomNameData`<sup>[[1]](#fn1 "Footnote 1")</sup> where  
   - `ITEM_ID` is the item you're specifying
   - `ENCHANTMENT1` and `ENCHANTMENT2` are the enchantments
   - `LEVEL` is the level of the enchantment. 

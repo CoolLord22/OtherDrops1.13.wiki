@@ -38,4 +38,41 @@ You can also create a negative condition by placing a minus symbol before. _(ex:
 
 tool:
 
-`The drop will trigger only if the player is using the specified tool(s)`
+     The drop will trigger only if the player is using the specified tool(s)
+
+world:
+
+     World(s) in which this drop can trigger. (Negative matches allowed)
+
+region:
+
+     Worldguard region(s) in which this drop can trigger. (Negative matches allowed)
+
+biome:
+
+     Biomes in which this drop can trigger. (Negative matches allowed)
+
+permissions:
+
+     The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
+     Example: > permissions: [hunter, fisher] would trigger only for players with one or both of the permissions nodes [otherdrops.custom.hunter] or [otherdrops.custom.hunter]
+
+msir:
+
+     The drop will only trigger if there is a mob spawner within the specified range. (Example: [msir: 15])
+
+msir.not:
+
+     The drop will only trigger if there is a **not** mob spawner within the specified range. (Example: [msir.not: 15])
+
+time:
+
+     The drops can only trigger during the specified time of day (DAY/NIGHT/DUSK/DAWN/DARKNESS (DARKNESS is anything except DAY)). (Negative matches allowed)
+
+weather:
+
+     The drops can only trigger during the specified weather condition(s) (RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM).
+
+lorename:
+
+     The drop can only be triggered if the player is using the specifically named item. (Ex. lorename: SuperShovel) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. lorename: "&aSuperShovel").

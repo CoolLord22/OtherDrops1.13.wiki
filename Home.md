@@ -3,7 +3,7 @@ Welcome to the OtherDrops wiki! OtherDrops is a plugin for the Minecraft Spigot 
 
 The latest download can be found on [Spigot](https://www.spigotmc.org/resources/otherdrops-updated.51793/).
 
-[[Material and Creature Values|Creature and Material List]] - Block, item, creature and tool values
+[[Creatures List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) | [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List)] - Block, item, creature and tool values
 
 [[Color and Data Values|Data Values]] - A list of valid color or data values
 

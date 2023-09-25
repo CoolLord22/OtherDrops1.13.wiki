@@ -1,9 +1,9 @@
 # Frequently Asked Questions
 OtherDrops is an extremely complicated plugin to learn and adapt to. We hope this FAQ page will help address some of the more commonly asked questions we receive about the plugin.
 
-Q: Wich version support the last version of OtherDrops?
+Q: Wich version is supported by OtherDrops?
 ---
-A: OtherDrops 3.2.7 support all minecraft version above 1.13.
+A: OtherDrops 3.2.7 support all minecraft version above 1.13. For all version before the 1.13 you should use the legacy build.
 
 Q: Does OtherDrops support items with custom names and lores?
 ---

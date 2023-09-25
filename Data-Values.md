@@ -58,6 +58,12 @@ The data values you are allowed to use depends on which block you are tying the 
 * VERY_TALL
 * RIPE
 
+## SWEET_BEERY_BUSH
+* **`SWEET_BERRY_BUSH@0`** determine stage 0 of the bush
+* **`SWEET_BERRY_BUSH@2`** determine stage 1 of the bush
+* **`SWEET_BERRY_BUSH@2`** determine stage 2 of the bush
+* **`SWEET_BERRY_BUSH@3`** determine stage 3 of the bush
+
 ## STEP and DOUBLE_STEP
 * STONE
 * SANDSTONE
@@ -74,4 +80,4 @@ The data values you are allowed to use depends on which block you are tying the 
 Just use the number of the map required.  Map number is shown in the name (eg. Map #9).
 
 ## CREATURES
-* Refer to the [[Creature|Creatures]] Page
+* Refer to [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures)

@@ -1,9 +1,7 @@
 # ![OtherDrops](https://i.imgur.com/Ep0hdRz.png)
 Welcome to the OtherDrops wiki! OtherDrops is a plugin for the Minecraft Spigot API that lets you change what mobs and blocks drop when they die or are broken. It is very flexible, but out of the box does nothing. Please read the rest of this page to understand how to configure OtherDrops to do what you want.
 
-The latest download can be found on [Spigot].(https://www.spigotmc.org/resources/otherdrops-updated.51793/)
-
-Config Examples and Ideas (Coming soon) - Ideas and Ways to achieve specific functionality 
+The latest download can be found on [Spigot](https://www.spigotmc.org/resources/otherdrops-updated.51793/).
 
 [[Material and Creature Values|Creature and Material List]] - Block, item, creature and tool values
 

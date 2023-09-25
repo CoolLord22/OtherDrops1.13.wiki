@@ -86,7 +86,4 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > If the action is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**UP/DOWN/NORTH/SOUTH/WEST/EAST**). (Negative matches allowed)
 
 **flags:**
-> Specifies one or more binary conditions that must hold (use the square bracket format to indicate multiple flag requirements). 
->> `Currently supported flags`
->>> `IN_MOB_ARENA` allow the drop event to occur in MobArena arenas  
->>> `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
+> `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.

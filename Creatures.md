@@ -15,13 +15,21 @@ To reduce the overall length of this Wiki page, it has been sectioned off into s
 
 This list provides all of the possible creatures you can use. 
 * For an updated list of 1.13 entities, refer to the [Spigot EntityTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
+* ALLAY (to be checked)
+* AXOLOTL (to be checked)
 * BAT
+* BEE (to be checked)
 * BLAZE
+* CAMEL (to be checked)
+* CAT
 * CAVE_SPIDER
-* CHICKEN (ENTITY_CHICKEN for 1.13+)
+* ENTITY_CHICKEN
+* COD (to be checked)
 * COW
 * CREEPER
+* DOLPHIN (to be checked)
 * DONKEY
+* DROWNED (to be checked)
 * ELDER_GUARDIAN
 * ENDERMAN
 * ENDERMITE
@@ -30,9 +38,14 @@ This list provides all of the possible creatures you can use.
 * EVOKER
 * EVOKER_FANGS
 * EXPERIENCE_ORB
+* FOX (to be checked)
+* FROG  (to be checked)
 * GHAST
 * GIANT
+* GLOW_SQUID (to be checked)
+* GOAT (to be checked)
 * GUARDIAN
+* HOGLIN (to be checked)
 * HORSE
 * HUSK
 * ILLUSIONER
@@ -42,24 +55,36 @@ This list provides all of the possible creatures you can use.
 * MULE
 * MUSHROOM_COW
 * OCELOT
+* PANDA (to be checked)
 * PARROT
+* PHANTOM (to be checked)
 * PIG
-* PIG_ZOMBIE
+* PIGLIN (to be checked)
+* PIGLIN_BRUTE (to be checked)
 * POLAR_BEAR
+* PUFFERFISH (to be checked)
 * RABBIT
+* RAVAGER (to be checked)
+* SALMON (to be checked)
 * SHEEP
 * SHULKER
 * SILVERFISH
 * SKELETON
 * SKELETON_HORSE
 * SLIME
+* SNIFFER (to be checked)
 * SNOWMAN
 * SPIDER
 * SQUID
+* STRIDER (to be checked)
 * STRAY
+* TROPICAL_FISH (to be checked)
+* TURTLE (to be checked)
 * VEX
 * VILLAGER
 * VINDICATOR
+* WANDERING_TRADER (to be checked)
+* WARDEN (to be checked)
 * WITCH
 * WITHER
 * WITHER_SKELETON
@@ -67,6 +92,7 @@ This list provides all of the possible creatures you can use.
 * ZOMBIE
 * ZOMBIE_HORSE
 * ZOMBIE_VILLAGER
+* ZOMBIFIED_PIGLIN (to be checked)
 </p></details>
 
 ***

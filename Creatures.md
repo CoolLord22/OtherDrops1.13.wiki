@@ -15,21 +15,21 @@ To reduce the overall length of this Wiki page, it has been sectioned off into s
 
 This list provides all of the possible creatures you can use. 
 * For an updated list of 1.13 entities, refer to the [Spigot EntityTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
-* ALLAY (to be checked)
-* AXOLOTL (to be checked)
+* ALLAY
+* AXOLOTL
 * BAT
-* BEE (to be checked)
+* BEE
 * BLAZE
-* CAMEL (to be checked)
+* CAMEL
 * CAT
 * CAVE_SPIDER
 * ENTITY_CHICKEN
-* COD (to be checked)
+* ENTITY_COD
 * COW
 * CREEPER
-* DOLPHIN (to be checked)
+* DOLPHIN
 * DONKEY
-* DROWNED (to be checked)
+* DROWNED
 * ELDER_GUARDIAN
 * ENDERMAN
 * ENDERMITE
@@ -38,14 +38,14 @@ This list provides all of the possible creatures you can use.
 * EVOKER
 * EVOKER_FANGS
 * EXPERIENCE_ORB
-* FOX (to be checked)
-* FROG  (to be checked)
+* ENTITY_FOX
+* FROG
 * GHAST
 * GIANT
-* GLOW_SQUID (to be checked)
-* GOAT (to be checked)
+* GLOW_SQUID
+* GOAT
 * GUARDIAN
-* HOGLIN (to be checked)
+* HOGLIN
 * HORSE
 * HUSK
 * ILLUSIONER
@@ -55,36 +55,36 @@ This list provides all of the possible creatures you can use.
 * MULE
 * MUSHROOM_COW
 * OCELOT
-* PANDA (to be checked)
+* PANDA
 * PARROT
-* PHANTOM (to be checked)
+* PHANTOM
 * PIG
-* PIGLIN (to be checked)
-* PIGLIN_BRUTE (to be checked)
+* PIGLIN
+* PIGLIN_BRUTE
 * POLAR_BEAR
-* PUFFERFISH (to be checked)
+* ENTITY_PUFFERFISH
 * RABBIT
-* RAVAGER (to be checked)
-* SALMON (to be checked)
+* RAVAGER
+* ENTITY_SALMON
 * SHEEP
 * SHULKER
 * SILVERFISH
 * SKELETON
 * SKELETON_HORSE
 * SLIME
-* SNIFFER (to be checked)
+* SNIFFER
 * SNOWMAN
 * SPIDER
 * SQUID
-* STRIDER (to be checked)
+* STRIDER
 * STRAY
-* TROPICAL_FISH (to be checked)
-* TURTLE (to be checked)
+* TROPICAL_FISH
+* TURTLE
 * VEX
 * VILLAGER
 * VINDICATOR
-* WANDERING_TRADER (to be checked)
-* WARDEN (to be checked)
+* WANDERING_TRADER
+* WARDEN
 * WITCH
 * WITHER
 * WITHER_SKELETON
@@ -92,7 +92,7 @@ This list provides all of the possible creatures you can use.
 * ZOMBIE
 * ZOMBIE_HORSE
 * ZOMBIE_VILLAGER
-* ZOMBIFIED_PIGLIN (to be checked)
+* ZOMBIFIED_PIGLIN
 </p></details>
 
 ***

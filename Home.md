@@ -95,7 +95,7 @@ Conditions: tool, toolexcept, quantity, chance, worlds, weather, biomes, time, h
 Actions: drop, color, event, message, damagetool, damageattacker, delay, runcommands.
 
 
-For full usage details see: Configuration Parameters (Coming soon)
+For full usage details see: [Configuration Parameters](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters)
 
 # ![Core Features](https://i.imgur.com/ACRducI.png)
 

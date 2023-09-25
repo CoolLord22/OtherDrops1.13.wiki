@@ -25,6 +25,6 @@ A: You can specify as many enchantments as you want on your items. Use the forma
   - `ENCHANTMENT1` and `ENCHANTMENT2` are the enchantments
   - `LEVEL` is the level of the enchantment. 
 
-When specifying data, use the `!` character to split up new portions of your data (e.g. between different enchantments). The `#` is a separator for the enchantment and level (`ENCHANTMENT#LEVEL`). As noted on footnote 2, the custom name data comes at the end, once all other item data has been specified.
+When specifying data, use the `!` character to split up new portions of your data (e.g. between different enchantments). The `#` is a separator for the enchantment and level (`ENCHANTMENT#LEVEL`). As noted on footnote 1, the custom name data comes at the end, once all other item data has been specified.
 ***
 <a name="fn1"><sup>1</sup></a> Make sure that you specify the custom name/lore AFTER all other data has been specified.

@@ -37,8 +37,7 @@ On those conditions, you can also specify multiples values using brackets and co
 You can also create a negative condition by placing a minus symbol before. _(ex: tool: [ANY_SWORD, -STONE_SWORD])_
 
 tool:
-
-  `The drop will trigger only if the player is using the specified tool(s)`
+  The drop will trigger only if the player is using the specified tool(s)
 
 world:
 

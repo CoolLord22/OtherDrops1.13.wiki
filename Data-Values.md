@@ -76,6 +76,22 @@ The data values you are allowed to use depends on which block you are tying the 
 ## STONE_SLAB2 and DOUBLE_STONE_SLAB2
 * RED_SANDSTONE (Implemented in 3.2.6)
 
+## CAULDRON
+Actually we have 4 types of CAULDRON (**CAULDRON/WATER_CAULDRON/LAVA_CAULDRON/POWDER_SNOW_CAULDRON**)  
+To determinate which state of cauldron you need to use, use the following example :
+>    **CAULDRON**:  
+        - trigger: RIGHT_CLICK  
+          message: Empty cauldron  
+    **WATER_CAULDRON@1**:  
+        - trigger: RIGHT_CLICK  
+          message: Level 1 water  
+    **WATER_CAULDRON@2**:  
+        - trigger: RIGHT_CLICK  
+          message: Level 2 water  
+    **WATER_CAULDRON@3**:  
+        - trigger: RIGHT_CLICK  
+          message: Full water  
+
 ## MAP
 Just use the number of the map required.  Map number is shown in the name (eg. Map #9).
 

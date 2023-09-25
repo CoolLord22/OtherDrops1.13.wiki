@@ -89,4 +89,14 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
 
 **player.sneaking:**
-> `Look if the player is sneaking or not (**yes/true**).
+> Look if the player is sneaking or not (**yes/true**).
+
+**cooldown:**
+> You can limit the time between 2 trigger of a drop by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
+>> This cooldown can be applied to all player by replacing **`cooldown`** by **`globalcooldown`**  
+>>> The global and player cooldown can be used at the same time  
+>>> _(Ex: -player1 breaks it, both cooldowns are initiated
+-neither player can break for at least 30 seconds  
+-after 30sec player1 cant break, but player2 can now break, both his and server cooldowns start again  
+-neither can break for next 30  
+-after 30sec player1 can now break but 2 cant)_  

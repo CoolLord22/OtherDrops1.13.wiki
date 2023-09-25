@@ -34,7 +34,7 @@ You may specify multiples actions using square brackets _(ex: trigger: [BREAK,LE
 ## Other Conditions
 
 On those conditions, you can also specify multiples values using brackets and commas.
-You can also create a negative condition by placing a minus symbol before. _(ex: tool: [ANY_SWORD, -STONE_SWORD])_
+You can also create a negative condition by placing a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
 **tool:**  
 > The drop will trigger only if the player is using the specified tool(s)
@@ -50,13 +50,13 @@ You can also create a negative condition by placing a minus symbol before. _(ex:
 
 **permissions:**  
 > The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
-     Example: > permissions: [hunter, fisher] would trigger only for players with one or both of the permissions nodes [otherdrops.custom.hunter] or [otherdrops.custom.hunter]
+>> Example: `permissions: [hunter, fisher]` would trigger only for players with one or both of the permissions nodes `[otherdrops.custom.hunter]` or `[otherdrops.custom.hunter]`.
 
 **msir:**  
-> The drop will only trigger if there is a mob spawner within the specified range. (Example: [msir: 15])
+> The drop will only trigger if there is a mob spawner within the specified range. (Ex: [msir: 15])
 
 **msir.not:**
-> The drop will only trigger if there is a **not** mob spawner within the specified range. (Example: [msir.not: 15])
+> The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: [msir.not: 15])
 
 **time:**
 > The drops can only trigger during the specified time of day (**DAY/NIGHT/DUSK/DAWN/DARKNESS** _(DARKNESS is anything except DAY)_). (Negative matches allowed)
@@ -65,4 +65,25 @@ You can also create a negative condition by placing a minus symbol before. _(ex:
 > The drops can only trigger during the specified weather condition(s) (**RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM**).
 
 **lorename:**  
-> The drop can only be triggered if the player is using the specifically named item. (Ex. lorename: SuperShovel) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. lorename: "&aSuperShovel").
+> The drop can only be triggered if the player is using the specifically named item. (Ex. `**lorename: SuperShovel**`) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. `**lorename: "&aSuperShovel**"`).
+
+**spawnedby:**  
+> The drop can only be triggered if the mob was spawned in this fashion. (Ex: `spawnedby: SPAWN_EGG`)
+
+**height:**  
+> The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) `**<15**`, `**>64**`, `**=30**`)
+
+**lightlevel:**  
+> The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) `**<7**`, `**>7**`, `**=15**`)
+
+**attackrange:**  
+> The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) `**<4**`, `**>2**`, `**=3**`)
+
+**faces:**  
+> If the action is `**LEFT_CLICK**` or `**RIGHT_CLICK**`, this parameter restricts the trigger to a certain side of the block (UP/DOWN/NORTH/SOUTH/WEST/EAST). (Negative matches allowed)
+
+**flags:**
+> Specifies one or more binary conditions that must hold (use the square bracket format to indicate multiple flag requirements). 
+>> `**Currently supported flags**`
+>>> `**IN_MOB_ARENA**` allow the drop event to occur in MobArena arenas
+>>> `**UNIQUE**` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.

@@ -2,7 +2,8 @@ This page list all parameters which you can use in your drop file to change the 
 
 ## Triggers
 A "**trigger:**" (alias: **trig:**) parameter determines the means by which the drop event is triggered.
-  -> If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
+
+-> If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
 
 Values :
 
@@ -27,3 +28,13 @@ CONSUME_ITEM | Triggers when a player eats or drinks an item ("PLAYER" is the ob
 BLOCK_GROW | Triggers when a block(Plants) grow a stage
 PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
 <!--EndFragment-->
+
+You may specify multiples actions using square brackets _(ex: trigger: [BREAK,LEAF_DECAY])_. In this example, it will trigger if the block was detroyed or it decayed naturally.
+
+## Other Conditions
+
+On those conditions, you can also specify multiples values using brackets and commas.
+You can also create a negative condition by placing a minus symbol before. _(ex: tool: [ANY_SWORD, -STONE_SWORD])_
+
+tool:
+`The drop will trigger only if the player is using the specified tool(s)`

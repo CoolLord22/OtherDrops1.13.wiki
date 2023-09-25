@@ -7,8 +7,9 @@ A "**trigger:**" (alias: **trig:**) parameter determines the means by which the 
 Values :
 
 <!--StartFragment-->
-BREAK: | Triggers when a block breaks or an entity is destroyed. (This is the default action trigger and doesn't need to be specified.)
+ACTION | When to use this action
 -- | --
+BREAK: | Triggers when a block breaks or an entity is destroyed. _(This is the default action trigger and doesn't need to be specified)_
 LEFT_CLICK: | Triggers when you left-click a block/entity.
 RIGHT_CLICK: | Triggers when you right-click a block/entity.
 LEAF_DECAY: | Triggers when a LEAVES block decays naturally.

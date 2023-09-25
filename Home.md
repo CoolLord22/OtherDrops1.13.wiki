@@ -155,5 +155,3 @@ blocks, items, mobs, enchantments, potion effects, biomes, spawn reasons, tree, 
 # ![Contact Me](https://i.imgur.com/p3KBhhv.png)
 If you have a problem please create a ticket (on [GitHub](https://github.com/CoolLord22/OtherDrops/issues/new/choose)) and include the error (if there was one). 
 You can also join our [Discord](https://discord.gg/eHBxk5q) to receive support, report bugs, get informations on updates, test our beta updates and so much more.
-***
-_*from Bukkit - if it doesn't, let me know_

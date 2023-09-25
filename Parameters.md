@@ -59,10 +59,10 @@ You can also create a negative condition by placing a minus symbol before. _(ex:
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Example: [msir.not: 15])
 
 **time:**
-> The drops can only trigger during the specified time of day (DAY/NIGHT/DUSK/DAWN/DARKNESS (DARKNESS is anything except DAY)). (Negative matches allowed)
+> The drops can only trigger during the specified time of day (**DAY/NIGHT/DUSK/DAWN/DARKNESS** _(DARKNESS is anything except DAY)_). (Negative matches allowed)
 
 **weather:**
-> The drops can only trigger during the specified weather condition(s) (RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM).
+> The drops can only trigger during the specified weather condition(s) (**RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM**).
 
 **lorename:**  
 > The drop can only be triggered if the player is using the specifically named item. (Ex. lorename: SuperShovel) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. lorename: "&aSuperShovel").

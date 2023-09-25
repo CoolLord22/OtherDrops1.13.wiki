@@ -12,7 +12,7 @@ The latest download can be found on [Spigot](https://www.spigotmc.org/resources/
 
 1. Stop the server.
 2. Add the jar on the plugin folder.
-> If you already have
+   _If you already have OtherDrops installed, just replace the old jar by the new one_
 3. Start or restart the server and the configurations files will be generated or regenerated.
 5. Modify the config to your liking, and run /odr to update the config.
 6. Report bugs on [GitHub](https://github.com/CoolLord22/OtherDrops/issues/new/choose) or on [Discord](https://discord.com/invite/eHBxk5q).

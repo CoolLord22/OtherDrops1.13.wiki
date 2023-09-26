@@ -57,10 +57,10 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 >> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
 
 **msir:**  
-> The drop will only trigger if there is a mob spawner within the specified range. (Ex: [msir: 15])
+> The drop will only trigger if there is a mob spawner within the specified range. (Ex: **`msir: 15`**)
 
 **msir.not:**
-> The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: [msir.not: 15])
+> The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
 
 **time:**
 > The drops can only trigger during the specified time of day (**DAY/NIGHT/DUSK/DAWN/DARKNESS** _(DARKNESS is anything except DAY)_). (Negative matches allowed)
@@ -109,16 +109,16 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > Work like vanilla fortune if defined on the default section. Can be overided with specified drops for tools with fortune (**yes/true**).
 
 **damagetool:**
-> Remove the specified durability on the item.
+> Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **fixtool:**
-> Repair the specified durability on the item.
+> Repair the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **consumetool:**
-> Take the specified quantity of the tools.
+> Take the specified quantity of the tools. (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **growtool:**
-> Add the specified quantity of the tools. (Ignored if consumetool is present)
+> Add the specified quantity of the tools. Ignored if consumetool is present. (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **replacetool:**
 > Replace the tool held by the specified one.

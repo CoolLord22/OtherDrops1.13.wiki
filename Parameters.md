@@ -126,3 +126,36 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 
 **potioneffects.(victim/attacker/world/server):**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
+
+**message:**
+> Send a message to the player when the drop occur. (More details below on [Messages settings])
+
+**commands:**
+> Define a command who will be executed when the drop occur. (More details below on [Commands settings])
+
+## Messages settings
+
+### Variables
+
+> **message:** Send a message to the player who triggered the action (alias: **message.attacker:**).  
+**message.victim:** Send a message to the killed or interacted player.  
+**message.world:** Send a message to all player on the world where the event occured.  
+**message.server:** Send a message to all online players.  
+**message.radius:** Send a message to all players in the radius set in the file **`otherdrops-config.yml`**.
+
+### Supported Placeholders
+
+> **%loc.x** Display the X coordinate of the player/drop.  
+**%loc.y** Display the Y coordinate of the player/drop.  
+**%loc.z** Display the Z coordinate of the player/drop.  
+**%loc.world** Display the world of the player/drop.  
+**%date** Display the date (take the format from **`otherdrops-config.yml`**).  
+**%time** Display the time (take the format from **`otherdrops-config.yml`**).  
+**%displayname** Show the custime name of the tool or the mob.  
+**%deathmessage** Show the death message for the tool or mob used.  
+**%t** Display the name of the used tool.  
+**%q** Display the quantity of the drop.  
+**%p** Display the player who's attacking or broking the block.  
+**%v** Display the victim or the block broken.  
+
+## Commands settings

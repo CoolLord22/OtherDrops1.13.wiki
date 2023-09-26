@@ -118,7 +118,8 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > Take the specified quantity of the tools. (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **growtool:**
-> Add the specified quantity of the tools. Ignored if consumetool is present. (Random amount between 2 values can be defined with **`<1-5>`**)
+> Add the specified quantity of the tools. Ignored if consumetool is present.  
+(Random amount between 2 values can be defined with **`<1-5>`**)
 
 **replacetool:**
 > Replace the tool held by the specified one.

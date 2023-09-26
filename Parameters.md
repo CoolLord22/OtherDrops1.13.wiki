@@ -107,3 +107,21 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 
 **fortune_enhance:**
 > Work like vanilla fortune if defined on the default section. Can be overided with specified drops for tools with fortune (**yes/true**).
+
+**damagetool:**
+> Remove the specified durability on the item.
+
+**fixtool:**
+> Repair the specified durability on the item.
+
+**consumetool:**
+> Take the specified quantity of the tools.
+
+**growtool:**
+> Add the specified quantity of the tools. (Ignored if consumetool is present)
+
+**replacetool:**
+> Replace the tool held by the specified one.
+
+**potioneffects.(victim/attacker/world/server):**
+> Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**

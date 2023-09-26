@@ -27,6 +27,7 @@ PLAYER_RESPAWN | Triggers when a player re-spawns
 CONSUME_ITEM | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
 BLOCK_GROW | Triggers when a block(Plants) grow a stage
 PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
+ITEM_DROP | Triggers specified drops with some conditions
 <!--EndFragment-->
 
 You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK,LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
@@ -40,7 +41,7 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > The drop will trigger only if the player is using the specified tool(s).
 
 **itemrequirement:**  
-> The drop will trigger only if the player have the specified item(s) on his inventory. _(**`itemrequirement: ITEM/q#QUANTITY`**)_
+> The drop will trigger only if the player have the specified item(s) on his inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_
 
 **world:**  
 > World(s) in which this drop can trigger. (Negative matches allowed)
@@ -103,3 +104,6 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 -after 30sec player1 cant break, but player2 can now break, both his and server cooldowns start again  
 -neither can break for next 30  
 -after 30sec player1 can now break but 2 cant)_  
+
+**fortune_enhance:**
+> Work like vanilla fortune if defined on the default section. Can be overided with specified drops for tools with fortune (**yes/true**).

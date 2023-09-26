@@ -86,6 +86,10 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 **attackrange:**  
 > The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)
 
+**damage.(victim/attacker/world/server/radius):**  
+> Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
+Radius damage is from the **`otherdrops-config.yml`** 
+
 **faces:**  
 > If the action is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**UP/DOWN/NORTH/SOUTH/WEST/EAST**). (Negative matches allowed)
 
@@ -141,7 +145,7 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 **message.victim:** Send a message to the killed or interacted player.  
 **message.world:** Send a message to all player on the world where the event occured.  
 **message.server:** Send a message to all online players.  
-**message.radius:** Send a message to all players in the radius set in the file **`otherdrops-config.yml`**.
+**message.radius@RADIUS:** Send a message to all players in the specified radius.
 
 ### Supported Placeholders
 
@@ -159,3 +163,15 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 **%v** Display the victim or the block broken.  
 
 ## Commands settings
+
+### Variables
+
+All the variables from messages also work for Commands.
+
+> Prefix that should be added before the command.  
+* /      Force the player to execute the command and he will see the result.  
+* /!     Force the player to execute the command and the result will be showed on the console.  
+* /*     Force the player to execute the command and ignore if they have the required permission and he will see the result.  
+* /!*    Force the player to execute the command and ignore if they have the required permission and the result will be showed on the console.
+* /$     Execute the command from the console and send the result to the player.  
+* /!$    Execute the command from the console and the result will be show into it.

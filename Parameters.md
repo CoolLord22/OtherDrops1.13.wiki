@@ -202,4 +202,7 @@ Prefix | Usage
 `/$` | Execute command from console and send command feedback to the player.  
 `/!$` | Execute command from console and send command feedback to it it.
 <!--EndFragment-->
+
+***
+
 <a name="fn1"><sup>1</sup></a> Fortune enhances drop quantity for each level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)

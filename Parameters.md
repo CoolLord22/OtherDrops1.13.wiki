@@ -2,7 +2,7 @@
 Ways to restrict how a drop is triggered. Multiple values can be applied for a single condition using brackets and commas.
 Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
-### Event Trigger
+### Event Restrictions
 **`trigger:`**
 > (alias: **`trig:`**) determines the event by which the drop is triggered.
 If using a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups), the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
@@ -47,19 +47,29 @@ Trigger | Event Details
 **`itemrequirement:`**
 > The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
 
-### World Restriction
+### World Restrictions
 **`world:`**
 > World(s) in which this drop can trigger. (Negative matches allowed)
 
-### Region Restriction
 **`region:`**  
 > Worldguard region(s) in which this drop can trigger. (Negative matches allowed)
 
-### Biome Restriction
 **`biome:`**  
 > Biomes in which this drop can trigger. (Negative matches allowed)
 
-### Permission Restriction
+**`time:`**
+> The drops can only trigger during the specified time of day (**`DAY/NIGHT/DUSK/DAWN/DARKNESS`** _(`DARKNESS` is anything except DAY)_). (Negative matches allowed)
+
+**`weather:`**
+> The drops can only trigger during the specified weather condition(s) (**`RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM`**).
+
+**`height:`**  
+> The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) **`<15`**, **`>64`**, **`=30`**)
+
+**`lightlevel:`**  
+> The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
+
+### Player Restriction
 **`permissions:`**  
 > The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
 >> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
@@ -71,26 +81,12 @@ Trigger | Event Details
 **`msir.not:`**
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
 
-### Time Restriction
-**`time:`**
-> The drops can only trigger during the specified time of day (**`DAY/NIGHT/DUSK/DAWN/DARKNESS`** _(`DARKNESS` is anything except DAY)_). (Negative matches allowed)
-
-### Weather Restriction
-**`weather:`**
-> The drops can only trigger during the specified weather condition(s) (**`RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM`**).
-
 ### Occurrence Restriction
 **`placedby:`**  
 > The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
 
 **`spawnedby:`**  
 > The drop can only be triggered if the mob was spawned in this fashion. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
-
-**`height:`**  
-> The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) **`<15`**, **`>64`**, **`=30`**)
-
-**`lightlevel:`**  
-> The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
 
 **`attackrange:`**  
 > The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)

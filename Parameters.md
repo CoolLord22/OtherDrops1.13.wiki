@@ -30,7 +30,7 @@ PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
 ITEM_DROP | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
 <!--EndFragment-->
 
-You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK,LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
+You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
 
 ## Other Conditions
 
@@ -114,11 +114,11 @@ Radius damage is from the **`otherdrops-config.yml`**
 >> Using **`globalcooldown`** means the drop can only be triggered every x seconds by the entire server.
 >>> The global and player cooldowns can be used at the same time! See example posted below:
 
->>> _(-player1 triggers the drop, both cooldowns are initiated
--neither player can trigger for at least 30 seconds  
--after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
--neither player can trigger for next 30 seconds
--after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't)_  
+>>> - player1 triggers the drop, both cooldowns are initiated 
+>>> - neither player can trigger for at least 30 seconds  
+>>> - after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
+>>> - neither player can trigger for next 30 seconds
+>>> - after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't
 ```yaml
 cooldown: break@60 # allow the player to run the drop every 60 seconds
 globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
@@ -126,10 +126,10 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 ```
 
 **fortune_enhance:**
-> Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overiden on specific drops (**true/false**).
+> Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (**`true/false`**).
 
 **damagetool:**
-> Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
+> Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!
 
 **fixtool:**
 > Repair the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
@@ -142,16 +142,16 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **replacetool:**
-> Replace the tool held by the specified one.
+> Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications.
 
-**potioneffects.(victim/attacker/world/server):**
+**potioneffects.(`victim/attacker/world/server`):**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
 
 **message:**
-> Send a message to the player when the drop occur. (More details below on [Messages settings])
+> Send a message to the player when the drop occur. (More details below on [Messages settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#messages-settings))
 
 **commands:**
-> Define a command who will be executed when the drop occur. (More details below on [Commands settings])
+> Define a command who will be executed when the drop occur. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#commands-settings))
 
 ## Messages settings
 

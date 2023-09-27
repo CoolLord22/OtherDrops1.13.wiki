@@ -42,7 +42,7 @@ Trigger | Event Details
 > The drop will trigger only if the player is using the specified tool(s)<sup>[[1]](#fn1 "Footnote 1")</sup>.
 
 **`lorename:`**  
-> The drop can only be triggered if the player is using the specifically named item. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
+> The drop can only be triggered if the player is using an item with the specific name. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
 
 **`itemrequirement:`**
 > The drop will only trigger if the player has the specified item(s)<sup>[[1]](#fn1 "Footnote 1")</sup> in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.

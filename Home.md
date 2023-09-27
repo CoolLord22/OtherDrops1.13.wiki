@@ -40,7 +40,7 @@ include-files:
 #  - my_custom_file1.yml
 ```
 
-# Customised configs
+# Customized configs
 Here is an example that goes through it step-by-step:
 
 ```yaml

@@ -110,7 +110,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 -after 30sec player1 can now break but 2 cant)_  
 
 **fortune_enhance:**
-> Work like vanilla fortune if defined on the default section. Can be overided with specified drops for tools with fortune (**yes/true**).
+> Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overiden on specific drops (**true/false**).
 
 **damagetool:**
 > Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)

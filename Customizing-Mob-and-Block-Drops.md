@@ -7,13 +7,13 @@ A standard drop can be defined with:
 ```target: thing_to_drop[/quantity][/chance%]```
 
 More information about the "things to drop" can be found here (_Entity list Wiki under construction_).
-## Examples
+### Examples
 ```
   glass:       thin_glass       # glass drops thin glass
   diamond_ore: diamond/2/5%     # 5% chance of 2 diamonds from diamond_ore
   zombie:      diamond/1-3/1%   # zombie has 1% chance of dropping between 1 & 3 diamonds
 ```
-## Lists
+### Lists
 You can also use a list of items, like such:
 ```
   zombie:   [default, iron_ingot/1/10%, diamond/1/0.5%]

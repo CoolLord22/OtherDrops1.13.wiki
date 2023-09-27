@@ -2,7 +2,7 @@
 Ways to restrict how a drop is triggered. Multiple values can be applied for a single condition using brackets and commas.
 Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
-### Event Restrictions
+## Event Restrictions
 **`trigger:`**
 > (alias: **`trig:`**) determines the event by which the drop is triggered.
 If using a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups), the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
@@ -37,7 +37,7 @@ Trigger | Event Details
 
 > You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
 
-### Item Restrictions
+## Item Restrictions
 **`tool:`**
 > The drop will trigger only if the player is using the specified tool(s).
 
@@ -47,7 +47,7 @@ Trigger | Event Details
 **`itemrequirement:`**
 > The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
 
-### World Restrictions
+## World Restrictions
 **`world:`**
 > World(s) in which this drop can trigger. (Negative matches allowed)
 
@@ -69,7 +69,7 @@ Trigger | Event Details
 **`lightlevel:`**  
 > The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
 
-### Player Restriction
+## Player Restriction
 **`permissions:`**  
 > The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
 >> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
@@ -77,14 +77,14 @@ Trigger | Event Details
 **`player.sneaking:`**
 > Look if the player is sneaking or not (accepted values: **`true/false`**).
 
-### Mob Spawner Range Restriction
+## Mob Spawner Range Restriction
 **`msir:`**  
 > The drop will only trigger if there is a mob spawner within the specified range. (Ex: **`msir: 15`**)
 
 **`msir.not:`**
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
 
-### Occurrence Restriction
+## Occurrence Restriction
 **`placedby:`**  
 > The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
 
@@ -97,7 +97,7 @@ Trigger | Event Details
 **`faces:`**  
 > If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
-### Miscellaneous Flag Restrictions
+## Miscellaneous Flag Restrictions
 **`flags:`**
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
 
@@ -107,7 +107,7 @@ Trigger | Event Details
 
 > `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
 
-### Cooldown Restrictions
+## Cooldown Restrictions
   - **`globalcooldown:`**
   - **`cooldown:`**
   - **`cooldownmessage:`**

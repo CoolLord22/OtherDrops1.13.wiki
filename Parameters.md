@@ -155,11 +155,14 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 
 ### Variables
 
-> **message:** Send a message to the player who triggered the action (alias: **message.attacker:**).  
-**message.victim:** Send a message to the killed or interacted player.  
-**message.world:** Send a message to all player on the world where the event occured.  
-**message.server:** Send a message to all online players.  
-**message.radius@RADIUS:** Send a message to all players in the specified radius.
+<!--StartFragment-->
+-- | --
+**`message`** | Send a message to the player who triggered the action (alias: **`message.attacker`**).  
+**`message.victim`** | Send a message to the killed or interacted player.  
+**`message.world`** | Send a message to all player on the world where the event occured.  
+**`message.server`** | Send a message to all online players.  
+**`message.radius@RADIUS`** | Send a message to all players in the specified radius.
+<!--EndFragment-->
 
 ### Supported Placeholders
 

@@ -124,7 +124,7 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 Radius damage is from the **`otherdrops-config.yml`** 
 
 **`fortune_enhance:`**
-> Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (**`true/false`**).
+> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote[^1] for how fortune impacts the drop.
 
 **`damagetool:`**
 > Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!
@@ -202,3 +202,5 @@ Prefix | Usage
 `/$` | Execute command from console and send command feedback to the player.  
 `/!$` | Execute command from console and send command feedback to it it.
 <!--EndFragment-->
+[^1]: Fortune enhances drop quantity for each level.
+![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)

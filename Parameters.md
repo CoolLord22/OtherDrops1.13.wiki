@@ -123,7 +123,7 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
 Radius damage is from the **`otherdrops-config.yml`** 
 
-**`fortune_enhance:`
+**`fortune_enhance:`**
 > Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote<sup>[[1]](#fn1 "Footnote 1")</sup> for how fortune impacts the drop.
 
 **`damagetool:`**
@@ -140,7 +140,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **`replacetool:`**
-> Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications.
+> Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications. See [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for more info.
 
 **`potioneffects.(`victim/attacker/world/server`):`**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**

@@ -146,23 +146,23 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
 
 **message:**
-> Send a message to the player when the drop occur. (More details below on [Messages settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#messages-settings))
+> Send a message to the player when the drop occur. (More details below on [Messages settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#message-action))
 
 **commands:**
-> Define a command which will be executed when the drop occurs. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#commands-settings))
+> Define a command which will be executed when the drop occurs. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#command-action))
 
-## Messages settings
+## Message Action
 
 ### Variables
 
 <!--StartFragment-->
 Action | Usage
 -- | --
-**`message`** | Send a message to the player who triggered the action (alias: **`message.attacker`**).  
-**`message.victim`** | Send a message to the killed or interacted player.  
-**`message.world`** | Send a message to all player in the world where the event occurred.  
-**`message.server`** | Send a message to all online players.  
-**`message.radius@RADIUS`** | Send a message to all players in the specified radius.
+**`message:`** | Send a message to the player who triggered the action (alias: **`message.attacker:`**).  
+**`message.victim:`** | Send a message to the killed or interacted player.  
+**`message.world:`** | Send a message to all player in the world where the event occurred.  
+**`message.server:`** | Send a message to all online players.  
+**`message.radius@RADIUS:`** | Send a message to all players in the specified radius.
 <!--EndFragment-->
 
 ### Supported Placeholders
@@ -184,16 +184,20 @@ Placeholder | Usage
 **`%v`** | Display the victim or the block broken.  
 <!--EndFragment-->
 
-## Commands settings
+## Command Action
 
 ### Variables
 
 All the variables from messages also work for Commands.
 
+<!--StartFragment-->
+Prefix | Usage
+-- | --
 > Prefix that should be added before the command.  
-* /      Force the player to execute the command and he will see the result.  
-* /!     Force the player to execute the command and the result will be showed on the console.  
-* /*     Force the player to execute the command and ignore if they have the required permission and he will see the result.  
-* /!*    Force the player to execute the command and ignore if they have the required permission and the result will be showed on the console.
-* /$     Execute the command from the console and send the result to the player.  
-* /!$    Execute the command from the console and the result will be show into it.
+`/` | Force the player to execute the command and he will see the result.  
+`/!` | Force the player to execute the command and the result will be showed on the console.  
+`/*` | Force the player to execute the command and ignore if they have the required permission and he will see the result.  
+`/!*` | Force the player to execute the command and ignore if they have the required permission and the result will be showed on the console.
+`/$` | Execute the command from the console and send the result to the player.  
+`/!$` | Execute the command from the console and the result will be show into it.
+<!--EndFragment-->

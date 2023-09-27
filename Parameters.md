@@ -149,16 +149,18 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > Send a message to the player when the drop occur. (More details below on [Messages settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#messages-settings))
 
 **commands:**
-> Define a command who will be executed when the drop occur. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#commands-settings))
+> Define a command which will be executed when the drop occurs. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#commands-settings))
 
 ## Messages settings
 
 ### Variables
 
 <!--StartFragment-->
+Action | Usage
+-- | --
 **`message`** | Send a message to the player who triggered the action (alias: **`message.attacker`**).  
 **`message.victim`** | Send a message to the killed or interacted player.  
-**`message.world`** | Send a message to all player on the world where the event occured.  
+**`message.world`** | Send a message to all player in the world where the event occurred.  
 **`message.server`** | Send a message to all online players.  
 **`message.radius@RADIUS`** | Send a message to all players in the specified radius.
 <!--EndFragment-->
@@ -166,7 +168,7 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 ### Supported Placeholders
 
 <!--StartFragment-->
-Variable | Usage
+Placeholder | Usage
 -- | --
 **`%loc.x`** | Display the X coordinate of the player/drop.  
 **`%loc.y`** | Display the Y coordinate of the player/drop.  

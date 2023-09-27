@@ -6,7 +6,7 @@ A standard drop can be defined with:
 
 ```target: thing_to_drop[/quantity][/chance%]```
 
-More information about the "things to drop" can be found here (_Entity list Wiki under construction_).
+More information about the "thing to drop" can be found here (_Entity list Wiki under construction_).
 ### Examples
 ```
   glass:       thin_glass       # glass drops thin glass
@@ -40,7 +40,7 @@ Using the longer format allows you to add new parameters such as conditions(time
     chance: 8%
     time: day
 ```
-## Adding messages
+### Adding messages
 ```
   ghast:
   - drop: diamond/1-4

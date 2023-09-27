@@ -156,7 +156,6 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 ### Variables
 
 <!--StartFragment-->
--- | --
 **`message`** | Send a message to the player who triggered the action (alias: **`message.attacker`**).  
 **`message.victim`** | Send a message to the killed or interacted player.  
 **`message.world`** | Send a message to all player on the world where the event occured.  

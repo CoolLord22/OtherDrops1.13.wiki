@@ -38,7 +38,7 @@ Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [AN
 > The drop will trigger only if the player is using the specified tool(s).
 
 **`itemrequirement:`**
-> The drop will trigger only if the player have the specified item(s) on his inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently removed from the player's inventory. Can be set to 0 to not remove the item, but still require it in the inventory!
+> The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
 
 **`world:`**
 > World(s) in which this drop can trigger. (Negative matches allowed)

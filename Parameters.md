@@ -10,7 +10,7 @@ If using a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-G
 <summary>List of all valid triggers</summary>
 
 <!--StartFragment-->
-ACTION | When to use this action
+Trigger | Event Details
 -- | --
 `BREAK` | Triggers when a block breaks or an entity is destroyed. _(This is the default action trigger and doesn't need to be specified)_
 `LEFT_CLICK` | Triggers when you left-click a block/entity.

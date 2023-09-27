@@ -105,15 +105,25 @@ Radius damage is from the **`otherdrops-config.yml`**
 **player.sneaking:**
 > Look if the player is sneaking or not (**yes/true**).
 
-**cooldown:**
-> You can limit the time between 2 trigger of a drop by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
->> This cooldown can be applied to all player by replacing **`cooldown`** by **`globalcooldown`**  
->>> The global and player cooldown can be used at the same time  
->>> _(Ex: -player1 breaks it, both cooldowns are initiated
--neither player can break for at least 30 seconds  
--after 30sec player1 cant break, but player2 can now break, both his and server cooldowns start again  
--neither can break for next 30  
--after 30sec player1 can now break but 2 cant)_  
+**Cooldowns:**
+  - **`globalcooldown:`**
+  - **`cooldown:`**
+  - **`cooldownmessage:`**
+
+> Limit how often a drop can be triggered by the player by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
+>> Using **`globalcooldown`** means the drop can only be triggered every x seconds by the entire server.
+>>> The global and player cooldowns can be used at the same time! See example posted below:
+
+>>> _(-player1 triggers the drop, both cooldowns are initiated
+-neither player can trigger for at least 30 seconds  
+-after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
+-neither player can trigger for next 30 seconds
+-after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't)_  
+```yaml
+cooldown: break@60 # allow the player to run the drop every 60 seconds
+globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
+cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
+```
 
 **fortune_enhance:**
 > Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overiden on specific drops (**true/false**).

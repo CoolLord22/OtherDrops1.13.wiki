@@ -29,7 +29,7 @@ Note that the square brackets `[]` mean "drop this AND this AND this" so there's
 You don't need to specify `default` in this instance because if neither of the items drops then it falls back to the default drop. More details about multiple drops can be found here (_Drops Wiki under construction_).
 
 # Long format
-Using the longer format allows you to add new parameters such as conditions(time, biome, world, permissions, etc) and actions(messages, damage, consumetool, etc). Writing the grass example from above in a long format you could say drop brown mushrooms at night only and red mushrooms during the day.
+Using the longer format allows you to add new [parameters](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters) such as conditions (time, biome, world, permissions, etc) and actions (messages, damage, consumetool, etc). Writing the grass example from above in a long format you could say drop brown mushrooms at night only and red mushrooms during the day.
 ```
   grass:
   - drop: brown_mushroom/1

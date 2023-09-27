@@ -7,7 +7,7 @@ A standard drop can be defined with:
 ```target: thing_to_drop[/quantity][/chance%]```
 
 More information about the "things to drop" can be found here (_Entity list Wiki under construction_).
-## Examples:
+## Examples
 ```
   glass:       thin_glass       # glass drops thin glass
   diamond_ore: diamond/2/5%     # 5% chance of 2 diamonds from diamond_ore

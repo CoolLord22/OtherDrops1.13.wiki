@@ -78,8 +78,9 @@ The data values you are allowed to use depends on which block you are tying the 
 
 ## CAULDRON
 Actually we have 4 types of CAULDRON (**CAULDRON/WATER_CAULDRON/LAVA_CAULDRON/POWDER_SNOW_CAULDRON**)  
-To determinate which state of cauldron you need to use, use the following example :
->    **CAULDRON**:  
+To determinate which state of cauldron you need to use, use the following example:
+```yaml
+    **CAULDRON**:  
         - trigger: RIGHT_CLICK  
           message: Empty cauldron  
     **WATER_CAULDRON@1**:  
@@ -91,6 +92,7 @@ To determinate which state of cauldron you need to use, use the following exampl
     **WATER_CAULDRON@3**:  
         - trigger: RIGHT_CLICK  
           message: Full water  
+```
 
 ## MAP
 Just use the number of the map required.  Map number is shown in the name (eg. Map #9).

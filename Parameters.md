@@ -69,7 +69,7 @@ Trigger | Event Details
 **`lightlevel:`**  
 > The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
 
-## Player Restriction
+## Player Restrictions
 **`permissions:`**  
 > The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
 >> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
@@ -77,12 +77,32 @@ Trigger | Event Details
 **`player.sneaking:`**
 > Look if the player is sneaking or not (accepted values: **`true/false`**).
 
-## Mob Spawner Range Restriction
+## Mob Spawner Restrictions
 **`msir:`**  
 > The drop will only trigger if there is a mob spawner within the specified range. (Ex: **`msir: 15`**)
 
 **`msir.not:`**
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
+
+## Cooldown Restriction
+  - **`globalcooldown:`**
+  - **`cooldown:`**
+  - **`cooldownmessage:`**
+
+> Limit how often a drop can be triggered by the player by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
+>> Using **`globalcooldown`** means the drop can only be triggered every x seconds by the entire server.
+>>> The global and player cooldowns can be used at the same time! See example posted below:
+
+>>> - player1 triggers the drop, both cooldowns are initiated 
+>>> - neither player can trigger for at least 30 seconds  
+>>> - after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
+>>> - neither player can trigger for next 30 seconds
+>>> - after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't
+```yaml
+cooldown: break@60 # allow the player to run the drop every 60 seconds
+globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
+cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
+```
 
 ## Miscellaneous Restrictions
 **`placedby:`**  
@@ -106,25 +126,7 @@ Trigger | Event Details
 
 > `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
 
-## Cooldown Restrictions
-  - **`globalcooldown:`**
-  - **`cooldown:`**
-  - **`cooldownmessage:`**
 
-> Limit how often a drop can be triggered by the player by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
->> Using **`globalcooldown`** means the drop can only be triggered every x seconds by the entire server.
->>> The global and player cooldowns can be used at the same time! See example posted below:
-
->>> - player1 triggers the drop, both cooldowns are initiated 
->>> - neither player can trigger for at least 30 seconds  
->>> - after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
->>> - neither player can trigger for next 30 seconds
->>> - after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't
-```yaml
-cooldown: break@60 # allow the player to run the drop every 60 seconds
-globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
-cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
-```
 # Drop Actions
 Events that can be added onto a drop to enhance it.
 

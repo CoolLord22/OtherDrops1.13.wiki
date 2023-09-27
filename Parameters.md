@@ -142,7 +142,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 **`replacetool:`**
 > Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications. See [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for more info.
 
-**`potioneffects.(`victim/attacker/world/server`):`**
+**`potioneffects.`(`victim/attacker/world/server`)`:`**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
 
 **`message:`**

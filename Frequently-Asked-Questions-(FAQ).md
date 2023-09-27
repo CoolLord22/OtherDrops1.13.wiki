@@ -17,6 +17,7 @@ Q: Can I use custom mobs as drops and targets?
 A: You can drop, and specify, certain entities with custom names. You should use the format `ENTITY_TYPE@~CustomName`<sup>[[1]](#fn1 "Footnote 1")</sup> where  
   - `ENTITY_TYPE` is the entity you're specifying
   - `CustomName` is the name of the mob (supports &x color codes)
+
 See the [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) page for more entity specific data.
 
 Q: Can I use enchantments on my tool/dropped items?

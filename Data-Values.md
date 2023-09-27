@@ -77,19 +77,19 @@ The data values you are allowed to use depends on which block you are tying the 
 * RED_SANDSTONE (Implemented in 3.2.6)
 
 ## CAULDRON
-Actually we have 4 types of CAULDRON (**CAULDRON/WATER_CAULDRON/LAVA_CAULDRON/POWDER_SNOW_CAULDRON**)  
-To determinate which state of cauldron you need to use, use the following example:
+There are 4 types of CAULDRONs (**`CAULDRON/WATER_CAULDRON/LAVA_CAULDRON/POWDER_SNOW_CAULDRON`**)  
+To determine which state of cauldron you need to use, follow the given example:
 ```yaml
-    **CAULDRON**:  
+    CAULDRON:  
         - trigger: RIGHT_CLICK  
           message: Empty cauldron  
-    **WATER_CAULDRON@1**:  
+    WATER_CAULDRON@1:  
         - trigger: RIGHT_CLICK  
           message: Level 1 water  
-    **WATER_CAULDRON@2**:  
+    WATER_CAULDRON@2:  
         - trigger: RIGHT_CLICK  
           message: Level 2 water  
-    **WATER_CAULDRON@3**:  
+    WATER_CAULDRON@3:  
         - trigger: RIGHT_CLICK  
           message: Full water  
 ```

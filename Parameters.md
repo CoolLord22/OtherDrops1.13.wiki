@@ -27,7 +27,7 @@ PLAYER_RESPAWN | Triggers when a player re-spawns
 CONSUME_ITEM | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
 BLOCK_GROW | Triggers when a block(Plants) grow a stage
 PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
-ITEM_DROP | Triggers when a player drops an item
+ITEM_DROP | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
 <!--EndFragment-->
 
 You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK,LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.

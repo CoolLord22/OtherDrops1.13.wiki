@@ -1,7 +1,7 @@
 # Where do I put the configs?
 Before we get into the examples you need to know where they go. Any of these entries can be placed at the bottom of the "otherdrops-drops.yml" file.
 
-## Simple Drop
+# Simple Drop
 A standard drop can be defined with:
 
 ```target: thing_to_drop[/quantity][/chance%]```
@@ -28,7 +28,7 @@ Note that the square brackets `[]` mean "drop this AND this AND this" so there's
 ```
 You don't need to specify `default` in this instance because if neither of the items drops then it falls back to the default drop. More details about multiple drops can be found here (_Drops Wiki under construction_).
 
-## Long format
+# Long format
 Using the longer format allows you to add new parameters such as conditions(time, biome, world, permissions, etc) and actions(messages, damage, consumetool, etc). Writing the grass example from above in a long format you could say drop brown mushrooms at night only and red mushrooms during the day.
 ```
   grass:

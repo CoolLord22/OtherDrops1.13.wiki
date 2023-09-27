@@ -217,6 +217,6 @@ Prefix | Usage
 Example:
 ```/!$case givekey %p premium 1```
 ***
-<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. `ITEM_MATERIAL@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomName;lore line1;lore line2` See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for usage info.
+<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. `ITEM_MATERIAL@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomName;lore line1;lore line2` See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for more info.
 
 <a name="fn2"><sup>2</sup></a> Fortune enchant enhances drop quantities for each increasing level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)

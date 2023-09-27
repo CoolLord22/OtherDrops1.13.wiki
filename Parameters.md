@@ -91,12 +91,15 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 Radius damage is from the **`otherdrops-config.yml`** 
 
 **faces:**  
-> If the action is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**UP/DOWN/NORTH/SOUTH/WEST/EAST**). (Negative matches allowed)
+> If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
 **flags:**
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
+
 > `WORLDGUARD_BUILD_PERMISSION` prevents the drop from occurring if the player fails WorldGuard build permissions.
+
 > `TOWNY_BUILD_PERMISSION` prevents the drop from occurring if the player fails Towny build permissions.
+
 > `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
 
 **player.sneaking:**

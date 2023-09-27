@@ -86,10 +86,10 @@ Trigger | Event Details
 
 ## Miscellaneous Restrictions
 **`placedby:`**  
-> The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
+> The drop can only be triggered if the block target was either naturally occurring or placed by a player (accepted values: **`PLAYER/NATURAL`**). (Negative matches allowed)
 
 **`spawnedby:`**  
-> The drop can only be triggered if the mob was spawned in this fashion. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
+> The drop can only be triggered if the mob target was spawned by a specific reason. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts all of Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
 
 **`attackrange:`**  
 > The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)

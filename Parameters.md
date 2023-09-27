@@ -35,63 +35,63 @@ You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK
 On those conditions, you can also specify multiples values using brackets and commas.
 You can also create a negative condition by placing a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
-**tool:**  
+**`tool:`**
 > The drop will trigger only if the player is using the specified tool(s).
 
-**itemrequirement:**  
+**`itemrequirement:`**
 > The drop will trigger only if the player have the specified item(s) on his inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently removed from the player's inventory. Can be set to 0 to not remove the item, but still require it in the inventory!
 
-**world:**  
+**`world:`**
 > World(s) in which this drop can trigger. (Negative matches allowed)
 
-**region:**  
+**`region:`**  
 > Worldguard region(s) in which this drop can trigger. (Negative matches allowed)
 
-**biome:**  
+**`biome:`**  
 > Biomes in which this drop can trigger. (Negative matches allowed)
 
-**permissions:**  
+**`permissions:`**  
 > The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
 >> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
 
-**msir:**  
+**`msir:`**  
 > The drop will only trigger if there is a mob spawner within the specified range. (Ex: **`msir: 15`**)
 
-**msir.not:**
+**`msir.not:`**
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
 
-**time:**
+**`time:`**
 > The drops can only trigger during the specified time of day (**`DAY/NIGHT/DUSK/DAWN/DARKNESS`** _(`DARKNESS` is anything except DAY)_). (Negative matches allowed)
 
-**weather:**
+**`weather:`**
 > The drops can only trigger during the specified weather condition(s) (**`RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM`**).
 
-**lorename:**  
+**`lorename:`**  
 > The drop can only be triggered if the player is using the specifically named item. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
 
-**placedby:**  
+**`placedby:`**  
 > The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
 
-**spawnedby:**  
+**`spawnedby:`**  
 > The drop can only be triggered if the mob was spawned in this fashion. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
 
-**height:**  
+**`height:`**  
 > The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) **`<15`**, **`>64`**, **`=30`**)
 
-**lightlevel:**  
+**`lightlevel:`**  
 > The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
 
-**attackrange:**  
+**`attackrange:`**  
 > The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)
 
-**damage.(victim/attacker/world/server/radius):**  
+**`damage.(victim/attacker/world/server/radius):`**  
 > Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
 Radius damage is from the **`otherdrops-config.yml`** 
 
-**faces:**  
+**`faces:`**  
 > If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
-**flags:**
+**`flags:`**
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
 
 > `WORLDGUARD_BUILD_PERMISSION` prevents the drop from occurring if the player fails WorldGuard build permissions.
@@ -100,7 +100,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 
 > `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
 
-**player.sneaking:**
+**`player.sneaking:`**
 > Look if the player is sneaking or not (**yes/true**).
 
 **Cooldowns:**
@@ -123,32 +123,32 @@ globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
 cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
 ```
 
-**fortune_enhance:**
+**`fortune_enhance:`**
 > Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (**`true/false`**).
 
-**damagetool:**
+**`damagetool:`**
 > Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!
 
-**fixtool:**
+**`fixtool:`**
 > Repair the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
 
-**consumetool:**
+**`consumetool:`**
 > Take the specified quantity of the tools. (Random amount between 2 values can be defined with **`<1-5>`**)
 
-**growtool:**
+**`growtool:`**
 > Add the specified quantity of the tools. Ignored if consumetool is present.  
 (Random amount between 2 values can be defined with **`<1-5>`**)
 
-**replacetool:**
+**`replacetool:`**
 > Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications.
 
-**potioneffects.(`victim/attacker/world/server`):**
+**`potioneffects.(`victim/attacker/world/server`):`**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
 
-**message:**
+**`message:`**
 > Send a message to the player when the drop occur. (More details below on [Message Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#message-action))
 
-**commands:**
+**`commands:`**
 > Define a command which will be executed when the drop occurs. (More details below on [Command Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#command-action))
 
 ## Message Action

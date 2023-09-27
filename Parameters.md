@@ -120,6 +120,7 @@ globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
 cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
 ```
 # Drop Actions
+Events that can be added onto a drop to enhance it.
 
 **`damage.(victim/attacker/world/server/radius):`**  
 > Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  

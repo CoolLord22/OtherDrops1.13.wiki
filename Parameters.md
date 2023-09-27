@@ -30,7 +30,7 @@ Trigger | Event Details
 `CONSUME_ITEM` | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
 `BLOCK_GROW` | Triggers when a block(Plants) grow a stage
 `PROJECTILE_HIT_BLOCK` | Triggers when a projectile hits a block
-`ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
+`ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item<sup>[[1]](#fn1 "Footnote 1")</sup> is the tool)
 <!--EndFragment-->
 
 </details>
@@ -45,7 +45,7 @@ Trigger | Event Details
 > The drop can only be triggered if the player is using the specifically named item. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
 
 **`itemrequirement:`**
-> The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory. `ITEM` supports custom enchant, name, and lore specifications.
+> The drop will only trigger if the player has the specified item(s)<sup>[[1]](#fn1 "Footnote 1")</sup> in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
 
 ## World Restrictions
 **`world:`**
@@ -151,7 +151,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **`replacetool:`**
-> Replace the tool held by the specified one. 
+> Replace the tool held by the specified item<sup>[[1]](#fn1 "Footnote 1")</sup>. 
 
 **`potioneffects.`(`victim/attacker/world/server`)`:`**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
@@ -217,6 +217,6 @@ Prefix | Usage
 Example:
 ```/!$case givekey %p premium 1```
 ***
-<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for usage info.
+<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. `ITEM_MATERIAL@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomName;lore line1;lore line2` See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for usage info.
 
 <a name="fn2"><sup>2</sup></a> Fortune enchant enhances drop quantities for each increasing level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)

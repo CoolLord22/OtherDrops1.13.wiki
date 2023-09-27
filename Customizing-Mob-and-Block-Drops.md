@@ -47,5 +47,5 @@ Using the longer format allows you to add new [parameters](https://github.com/Co
     chance: 1%
     message: "That ghast seems to have swallowed a jewellery box."
 ```
-Keep in mind with a long format drop that the "item chance" - eg. `diamond/1-4/1%` - only applies to the drop. Unless you specify a "chance" parameter (as per the `chance: 1%` above), then other parameters (such as "message" above) will be at always show (ie. 100% chance).
+Keep in mind with a long format drop that the "item chance" - eg. `diamond/1-4/1%` - only applies to the item drop. Unless you specify a "chance" parameter (as per the `chance: 1%` above), then other parameters (such as "message" above) will be at always show (ie. 100% chance).
 

@@ -188,12 +188,13 @@ Placeholder | Usage
 
 ### Variables
 
-All the variables from messages also work for Commands.
+All variables from messages also work for commands.
 
+### Prefixes
+Prefix that should be added before the command. Usage: **`command: <prefix><command>`**
 <!--StartFragment-->
 Prefix | Usage
 -- | --
-> Prefix that should be added before the command.  
 `/` | Force the player to execute the command and he will see the result.  
 `/!` | Force the player to execute the command and the result will be showed on the console.  
 `/*` | Force the player to execute the command and ignore if they have the required permission and he will see the result.  

@@ -195,10 +195,10 @@ Prefix that should be added before the command. Usage: **`command: <prefix><comm
 <!--StartFragment-->
 Prefix | Usage
 -- | --
-`/` | Force the player to execute the command and he will see the result.  
-`/!` | Force the player to execute the command and the result will be showed on the console.  
-`/*` | Force the player to execute the command and ignore if they have the required permission and he will see the result.  
-`/!*` | Force the player to execute the command and ignore if they have the required permission and the result will be showed on the console.
-`/$` | Execute the command from the console and send the result to the player.  
-`/!$` | Execute the command from the console and the result will be show into it.
+`/` | Force player to execute command, and send command feedback to player.  
+`/!` | Force player to execute command, and send command feedback to console.  
+`/*` | Force player to execute command (ignores any permission requirements) and send feedback to player.  
+`/!*` | Force player to execute command (ignores any permission requirements) and send feedback to console.
+`/$` | Execute command from console and send command feedback to the player.  
+`/!$` | Execute command from console and send command feedback to it it.
 <!--EndFragment-->

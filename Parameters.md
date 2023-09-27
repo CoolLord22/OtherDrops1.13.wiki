@@ -75,7 +75,7 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 > The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
 
 **spawnedby:**  
-> The drop can only be triggered if the mob was spawned in this fashion. (Ex: **`spawnedby: SPAWN_EGG`**)
+> The drop can only be triggered if the mob was spawned in this fashion. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
 
 **height:**  
 > The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) **`<15`**, **`>64`**, **`=30`**)

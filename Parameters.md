@@ -95,6 +95,9 @@ Radius damage is from the **`otherdrops-config.yml`**
 
 **flags:**
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
+> `WORLDGUARD_BUILD_PERMISSION` prevents the drop from occurring if the player fails WorldGuard build permissions.
+> `TOWNY_BUILD_PERMISSION` prevents the drop from occurring if the player fails Towny build permissions.
+> `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
 
 **player.sneaking:**
 > Look if the player is sneaking or not (**yes/true**).

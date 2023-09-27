@@ -35,7 +35,7 @@ Trigger | Event Details
 
 </details>
 
-> You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
+> You may specify multiples triggers using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
 
 ## Item Restrictions
 **`tool:`**

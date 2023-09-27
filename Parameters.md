@@ -84,7 +84,7 @@ Trigger | Event Details
 **`msir.not:`**
 > The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
 
-## Occurrence Restriction
+## Miscellaneous Restrictions
 **`placedby:`**  
 > The drop can only be triggered if the block was spawned naturally or placed by a player (**`PLAYER/NATURAL`**). (Negative matches allowed)
 
@@ -97,7 +97,6 @@ Trigger | Event Details
 **`faces:`**  
 > If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
-## Miscellaneous Flag Restrictions
 **`flags:`**
 > `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
 

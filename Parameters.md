@@ -1,31 +1,31 @@
-This page list all parameters which you can use in your drop file to change the way drop events work.
+A list of all parameters which can be used in your drop file to change the way drop events are triggered.
 
 ## Triggers
 A "**`trigger:`**" (alias: **trig:**) parameter determines the means by which the drop event is triggered.
 
-> If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
+If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
 
 <!--StartFragment-->
 ACTION | When to use this action
 -- | --
-BREAK: | Triggers when a block breaks or an entity is destroyed. _(This is the default action trigger and doesn't need to be specified)_
-LEFT_CLICK: | Triggers when you left-click a block/entity.
-RIGHT_CLICK: | Triggers when you right-click a block/entity.
-LEAF_DECAY: | Triggers when a LEAVES block decays naturally.
-FISH_CAUGHT: | Triggers when a player catches a fish (you must specify "PLAYER" as the object)
-FISH_FAILED: | Triggers when player finishes fishing with no catch
-MOB_SPAWN: | Triggers when a mob spawns
-HIT: | Triggers when the target is hit
-BLOCK_PLACE | Triggers when a block is placed
-POWER_UP | Triggers when a block receives a redstone signal
-POWER_DOWN | Triggers when a block loses a redstone signal
-PLAYER_MOVE | Triggers when a player moves over a specified block type (Warning - Don't overuse this)
-PLAYER_JOIN | Triggers when a player joins the server
-PLAYER_RESPAWN | Triggers when a player re-spawns
-CONSUME_ITEM | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
-BLOCK_GROW | Triggers when a block(Plants) grow a stage
-PROJECTILE_HIT_BLOCK | Triggers when a projectile hits a block
-ITEM_DROP | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
+`BREAK` | Triggers when a block breaks or an entity is destroyed. _(This is the default action trigger and doesn't need to be specified)_
+`LEFT_CLICK` | Triggers when you left-click a block/entity.
+`RIGHT_CLICK` | Triggers when you right-click a block/entity.
+`LEAF_DECAY` | Triggers when a LEAVES block decays naturally.
+`FISH_CAUGHT` | Triggers when a player catches a fish (you must specify "PLAYER" as the object)
+`FISH_FAILED` | Triggers when player finishes fishing with no catch
+`MOB_SPAWN` | Triggers when a mob spawns
+`HIT` | Triggers when the target is hit
+`BLOCK_PLACE` | Triggers when a block is placed
+`POWER_UP` | Triggers when a block receives a redstone signal
+`POWER_DOWN` | Triggers when a block loses a redstone signal
+`PLAYER_MOVE` | Triggers when a player moves over a specified block type (Warning - Don't overuse this)
+`PLAYER_JOIN` | Triggers when a player joins the server
+`PLAYER_RESPAWN` | Triggers when a player re-spawns
+`CONSUME_ITEM` | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
+`BLOCK_GROW` | Triggers when a block(Plants) grow a stage
+`PROJECTILE_HIT_BLOCK` | Triggers when a projectile hits a block
+`ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
 <!--EndFragment-->
 
 You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
@@ -166,18 +166,18 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 <!--StartFragment-->
 Variable | Usage
 -- | --
-**%loc.x** | Display the X coordinate of the player/drop.  
-**%loc.y** | Display the Y coordinate of the player/drop.  
-**%loc.z** | Display the Z coordinate of the player/drop.  
-**%loc.world** | Display the world of the player/drop.  
-**%date** | Display the date (take the format from **`otherdrops-config.yml`**).  
-**%time** | Display the time (take the format from **`otherdrops-config.yml`**).  
-**%displayname** | Show the custime name of the tool or the mob.  
-**%deathmessage** | Show the death message for the tool or mob used.  
-**%t** | Display the name of the used tool.  
-**%q** | Display the quantity of the drop.  
-**%p** | Display the player who's attacking or broking the block.  
-**%v** | Display the victim or the block broken.  
+**`%loc.x`** | Display the X coordinate of the player/drop.  
+**`%loc.y`** | Display the Y coordinate of the player/drop.  
+**`%loc.z`** | Display the Z coordinate of the player/drop.  
+**`%loc.world`** | Display the world of the player/drop.  
+**`%date`** | Display the date (take the format from **`otherdrops-config.yml`**).  
+**`%time`** | Display the time (take the format from **`otherdrops-config.yml`**).  
+**`%displayname`** | Show the custime name of the tool or the mob.  
+**`%deathmessage`** | Show the death message for the tool or mob used.  
+**`%t`** | Display the name of the used tool.  
+**`%q`** | Display the quantity of the drop.  
+**`%p`** | Display the player who's attacking or broking the block.  
+**`%v`** | Display the victim or the block broken.  
 <!--EndFragment-->
 
 ## Commands settings

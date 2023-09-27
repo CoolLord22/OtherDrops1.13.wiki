@@ -11,7 +11,7 @@ The latest download can be found on [Spigot](https://www.spigotmc.org/resources/
    _If you already have OtherDrops installed, just replace the old jar by the new one_
 3. Start or restart the server and the configurations files will be generated or regenerated.
 5. Modify the config to your liking, and run /odr to update the config.
-6. Report bugs on [GitHub](https://github.com/CoolLord22/OtherDrops/issues/new/choose) or on [Discord](https://discord.com/invite/eHBxk5q).
+6. Report bugs on [GitHub](https://github.com/CoolLord22/OtherDrops1.13/issues/new/choose) or on [Discord](https://discord.com/invite/eHBxk5q).
  
 Out of the box, OtherDrops does nothing. To make it do what you want, edit the file **plugins/OtherDrops/otherdrops-drops.yml**. Example files are supplied and can be enabled simply by un-commenting them (removing the ```#```).  Additional custom configuration can be included at the bottom of the global file or you can add your own files.  Drop parameters are details further down this page.
 

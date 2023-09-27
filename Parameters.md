@@ -6,6 +6,9 @@ Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [AN
 > (alias: **`trig:`**) determines the event by which the drop is triggered.
 If using a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups), the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
 
+<details>
+<summary>List of all valid triggers</summary>
+
 <!--StartFragment-->
 ACTION | When to use this action
 -- | --
@@ -29,7 +32,9 @@ ACTION | When to use this action
 `ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item is the tool)
 <!--EndFragment-->
 
-You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
+</details>
+
+> You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
 
 **`tool:`**
 > The drop will trigger only if the player is using the specified tool(s).

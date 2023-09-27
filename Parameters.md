@@ -30,10 +30,9 @@ ACTION | When to use this action
 
 You may specify multiples actions using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
 
-## Other Conditions
-
-On those conditions, you can also specify multiples values using brackets and commas.
-You can also create a negative condition by placing a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
+## Drop Conditions
+Further ways to restrict a drop from triggering. Multiple values can be applied for a single condition using brackets and commas.
+Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
 **`tool:`**
 > The drop will trigger only if the player is using the specified tool(s).
@@ -84,10 +83,6 @@ You can also create a negative condition by placing a minus symbol before. _(Ex:
 **`attackrange:`**  
 > The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)
 
-**`damage.(victim/attacker/world/server/radius):`**  
-> Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
-Radius damage is from the **`otherdrops-config.yml`** 
-
 **`faces:`**  
 > If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
@@ -122,6 +117,11 @@ cooldown: break@60 # allow the player to run the drop every 60 seconds
 globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
 cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
 ```
+## Drop Actions
+
+**`damage.(victim/attacker/world/server/radius):`**  
+> Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
+Radius damage is from the **`otherdrops-config.yml`** 
 
 **`fortune_enhance:`**
 > Allows the drop to be affected by fortune enchant (follows vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (**`true/false`**).

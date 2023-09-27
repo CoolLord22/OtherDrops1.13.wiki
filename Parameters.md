@@ -1,4 +1,4 @@
-## Drop Conditions
+# Drop Conditions
 Ways to restrict how a drop is triggered. Multiple values can be applied for a single condition using brackets and commas.
 Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
 
@@ -114,7 +114,7 @@ cooldown: break@60 # allow the player to run the drop every 60 seconds
 globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
 cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
 ```
-## Drop Actions
+# Drop Actions
 
 **`damage.(victim/attacker/world/server/radius):`**  
 > Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  

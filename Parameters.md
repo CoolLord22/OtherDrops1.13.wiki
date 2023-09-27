@@ -146,10 +146,10 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
 
 **message:**
-> Send a message to the player when the drop occur. (More details below on [Messages settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#message-action))
+> Send a message to the player when the drop occur. (More details below on [Message Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#message-action))
 
 **commands:**
-> Define a command which will be executed when the drop occurs. (More details below on [Commands settings](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#command-action))
+> Define a command which will be executed when the drop occurs. (More details below on [Command Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#command-action))
 
 ## Message Action
 

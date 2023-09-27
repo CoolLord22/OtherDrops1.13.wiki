@@ -186,9 +186,9 @@ Placeholder | Usage
 
 ## Command Action
 
-### Variables
+### Supported Placeholders
 
-All variables from messages also work for commands.
+All placeholders from messages also work for commands.
 
 ### Prefixes
 Prefix that should be added before the command. Usage: **`command: <prefix><command>`**

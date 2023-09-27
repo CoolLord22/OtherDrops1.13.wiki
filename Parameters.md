@@ -123,8 +123,8 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
 Radius damage is from the **`otherdrops-config.yml`** 
 
-**`fortune_enhance:`**
-> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote[^1] for how fortune impacts the drop.
+**`fortune_enhance:`**[^1]
+> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote for how fortune impacts the drop.
 
 **`damagetool:`**
 > Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!

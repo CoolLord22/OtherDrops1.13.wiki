@@ -1,11 +1,9 @@
 This page list all parameters which you can use in your drop file to change the way drop events work.
 
 ## Triggers
-A "**trigger:**" (alias: **trig:**) parameter determines the means by which the drop event is triggered.
+A "**`trigger:`**" (alias: **trig:**) parameter determines the means by which the drop event is triggered.
 
--> If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
-
-Values :
+> If using a drop group, the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
 
 <!--StartFragment-->
 ACTION | When to use this action
@@ -165,18 +163,22 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 
 ### Supported Placeholders
 
-> **%loc.x** Display the X coordinate of the player/drop.  
-**%loc.y** Display the Y coordinate of the player/drop.  
-**%loc.z** Display the Z coordinate of the player/drop.  
-**%loc.world** Display the world of the player/drop.  
-**%date** Display the date (take the format from **`otherdrops-config.yml`**).  
-**%time** Display the time (take the format from **`otherdrops-config.yml`**).  
-**%displayname** Show the custime name of the tool or the mob.  
-**%deathmessage** Show the death message for the tool or mob used.  
-**%t** Display the name of the used tool.  
-**%q** Display the quantity of the drop.  
-**%p** Display the player who's attacking or broking the block.  
-**%v** Display the victim or the block broken.  
+<!--StartFragment-->
+Variable | Usage
+-- | --
+**%loc.x** | Display the X coordinate of the player/drop.  
+**%loc.y** | Display the Y coordinate of the player/drop.  
+**%loc.z** | Display the Z coordinate of the player/drop.  
+**%loc.world** | Display the world of the player/drop.  
+**%date** | Display the date (take the format from **`otherdrops-config.yml`**).  
+**%time** | Display the time (take the format from **`otherdrops-config.yml`**).  
+**%displayname** | Show the custime name of the tool or the mob.  
+**%deathmessage** | Show the death message for the tool or mob used.  
+**%t** | Display the name of the used tool.  
+**%q** | Display the quantity of the drop.  
+**%p** | Display the player who's attacking or broking the block.  
+**%v** | Display the victim or the block broken.  
+<!--EndFragment-->
 
 ## Commands settings
 

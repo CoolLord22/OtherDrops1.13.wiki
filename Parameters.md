@@ -39,13 +39,13 @@ Trigger | Event Details
 
 ## Item Restrictions
 **`tool:`**
-> The drop will trigger only if the player is using the specified tool(s).
+> The drop will trigger only if the player is using the specified tool(s)<sup>[[1]](#fn1 "Footnote 1")</sup>.
 
 **`lorename:`**  
 > The drop can only be triggered if the player is using the specifically named item. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool being that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
 
 **`itemrequirement:`**
-> The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
+> The drop will only trigger if the player has the specified item(s) in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory. `ITEM` supports custom enchant, name, and lore specifications.
 
 ## World Restrictions
 **`world:`**
@@ -135,7 +135,7 @@ Events that can be added onto a drop to enhance it.
 Radius damage is from the **`otherdrops-config.yml`** 
 
 **`fortune_enhance:`**
-> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote<sup>[[1]](#fn1 "Footnote 1")</sup> for how fortune impacts the drop.
+> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote<sup>[[2]](#fn2 "Footnote 2")</sup> for how fortune impacts the drop.
 
 **`damagetool:`**
 > Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!
@@ -151,7 +151,7 @@ Radius damage is from the **`otherdrops-config.yml`**
 (Random amount between 2 values can be defined with **`<1-5>`**)
 
 **`replacetool:`**
-> Replace the tool held by the specified one. Allows enchantment, custom name, and lore specifications. See [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for more info.
+> Replace the tool held by the specified one. 
 
 **`potioneffects.`(`victim/attacker/world/server`)`:`**
 > Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
@@ -217,5 +217,6 @@ Prefix | Usage
 Example:
 ```/!$case givekey %p premium 1```
 ***
+<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for usage info.
 
-<a name="fn1"><sup>1</sup></a> Fortune enhances drop quantity for each increasing level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)
+<a name="fn2"><sup>2</sup></a> Fortune enchant enhances drop quantities for each increasing level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)

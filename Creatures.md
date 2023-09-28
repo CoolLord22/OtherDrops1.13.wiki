@@ -102,13 +102,16 @@ This list provides all of the possible creatures you can use.
 
 The creature group can be used to refer to all of the mobs inside the group, rather than individually defining each mob. If you have any suggestions for these mob groups (this includes things you feel should be added or removed from the groups), please create a [Ticket](https://github.com/CoolLord22/OtherDrops/issues)!
 
-* `CREATURE_HOSTILE` includes Blaze, Creeper, Elder Guardian, Endermite, Evoker, Ghast, Guardian, Husk, Magma Cube, Silverfish, Skeleton, Slime, Stray, Vex, Vindicator, Witch, Wither Skeleton, Zombie, and Zombie Villager.
-* `CREATURE_FRIENDLY` includes Bat, Chicken, Cow, Mushroom Cow, Pig, Rabbit, Sheep, Squid, Donkey, Mule, Horse, Parrot, and Ocelot.
-* `CREATURE_NEUTRAL` includes Enderman, Llama, Polar Bear, Wolf, and Zombie Pigman
-* `CREATURE_ANIMAL` includes Bat, Chicken, Cow, Donkey, Mule, Mushroom Cow, Horse, Parrot, Pig, Polar Bear, Rabbit, Sheep, Squid, Ocelot, and Wolf.
-* `CREATURE_UNDEAD` includes Enderman, Husk, Skeleton, Stray, Zombie, Zombie Pigman, and Zombie Villager. 
-* `CREATURE_BUG` includes Cave Spider, Endermite, Silverfish, and Spider.
-* `CREATURE_WATER` includes Elder Guardian, Guardian, and Squid.
+* `CREATURE_HOSTILE` includes Blaze, Creeper, Elder Guardian, Ender Dragon, Endermite, Evoker, Drowned, Ghast, Giant, Guardian, Hoglin, Husk, Illusioner, Magma Cube, Phantom, Piglin Brute, Pillager, Ravager, Shulker, Silverfish, Skeleton, Slime, Stray, Vex, Vindicator, Warden, Witch, Wither, Wither Skeleton, Zoglin, Zombie and Zombie Villager.
+* `CREATURE_FRIENDLY` includes Allay, Bat, Camel, Cat, Chicken, Cod, Cow, Donkey, Fox, Frog, Horse, Mushroom Cow, Mule, Ocelot, Parrot, Pig, Pufferfish, Rabbit, Sheep, Salmon, Skeleton Horse, Sniffer, Snow Golem, Squid, Strider, Tadpole, Tropical Fish, Turtle, Villager, Wandering_Trade and Zombie Horse.
+* `CREATURE_NEUTRAL` includes Bee, Dolphin, Enderman, Goat, Iron Golem, Llama, Panda, Piglin, Polar Bear, Wolf and Zombified Piglin.
+* `CREATURE_ANIMAL` includes Axolotl, Bat, Bee, Camel, Cat, Cod, Cow, Chicken, Dolphin, Donkey, Fox, Frog, Glow Squid, Horse, Llama, Mule, Mushroom Cow, Ocelot, Panda, Parrot, Pig, Polar Bear, Pufferfish, Rabbit, Salmon, Sheep, Sniffer, Squid, Tadpole, Tropical Fish, Turtle and Wolf.
+* `CREATURE_UNDEAD` includes Drowned, Enderman, Husk, Phantom, Skeleton, Stray, Wither Skeleton, Zoglin, Zombie, Zombie Villager and Zombified Piglin. 
+* `CREATURE_BUG` includes Bee, Cave Spider, Endermite, Silverfish and Spider.
+* `CREATURE_WATER` includes Axolotl, Cod, Dolphin, Elder Guardian, Glow Squid, Guardian, Pufferfish, Salmon, Squid, Tadpole, Tropical Fish and Turtle.
+* `CREATURE_BOSS` includes Ender Dragon and Wither.
+* `CREATURE_NETHER` includes Blaze, Chicken, Enderman, Ghast, Hoglin, Magma Cube, Piglin, Piglin Brute, Skeleton, Strider, Wither Skeleton and Zombified Piglin.
+* `CREATURE_END` includes Ender Dragon, Enderman, Endermite and Shulker.
 
 You can also use the creature group synonyms as a drop. It can be prefaced with a carat (^) to force OtherDrops to spawn **every** applicable creature rather than just picking one. 
 For example, using ```^CREATURE_FRIENDLY``` would spawn all of the Friendly mobs, rather than just picking 1 mob to spawn when the ```^``` isn't specified.

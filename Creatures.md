@@ -14,7 +14,7 @@ To reduce the overall length of this Wiki page, it has been sectioned off into s
 <p>
 
 This list provides all of the possible creatures you can use. 
-* For an updated list of 1.13 entities, refer to the [Spigot EntityTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
+* For an updated list of entities, refer to the [Spigot EntityTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
 * ALLAY
 * AXOLOTL
 * BAT

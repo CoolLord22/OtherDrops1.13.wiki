@@ -31,6 +31,9 @@ Trigger | Event Details
 `BLOCK_GROW` | Triggers when a block(Plants) grow a stage
 `PROJECTILE_HIT_BLOCK` | Triggers when a projectile hits a block
 `ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item<sup>[[1]](#fn1 "Footnote 1")</sup> is the tool)
+`JOBS_LEVEL_UP` | Triggers when player levelup his job
+`JOBS_PAYMENT` | Triggers when player get money from his job
+`JOBS_EXP_GAIN` | Triggers when player get exp from his job
 <!--EndFragment-->
 
 </details>
@@ -76,6 +79,10 @@ Trigger | Event Details
 
 **`player.sneaking:`**
 > Look if the player is sneaking or not (accepted values: **`true/false`**).
+
+**`jobs:`**
+> Look if the player have a job or not (negative matches allowed).
+>> Example: **`jobs: [miner, fisher]`** would trigger only for players with one or both of the jobs **`[miner]`** or **`[fisher]`**
 
 ## Mob Spawner Restrictions
 **`msir:`**  

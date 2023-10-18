@@ -38,7 +38,7 @@ This list provides all of the possible creatures you can use.
 * EVOKER
 * EVOKER_FANGS
 * EXPERIENCE_ORB
-* ENTITY_FOX (type will be added soon)
+* ENTITY_FOX
 * FROG
 * GHAST
 * GIANT

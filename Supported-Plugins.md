@@ -1,5 +1,6 @@
 * GriefPrevention
 * Jobs
+* MythicsMobs
 * Towny
 * WildStacker
 * Worldguard

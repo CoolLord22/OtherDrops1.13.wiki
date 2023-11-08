@@ -123,6 +123,7 @@ blocks, items, mobs, enchantments, potion effects, biomes, spawn reasons, tree, 
   * Support for all major economy plugins (see Vault project page)
   * Players can gain, lose or steal money based on fixed amount or percentage
   * Compatible with "MoneyDrop" to drop physical money items.
+
 # ![Conditions](https://i.imgur.com/N1uRWTz.png)
 * Multi-world support - create separate files to handle each world
 * Add super rare drops with chance values down to 0.000000001%
@@ -137,6 +138,7 @@ blocks, items, mobs, enchantments, potion effects, biomes, spawn reasons, tree, 
 * Display custom messages (or a list of messages with one selected at random)
 * Create explosions, lightning, visual effects (including particles), sound effects
 * Run commands
+
 # ![Ideas](https://i.imgur.com/jrgCIDE.png)
 * Give leaves various chances of dropping apples, sticks, cocoa beans, saplings, etc on break and/or leaf decay.
 * Make glass, stairs, and boats reclaimable (can be tool-specific if you wish).
@@ -146,6 +148,7 @@ blocks, items, mobs, enchantments, potion effects, biomes, spawn reasons, tree, 
 * Unleash the zombie apocalypse by setting zombies to drop zombies when they die! (This can be world-specific.)
 * Make mobs that don't normally spawn naturally spawn.
 * Make mob spawning, drops, and events biome specific!
+
 # ![Contact Me](https://i.imgur.com/p3KBhhv.png)
 If you have a problem please create a ticket (on [GitHub](https://github.com/CoolLord22/OtherDrops1.13/issues/new/choose)) and include the error (if there was one). 
 You can also join our [Discord](https://discord.gg/eHBxk5q) to receive support, report bugs, get informations on updates, test our beta updates and so much more.

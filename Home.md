@@ -149,3 +149,6 @@ blocks, items, mobs, enchantments, potion effects, biomes, spawn reasons, tree, 
 # ![Contact Me](https://i.imgur.com/p3KBhhv.png)
 If you have a problem please create a ticket (on [GitHub](https://github.com/CoolLord22/OtherDrops1.13/issues/new/choose)) and include the error (if there was one). 
 You can also join our [Discord](https://discord.gg/eHBxk5q) to receive support, report bugs, get informations on updates, test our beta updates and so much more.
+
+[![](https://i.imgur.com/Q9m1B9C.png)](https://discord.com/invite/eHBxk5q) 
+[![](https://i.imgur.com/WyauNtT.png)](https://www.spigotmc.org/conversations/add?to=CoolLord22&title=OtherDrops%20Support)

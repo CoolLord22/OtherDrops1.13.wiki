@@ -200,6 +200,7 @@ Placeholder | Usage
 **`%q`** | Display the quantity of the drop.  
 **`%p`** | Display the player who's attacking or broking the block.  
 **`%v`** | Display the victim or the block broken.  
+**`%uuid`** | Display the victim entity's UUID.  
 <!--EndFragment-->
 
 ## Command Action

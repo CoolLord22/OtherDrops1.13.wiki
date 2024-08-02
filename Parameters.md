@@ -125,13 +125,17 @@ cooldownmessage: You must wait %time seconds before breaking this! # message sen
 > If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
 
 **`flags:`**
-> `UNIQUE` prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group.
-
-> `WORLDGUARD_BUILD_PERMISSION` prevents the drop from occurring if the player fails WorldGuard build permissions.
-
-> `TOWNY_BUILD_PERMISSION` prevents the drop from occurring if the player fails Towny build permissions.
-
-> `GRIEFPREVENTION_BUILD_PERMISSION` prevents the drop from occurring if the player fails GriefPrevention build permissions.
+> Different restrictions/actions for drops. Supports multiple flags in list format. Ex `flags: [UNIQUE, DROP_TO_INVENTORY]`
+> <!--StartFragment-->
+> Flag| Usage
+> -- | --
+> **`UNIQUE`** | Prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group. 
+> **`WORLDGUARD_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails WorldGuard build permissions.
+> **`TOWNY_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails Towny build permissions.
+> **`GRIEFPREVENTION_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails GriefPrevention build permissions.
+> **`IN_MOB_ARENA`** | Prevents the drop from occurring if the player is not in a MobArena.
+> **`DROP_TO_INVENTORY`** | Items from this drop are directly placed into the player's inventory
+> <!--EndFragment-->
 
 
 # Drop Actions

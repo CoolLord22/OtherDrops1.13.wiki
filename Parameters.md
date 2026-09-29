@@ -1,234 +1,155 @@
-# Drop Conditions
-Ways to restrict how a drop is triggered. Multiple values can be applied for a single condition using brackets and commas.
-Negative conditions can be made by using a minus symbol before. _(Ex: `tool: [ANY_SWORD, -STONE_SWORD]`)_
+Every drop in OtherDrops is a **drop section**: a list entry under a target (a block, mob, player, etc.) made of **parameters**. This page explains how a drop section is put together and processed, and lists every parameter with a link to its full documentation.
 
-## Event Restrictions
-**`trigger:`**
-> (alias: **`trig:`**) determines the event by which the drop is triggered.
-If using a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups), the trigger must be placed **outside** the drop group. _(This is the only parameter not allowed inside a drop group)_
+| Page                                                                                   | What it covers                                                                      |
+|----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **[Triggers](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)**             | *When* a drop section is checked (breaking, clicking, fishing, joining, etc.)       |
+| **[Conditions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)**         | *Whether* it runs (tool, world, time, permissions, cooldowns, etc.)                 |
+| **[Drop Selection](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection)** | *Which* sections run when several match (chance, weight, unique drops, drop groups) |
+| **[Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)**               | *What* happens when it runs (items, messages, commands, potion effects, etc.)       |
 
-<details>
-<summary>List of all valid triggers</summary>
-
-<!--StartFragment-->
-Trigger | Event Details
--- | --
-`BREAK` | Triggers when a block breaks or an entity is destroyed. _(This is the default action trigger and doesn't need to be specified)_
-`LEFT_CLICK` | Triggers when you left-click a block/entity.
-`RIGHT_CLICK` | Triggers when you right-click a block/entity.
-`LEAF_DECAY` | Triggers when a LEAVES block decays naturally.
-`FISH_CAUGHT` | Triggers when a player catches a fish (you must specify "PLAYER" as the object)
-`FISH_FAILED` | Triggers when player finishes fishing with no catch
-`MOB_SPAWN` | Triggers when a mob spawns
-`HIT` | Triggers when the target is hit
-`BLOCK_PLACE` | Triggers when a block is placed
-`POWER_UP` | Triggers when a block receives a redstone signal
-`POWER_DOWN` | Triggers when a block loses a redstone signal
-`PLAYER_MOVE` | Triggers when a player moves over a specified block type (Warning - Don't overuse this)
-`PLAYER_JOIN` | Triggers when a player joins the server
-`PLAYER_RESPAWN` | Triggers when a player re-spawns
-`CONSUME_ITEM` | Triggers when a player eats or drinks an item ("PLAYER" is the object; the fooditem is the tool)
-`BLOCK_GROW` | Triggers when a block(Plants) grow a stage
-`PROJECTILE_HIT_BLOCK` | Triggers when a projectile hits a block
-`ITEM_DROP` | Triggers when a player drops an item ("PLAYER" is the object; the dropped item<sup>[[1]](#fn1 "Footnote 1")</sup> is the tool)
-`JOBS_LEVEL_UP` | Triggers when player levelup his job
-`JOBS_PAYMENT` | Triggers when player get money from his job
-`JOBS_EXP_GAIN` | Triggers when player get exp from his job
-<!--EndFragment-->
-
-</details>
-
-> You may specify multiples triggers using square brackets _(ex: **`trigger: [BREAK, LEAF_DECAY]`**)_. In this example, it will trigger if the block was detroyed or it decayed naturally.
-
-## Item Restrictions
-**`tool:`**
-> The drop will trigger only if the player is using the specified tool(s)<sup>[[1]](#fn1 "Footnote 1")</sup>.
-
-**`lorename:`**  
-> The drop can only be triggered if the player is using an item with the specific name. (Ex. **`lorename: SuperShovel`**) Can be combined with a tool parameter to require a specific tool with that name. Supports colors (eg. &a, etc) but you need to surround the name in quotes (eg. **`lorename: "&aSuperShovel"`**).
-
-**`itemrequirement:`**
-> The drop will only trigger if the player has the specified item(s)<sup>[[1]](#fn1 "Footnote 1")</sup> in their inventory. _(**`itemrequirement: ITEM/q#QUANTITY`** or **`itemrequirement: ITEM/q#MIN_QT-MAX_QT`**)_ The specified quantity is subsequently **removed** from the player's inventory. Can be set to `0` to not remove the item, but still require it in the inventory.
-
-## World Restrictions
-**`world:`**
-> World(s) in which this drop can trigger. (Negative matches allowed)
-
-**`region:`**  
-> Worldguard region(s) in which this drop can trigger. (Negative matches allowed)
-
-**`biome:`**  
-> Biomes in which this drop can trigger. (Negative matches allowed)
-
-**`time:`**
-> The drops can only trigger during the specified time of day (**`DAY/NIGHT/DUSK/DAWN/DARKNESS`** _(`DARKNESS` is anything except DAY)_). (Negative matches allowed)
-
-**`weather:`**
-> The drops can only trigger during the specified weather condition(s) (**`RAIN/SNOW/THUNDER/CLEAR/CLOUD/STORM`**).
-
-**`height:`**  
-> The drop can only be triggered at the specified **y** coordinate. (Ex: (quotes are required) **`<15`**, **`>64`**, **`=30`**)
-
-**`lightlevel:`**  
-> The drop can only be triggered at the specified **light level** (0-15). (Ex: (quotes are required) **`<7`**, **`>7`**, **`=15`**)
-
-## Player Restrictions
-**`permissions:`**  
-> The drop will only trigger for players with the specified permission(s). (Negative matches allowed)
->> Example: **`permissions: [hunter, fisher]`** would trigger only for players with one or both of the permissions nodes **`[otherdrops.custom.hunter]`** or **`[otherdrops.custom.hunter]`**.
-
-**`player.sneaking:`**
-> Look if the player is sneaking or not (accepted values: **`true/false`**).
-
-**`jobs:`**
-> Look if the player have a job or not (negative matches allowed).
->> Example: **`jobs: [miner, fisher]`** would trigger only for players with one or both of the jobs **`[miner]`** or **`[fisher]`**
-
-## Mob Spawner Restrictions
-**`msir:`**  
-> The drop will only trigger if there is a mob spawner within the specified range. (Ex: **`msir: 15`**)
-
-**`msir.not:`**
-> The drop will only trigger if there is a **not** mob spawner within the specified range. (Ex: **`msir.not: 15`**)
-
-## Cooldown Restriction
-  - **`globalcooldown:`**
-  - **`cooldown:`**
-  - **`cooldownmessage:`**
-
-> Limit how often a drop can be triggered by the player by adding a cooldown _(in seconds)_ with **`cooldown: name_of_cooldown@time`** and you can send a message with the time remaining by using the **`cooldownmessage: You have to wait %time seconds!`**  
->> Using **`globalcooldown`** means the drop can only be triggered every x seconds by the entire server.
->>> The global and player cooldowns can be used at the same time! See example posted below:
-
->>> - player1 triggers the drop, both cooldowns are initiated 
->>> - neither player can trigger for at least 30 seconds  
->>> - after 30sec player1 can't trigger, but player2 can. Both his and server cooldowns start again  
->>> - neither player can trigger for next 30 seconds
->>> - after those 30 seconds (his minute is now over) player1 can now trigger, but 2 can't
+# Anatomy of a drop section
 ```yaml
-cooldown: break@60 # allow the player to run the drop every 60 seconds
-globalcooldown: serverbreak@30 # allow the server to trigger the drop every 30
-cooldownmessage: You must wait %time seconds before breaking this! # message sent for any cooldown 
+otherdrops:
+    STONE:                              # target
+        - trigger: BREAK                # trigger     (when)
+          tool: ANY_PICKAXE             # conditions  (whether)
+          world: [world, -world_nether]
+          chance: 25%                   # selection   (which)
+          drop: RAW_IRON/1-2            # actions     (what)
+          message: "&7You found some iron!"
 ```
+- The **target** is the key the list sits under. See [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List), [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) and [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) for valid targets.
+- Each **`-`** starts a new, independent drop section. A target can have as many as you like.
+- Parameters can be written in any order. Parameter names are **case-sensitive** and must be spelled exactly as documented. A misspelled parameter is silently ignored.
 
-## Miscellaneous Restrictions
-**`placedby:`**  
-> The drop can only be triggered if the block target was either naturally occurring or placed by a player (accepted values: **`PLAYER/NATURAL`**). (Negative matches allowed)
+# How a drop is processed
+When something happens in-game (a block breaks, a mob is hit, a player joins), OtherDrops:
 
-**`spawnedby:`**  
-> The drop can only be triggered if the mob target was spawned by a specific reason. (Ex: **`spawnedby: SPAWN_EGG`**) Accepts all of Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html)
+1. Finds every drop section whose **target** and **[trigger](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)** match the event.
+2. Goes through those sections **from top to bottom** and checks each one:
+   1. rolls its **`chance`**,
+   2. checks its **`tool`** and **[flags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags)**,
+   3. checks every other **[condition](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)**.
+3. Of the sections that passed, applies **[weight](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight)** and **[UNIQUE](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique)** to decide which ones actually run.
+4. Runs the chosen sections: waits for any **`delay`**, then performs the drop and its **[actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)**.
+5. Removes the vanilla drop, unless one of the chosen sections drops **`DEFAULT`** (see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults)).
 
-**`attackrange:`**  
-> The drop can only be triggered at the specified **attack range**. (Ex: (quotes are required) **`<4`**, **`>2`**, **`=3`**)
+> **Every section is checked (step 2) before any section runs (step 4).** This matters for conditions that change something while they're being checked, such as **`itemrequirement`** (removes items) and **`cooldown`** (starts the cooldown). See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
 
-**`faces:`**  
-> If the trigger is **`LEFT_CLICK`** or **`RIGHT_CLICK`**, this parameter restricts the trigger to a certain side of the block (**`UP/DOWN/NORTH/SOUTH/WEST/EAST`**). (Negative matches allowed)
+# Shared syntax
+These rules apply to most parameters. Anything that behaves differently is called out on its own page.
 
-**`flags:`**
-> Different restrictions/actions for drops. Supports multiple flags in list format. Ex `flags: [UNIQUE, DROP_TO_INVENTORY]`
-> <!--StartFragment-->
-> Flag| Usage
-> -- | --
-> **`UNIQUE`** | Prevents further drop event processing for the current object once this drop event processes successfully. This can also be used to restrict to 1 drop group. 
-> **`WORLDGUARD_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails WorldGuard build permissions.
-> **`TOWNY_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails Towny build permissions.
-> **`GRIEFPREVENTION_BUILD_PERMISSION`** | Prevents the drop from occurring if the player fails GriefPrevention build permissions.
-> **`IN_MOB_ARENA`** | Prevents the drop from occurring if the player is not in a MobArena.
-> **`DROP_TO_INVENTORY`** | Items from this drop are directly placed into the player's inventory
-> <!--EndFragment-->
+## Lists
+Most parameters accept either a single value or a list:
+```yaml
+          world: world
+          world: [world, world_nether]
+```
+A list means **any** of these values. For example, **`biome: [DESERT, BADLANDS]`** means "in a desert **or** a badlands".
 
+Different parameters on the same section must **all** pass. For example, **`biome: DESERT`** with **`time: NIGHT`** means "in a desert **and** at night".
 
-# Drop Actions
-Events that can be added onto a drop to enhance it.
+## Negation
+Put a **`-`** in front of a value to exclude it:
+```yaml
+          biome: [-DESERT, -BADLANDS]     # anywhere except deserts and badlands
+          world: [ANY, -world_the_end]    # any world except the End
+```
+A list with **only** excluded values means "anything except these". Some conditions also have a separate **`...except`** key that does the same as a **`-`** entry (Ex: **`worldexcept`**, **`permissionsexcept`**); these are listed on each condition.
 
-**`damage.(victim/attacker/world/server/radius):`**  
-> Inflict damage on the player ignoring his armor. The value is calculated in amount of half hearts.  
-Radius damage is from the **`otherdrops-config.yml`** 
+> Mixing allowed and excluded values in one list is only useful when the values can overlap, like time ranges (**`time: [DARKNESS, -DUSK]`**), regions, or permissions. For things with exactly one value, like world or biome, list either the allowed values or the excluded ones.
 
-**`fortune_enhance:`**
-> Allows the drop to be affected by fortune enchant (following vanilla behavior). Can be defined in the default section, and can be overridden on specific drops (accepted values: **`true/false`**). See footnote<sup>[[2]](#fn2 "Footnote 2")</sup> for how fortune impacts the drop.
+## Comparisons
+Number-based conditions (**`height`**, **`lightlevel`**, **`attackrange`**) accept:
 
-**`damagetool:`**
-> Remove the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**) Respects unbreaking enchant!
+| Format          | Meaning                      |
+|-----------------|------------------------------|
+| `"=10"` or `10` | exactly 10                   |
+| `"<10"`         | less than 10                 |
+| `">10"`         | greater than 10              |
+| `"5-10"`        | between 5 and 10 (inclusive) |
 
-**`fixtool:`**
-> Repair the specified durability on the item. (Random amount between 2 values can be defined with **`<1-5>`**)
+> Always put comparisons in **quotes**. Without quotes, YAML reads **`>`** as a special character and the line breaks.
 
-**`consumetool:`**
-> Take the specified quantity of the tools. (Random amount between 2 values can be defined with **`<1-5>`**)
+## Ranges
+Anything that takes an amount (quantities, delays, levels) accepts a single number or a range written as **`MIN-MAX`** (Ex: **`1-5`**). A random value in the range is picked each time.
 
-**`growtool:`**
-> Add the specified quantity of the tools. Ignored if consumetool is present.  
-(Random amount between 2 values can be defined with **`<1-5>`**)
+## Colors and variables
+Text values (messages, names, lore) support **`&`** color codes. Wrap them in quotes: **`"&aHello"`**. Many also support variables like **`%p`** (player name); see [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#supported-placeholders).
 
-**`replacetool:`**
-> Replace the tool held by the specified item<sup>[[1]](#fn1 "Footnote 1")</sup>. 
+# Defaults
+Each drops file can have a **`defaults:`** section. Its values apply to **every** drop section in that file (not to included files), unless a section sets its own value.
+```yaml
+defaults:
+    world: [world, world_nether]
+    trigger: BREAK
+    fortune_enhance: true
 
-**`potioneffects.`(`victim/attacker/world/server`)`:`**
-> Apply potion effect on the specified target. **`EFFECT_NAME@DURATION@POTION_LEVEL`**
+otherdrops:
+    STONE:
+        - drop: COBBLESTONE           # only in world / world_nether
+        - drop: GRAVEL
+          world: world_the_end        # overrides to drop gravel in the end only
+```
+Supported keys in **`defaults:`**:
 
-**`message:`**
-> Send a message to the player when the drop occur. (More details below on [Message Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#message-action))
+| Key                                                                         | See                                                                                                              |
+|-----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------|
+| `trigger`                                                                   | [Triggers](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers#default-trigger)                           |
+| `world`, `region`, `biome`, `moonphase`, `time`, `weather`                  | [Conditions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)                                       |
+| `permissions`, `permissiongroups`                                           | [Conditions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#permissions)                           |
+| `height`, `lightlevel`, `attackrange`                                       | [Conditions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#height)                                |
+| `fortune_enhance`                                                           | [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)                                             |
+| `loot_overrides_default`, `money_overrides_default`, `xp_overrides_default` | [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults) |
 
-**`commands:`**
-> Define a command which will be executed when the drop occurs. (More details below on [Command Action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#command-action))
+<!-- REVIEW (CoolLord22): "structure(s)" is also read in defaults (OtherDropsStructureCondition). Left out until revisited. -->
 
-## Message Action
+# Parameter index
 
-### Variables
+## Triggers
+| Parameter                                                               | Aliases            | Summary                                                        |
+|-------------------------------------------------------------------------|--------------------|----------------------------------------------------------------|
+| [`trigger`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers) | `triggers`, `trig` | The event(s) that check this section. Defaults to **`BREAK`**. |
 
-<!--StartFragment-->
-Action | Usage
--- | --
-**`message:`** | Send a message to the player who triggered the action (alias: **`message.attacker:`**).  
-**`message.victim:`** | Send a message to the killed or interacted player.  
-**`message.world:`** | Send a message to all player in the world where the event occurred.  
-**`message.server:`** | Send a message to all online players.  
-**`message.radius@RADIUS:`** | Send a message to all players in the specified radius.
-<!--EndFragment-->
+## Conditions
+| Parameter                                                                                             | Aliases                          | Summary                                                    |
+|-------------------------------------------------------------------------------------------------------|----------------------------------|------------------------------------------------------------|
+| [`tool`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#tool)                           | `tools`, `agent`, `agents`       | What caused the event (item, mob, projectile, damage type) |
+| [`lorename`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#lorename)                   | `displayname`                    | Tool's display name                                        |
+| [`loreline`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#loreline)                   | —                                | One line of the tool's lore                                |
+| [`itemrequirement`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#itemrequirement)     | —                                | Item(s) the player must carry (and optionally lose)        |
+| [`world`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#world)                         | `worlds`                         | World name                                                 |
+| [`region`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#region)                       | `regions`                        | WorldGuard region                                          |
+| [`biome`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#biome)                         | `biomes`                         | Biome at the drop location                                 |
+| [`hookbiome`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#hookbiome)                 | `hookbiomes`, `fishhookbiome(s)` | Biome of the fishing hook                                  |
+| [`height`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#height)                       | —                                | Y coordinate                                               |
+| [`lightlevel`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#lightlevel)               | —                                | Light level                                                |
+| [`distance`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#distance)                   | —                                | Distance from a point                                      |
+| [`faces`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#faces)                         | `face`                           | Side of the block that was clicked                         |
+| [`msir`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#msir)                           | `mobspawnerinradius`             | Mob spawner nearby (or not)                                |
+| [`time`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#time)                           | `times`                          | Time of day                                                |
+| [`weather`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#weather)                     | —                                | Weather at the drop location                               |
+| [`moonphase`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#moonphase)                 | `moon`, `moons`, `moonphases`    | Phase of the moon                                          |
+| [`permissions`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#permissions)             | `permission`                     | Custom permission                                          |
+| [`permissiongroups`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#permissiongroups)   | `permissiongroup`                | Permission group                                           |
+| [`player.sneaking`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#playersneaking)      | —                                | Player is (not) sneaking                                   |
+| [`potionrequirement`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#potionrequirement) | —                                | Active potion effects                                      |
+| [`jobs`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#jobs)                           | —                                | Jobs Reborn job and level                                  |
+| [`placedby`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#placedby)                   | —                                | Block was placed by a player or is natural                 |
+| [`spawnedby`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#spawnedby)                 | —                                | How the mob was spawned                                    |
+| [`attackrange`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#attackrange)             | —                                | Distance between attacker and victim                       |
+| [`cooldown`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown)                   | —                                | Per-player cooldown                                        |
+| [`globalcooldown`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown)             | —                                | Server-wide cooldown                                       |
+| [`flags`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags)                         | `flag`                           | Build permissions, MobArena, and other flags               |
 
-### Supported Placeholders
+## Drop selection
+| Parameter                                                                                                                                                                                           | Aliases | Summary                                 |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-----------------------------------------|
+| [`chance`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#chance)                                                                                                                 | —       | Percent chance this section runs        |
+| [`weight`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight)                                                                                                                 | —       | Pick one section from several, weighted |
+| [`flags: UNIQUE`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique)                                                                                                          | —       | Only one section runs                   |
+| [`dropgroup`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#drop-groups)                                                                                                         | —       | Group sections under shared conditions  |
+| [`drops.keep`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#content-filter) / [`drops.remove`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#content-filter) | —       | Filter which items get dropped          |
 
-<!--StartFragment-->
-Placeholder | Usage
--- | --
-**`%loc.x`** | Display the X coordinate of the player/drop.  
-**`%loc.y`** | Display the Y coordinate of the player/drop.  
-**`%loc.z`** | Display the Z coordinate of the player/drop.  
-**`%loc.world`** | Display the world of the player/drop.  
-**`%date`** | Display the date (take the format from **`otherdrops-config.yml`**).  
-**`%time`** | Display the time (take the format from **`otherdrops-config.yml`**).  
-**`%displayname`** | Show the custime name of the tool or the mob.  
-**`%deathmessage`** | Show the death message for the tool or mob used.  
-**`%t`** | Display the name of the used tool.  
-**`%q`** | Display the quantity of the drop.  
-**`%p`** | Display the player who's attacking or broking the block.  
-**`%v`** | Display the victim or the block broken.  
-**`%uuid`** | Display the victim entity's UUID.  
-<!--EndFragment-->
-
-## Command Action
-
-### Supported Placeholders
-
-All placeholders from messages also work for commands.
-
-### Prefixes
-Prefix that should be added before the command. Usage: **`command: <prefix><command>`**
-<!--StartFragment-->
-Prefix | Usage
--- | --
-`/` | Force player to execute command, and send command feedback to player.  
-`/!` | Force player to execute command, and send command feedback to console.  
-`/*` | Force player to execute command (ignores any permission requirements) and send feedback to player.  
-`/!*` | Force player to execute command (ignores any permission requirements) and send feedback to console.
-`/$` | Execute command from console and send command feedback to the player.  
-`/!$` | Execute command from console and send command feedback to it it.
-<!--EndFragment-->
-
-Example:
-```/!$case givekey %p premium 1```
-***
-<a name="fn1"><sup>1</sup></a> All items allow for enchantment, custom name, and lore line specifications. `ITEM_MATERIAL@!ENCHANTMENT1#LEVEL!ENCHANTMENT2#LEVEL!~CustomName;lore line1;lore line2` See [FAQs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)#q-can-i-use-enchantments-on-my-tooldropped-items) for more info.
-
-<a name="fn2"><sup>2</sup></a> Fortune enchant enhances drop quantities for each increasing level. ![image](https://github.com/CoolLord22/OtherDrops1.13/assets/16751239/1ead8bb8-b8c8-4129-8f25-50083ec3a284)
+## Actions
+See [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions) for **`drop`**, **`quantity`**, **`delay`**, **`message`**, **`commands`**, **`damage`**, **`potioneffect`**, **`consumetool`**, **`replacetool`**, **`replacementblock`**, **`fortune_enhance`** and more.

@@ -59,7 +59,7 @@ These require [Jobs Reborn](https://www.spigotmc.org/resources/jobs-reborn.4216/
 | **`JOBS_PAYMENT`**  | A player is paid by a job     | **[`jobs`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#jobs)** checks the job that paid the player.     |
 
 # Examples
-
+Here are some examples for different triggers and how they can be used to achieve custom behavior. 
 ## Pressure plate reward
 Stepping on a stone pressure plate gives a random reward, once per minute per player.
 ```yaml
@@ -92,7 +92,7 @@ A sword containing "&7Soulbound" as a lore line cannot be dropped.
           drop: DENY
           message: "&cSoulbound items can't be dropped!"
 ```
-<img src="2.png" width="80%"  alt="Soulbound swords"/>
+<img src="soulbound_swords.png" alt="Soulbound swords"/>
 
 ## Lucky harvest
 Fully grown wheat has a 1% chance to also give a golden carrot when broken.

@@ -1,19 +1,19 @@
 Besides normal items (see [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List) and the [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)) for the `ITEM@!ENCHANT#LEVEL!~Name;Lore` format), OtherDrops can use three kinds of "ready-made" items:
 
-Identifier | What it is | Requires
--- | -- | --
-**`OD_ITEM@<key>`** | Any item you saved in-game with **`/od saveitem`** | —
-**`NAMESPACE_ITEM@<namespace>:<key>`** | The result of a custom recipe registered by another plugin | A plugin that registers recipes with Bukkit
-**`MYTHIC_ITEM@<name>`** | An item defined in MythicMobs | [MythicMobs](https://www.spigotmc.org/resources/mythicmobs.5702/) 5.x
+| Identifier                             | What it is                                                 | Requires                                                              |
+|----------------------------------------|------------------------------------------------------------|-----------------------------------------------------------------------|
+| **`OD_ITEM@<key>`**                    | Any item you saved in-game with **`/od saveitem`**         | —                                                                     |
+| **`NAMESPACE_ITEM@<namespace>:<key>`** | The result of a custom recipe registered by another plugin | A plugin that registers recipes with Bukkit                           |
+| **`MYTHIC_ITEM@<name>`**               | An item defined in MythicMobs                              | [MythicMobs](https://www.spigotmc.org/resources/mythicmobs.5702/) 5.x |
 
 All three can be used anywhere an item is accepted:
 
-Parameter | Example
--- | --
-**`drop:`** | `drop: OD_ITEM@greatsword`
-**`tool:`** / **`toolexcept:`** | `tool: MYTHIC_ITEM@SkeletonKingSword`
-**`itemrequirement:`** | `itemrequirement: OD_ITEM@ancient_key/q#1`
-**`/od drop`** | `/odd NAMESPACE_ITEM@customrecipes:customlock`
+| Parameter                       | Example                                        |
+|---------------------------------|------------------------------------------------|
+| **`drop:`**                     | `drop: OD_ITEM@greatsword`                     |
+| **`tool:`** / **`toolexcept:`** | `tool: MYTHIC_ITEM@SkeletonKingSword`          |
+| **`itemrequirement:`**          | `itemrequirement: OD_ITEM@ancient_key/q#1`     |
+| **`/od drop`**                  | `/odd NAMESPACE_ITEM@customrecipes:customlock` |
 
 > Quantity and chance work the same as normal items: **`drop: OD_ITEM@greatsword/2/10%`**, or with the **`quantity:`** and **`chance:`** parameters.
 
@@ -56,11 +56,6 @@ When a saved item is used as a **`tool:`**, the player's item must:
 
 Durability is ignored, so a damaged sword still matches. Attribute modifiers are compared by amount, operation and slot (their internal IDs are ignored). If the saved item has no custom data at all, any item of that material matches.
 
-<!-- REVIEW (CoolLord22): two matching quirks to decide on:
-     1) ItemStackAgent.matches returns true when the player's actual tool is null (end of method falls through
-        to "return true"), so an empty hand may match a saved-item tool.
-     2) itemrequirement uses ODItem.matches, which does NOT ignore attribute modifier UUIDs like ItemStackAgent does,
-        so saved items with attributes may fail itemrequirement checks. -->
 
 # Custom recipe items (NAMESPACE_ITEM)
 If another plugin adds custom recipes through Bukkit (Ex: Mehboss's CustomRecipes), OtherDrops can drop or check for the **result** of that recipe:
@@ -82,11 +77,11 @@ Use **`MYTHIC_ITEM@<name>`**, where `<name>` is the item's internal name from yo
 ## Mythic mobs
 Use **`MYTHIC_MOB@<name>`**, where `<name>` is the mob's internal name from your MythicMobs mob config. Use **`MYTHIC_MOB@ANY`** to match every MythicMob.
 
-Used as | Result
--- | --
-Target | The drop runs for that MythicMob (when it dies, is hit, is right-clicked, etc.)
-**`tool:`** | The drop only runs if that MythicMob caused it (Ex: a player hit **by** the MythicMob)
-**`drop:`** | Spawns that MythicMob
+| Used as     | Result                                                                                 |
+|-------------|----------------------------------------------------------------------------------------|
+| Target      | The drop runs for that MythicMob (when it dies, is hit, is right-clicked, etc.)        |
+| **`tool:`** | The drop only runs if that MythicMob caused it (Ex: a player hit **by** the MythicMob) |
+| **`drop:`** | Spawns that MythicMob                                                                  |
 
 # Examples
 

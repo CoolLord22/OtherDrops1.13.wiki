@@ -91,15 +91,12 @@ itemrequirement: ITEM/q#QUANTITY/s#SLOTS
 ```
 > The whole quantity must be in **one stack**. For **`/q#3`**, a stack of 3 or more passes, but two stacks of 2 don't.
 
-> ⚠️ Items are removed while the condition is being **checked**, not when the drop runs. The item can be taken even if the section doesn't end up running, and it's already gone when later sections are checked. Read [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things) before using quantities.
+> ⚠️Items are removed while the section is being **checked**, not when it runs. **`itemrequirement`** is always checked last, so nothing is taken unless the chance roll and every other condition passed. But items are taken before any section runs, and even if a weighted or UNIQUE pick then chooses another section. Read [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things) before using quantities.
 
 > With several items in a list, the section passes if the player has **at least one** of them, and every listed item they have is removed.
 
-<!-- REVIEW (CoolLord22): documents CURRENT behaviour. ItemRequirementCheck.checkInstance:
-     (1) sets contained=true if ANY entry matches (OR), and removes every entry it finds;
-     (2) removes items during condition checking, which runs before later conditions (permission, region, time,
-         weather, world...), before weight/UNIQUE selection, and before the section runs.
-     If you change this to AND + "remove only when the drop actually runs", reword the last two notes. -->
+<!-- REVIEW (CoolLord22): still open: ItemRequirementCheck passes if ANY listed item matches (OR) and removes every
+     listed item it finds. The 3.2.7 notes described AND. Removal timing is now documented as intended. -->
 
 # Location
 
@@ -381,14 +378,11 @@ Both can be used together. For example, with **`cooldown: break@60`** and **`glo
 
 > Cooldowns only work when a player triggered the drop. They are reset by **`/od reload`** and server restarts.
 
-> A cooldown starts as soon as its check passes, even if a **later** condition then fails. See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
+> Cooldowns are checked after every other condition except **`itemrequirement`**, so a cooldown only starts once the chance roll and those conditions passed. It still starts if the section then loses a weighted or UNIQUE pick. See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
 
-<!-- REVIEW (CoolLord22): two cooldown issues:
-     (1) CooldownCheck starts the timer inside checkInstance. Conditions registered after it (itemrequirement,
-         jobs, permissions, region, time, weather, world, ...) can still fail, so the cooldown is used up without
-         the drop running. It also runs before weight/UNIQUE selection.
-     (2) Variables in cooldown names: checkInstance overwrites the "cooldown" field with the parsed value, so a
-         name like "%p_daily" is frozen to the first player. Not documented as a feature until fixed. -->
+<!-- REVIEW (CoolLord22): still open: variables in cooldown names. CooldownCheck.checkInstance overwrites the
+     "cooldown" field with the parsed value, so a name like "%p_daily" is frozen to the first player. Not documented as a
+     feature until fixed. -->
 
 # Flags
 **Aliases:** `flag`

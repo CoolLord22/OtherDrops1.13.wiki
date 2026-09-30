@@ -25,11 +25,12 @@ otherdrops:
 # How a drop is processed
 When something happens in-game (a block breaks, a mob is hit, a player joins), OtherDrops:
 
-1. Finds every drop section whose **target** and **[trigger](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)** match the event.
+1. Looks up the drop sections filed under that event's **target** and **[trigger](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)**.
 2. Goes through those sections **from top to bottom** and checks each one:
-   1. rolls its **`chance`**,
-   2. checks its **`tool`** and **[flags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags)**,
-   3. checks every other **[condition](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)**.
+   1. rolls its **`chance`** (a failed roll skips the section immediately),
+   2. re-checks the target and trigger,
+   3. checks its **`tool`** and **[flags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags)** (including MobArena),
+   4. checks every other **[condition](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)**, in a [fixed order](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#order-conditions-are-checked-in) (not the order you write them). The first failure stops the checks.
 3. Of the sections that passed, applies **[weight](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight)** and **[UNIQUE](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique)** to decide which ones actually run.
 4. Runs the chosen sections: waits for any **`delay`**, then performs the drop and its **[actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)**.
 5. Removes the vanilla drop, unless one of the chosen sections drops **`DEFAULT`** (see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults)).
@@ -57,7 +58,9 @@ Put a **`-`** in front of a value to exclude it:
 ```
 A list with **only** excluded values means "anything except these". Some conditions also have a separate **`...except`** key that does the same as a **`-`** entry (Ex: **`worldexcept`**, **`permissionsexcept`**); these are listed on each condition.
 
-> Mixing allowed and excluded values in one list is only useful when the values can overlap, like time ranges (**`time: [DARKNESS, -DUSK]`**), regions, or permissions. For things with exactly one value, like world or biome, list either the allowed values or the excluded ones.
+> **`tool`** is the one exception: it needs at least one allowed value. **`tool: -DIAMOND_PICKAXE`** on its own never matches, so write **`tool: [ANY, -DIAMOND_PICKAXE]`**.
+
+> Mixing allowed and excluded values in one list is only useful when the values can overlap, like time ranges (**`time: [DARKNESS, -DUSK]`**), tool groups (**`tool: [ANY_SWORD, -STONE_SWORD]`**), regions, or permissions. For things with exactly one value, like world or biome, list either the allowed values or the excluded ones.
 
 ## Comparisons
 Number-based conditions (**`height`**, **`lightlevel`**, **`attackrange`**) accept:

@@ -102,7 +102,7 @@ A **drop group** bundles several drops under one set of conditions. The group is
 - **`drops:`** holds the list of drops inside it.
 - Conditions, **`chance`** and **`weight`** on the group apply to the group as a whole. The drops inside can have their own on top.
 - **`trigger`** must be on the group, not on the drops inside it.
-- **`message`** on the group is sent to the player when the group passes, before its drops run.
+- **`message`** on the group is sent to the player when at least one of the group's drops actually runs. If every drop inside fails (Ex: all their chance rolls miss), no message is sent.
 - **`weight`** and **`UNIQUE`** inside a group only compete with other drops in the same group.
 
 See [Drop Groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups) for more examples.
@@ -111,7 +111,7 @@ See [Drop Groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups)
 Right-clicking with a saved fortune cookie item uses it up, shows a random fortune, and gives one weighted reward. (Example by Basd007.)
 ```yaml
     ANY_OBJECT:
-      # 1. Fortune message. Checked first, while the player still holds the cookie.
+      # 1. Fortune message. 
       - trigger: RIGHT_CLICK
         tool: OD_ITEM@fortunecookie
         delay: 1
@@ -121,7 +121,7 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
           - "&a✎ &7&oRiches are coming your way!"
           - "&a✎ &7&oThe stars align in your favor."
 
-      # 2. Reward. itemrequirement removes the cookie, so this goes LAST.
+      # 2. Reward: uses up one cookie and gives one weighted reward
       - trigger: RIGHT_CLICK
         tool: OD_ITEM@fortunecookie
         itemrequirement: OD_ITEM@fortunecookie/q#1
@@ -138,6 +138,8 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
             weight: 10
 ```
 > A list under **`message:`** picks one line at random each time.
+
+> The order of the two sections doesn't matter. The cookie is only taken after every section has been checked, so section 1 still sees it in the player's hand.
 
 > The weighted drops don't use **`flags: UNIQUE`**; the weight already picks exactly one. Adding UNIQUE would make all three equally likely (see [UNIQUE](#unique)).
 
@@ -164,27 +166,31 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
      vanilla. Also confirm whether the vanilla contents spill is cancelled when CONTENTS is used, so the filter
      actually has an effect. -->
 
-# Conditions that change things
-Most conditions only *look* at something. Two also *change* something while they are being checked:
 
- | Condition                                                                                                               | Side effect                               |
+# Conditions that change things
+Most conditions only *look* at something. Two also *change* something:
+
+| Condition                                                                                                               | Side effect                               |
 |-------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
 | **[`itemrequirement`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#itemrequirement)** (with a quantity) | Removes items from the player's inventory |
 | **[`cooldown`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown)** / **`globalcooldown`**          | Starts the cooldown timer                 |
 
+These side effects only happen for sections that **actually run**. While checking, OtherDrops only looks: it notes which items it found and whether the cooldown is free. Once every section has been checked and [weight](#weight) / [UNIQUE](#unique) have picked what runs, the items are taken and the cooldowns started for those sections only.
 
-These two are always checked **last** ([see the order below](#order-conditions-are-checked-in)), so they only take effect once the chance roll and every other condition on the section have passed. A failed **`chance`** roll or a failed condition never costs the player an item or starts a cooldown.
+| Situation                                                                       | Items taken? | Cooldown started? |
+|---------------------------------------------------------------------------------|--------------|-------------------|
+| The chance roll fails                                                           | No           | No                |
+| Any condition fails (including the cooldown still running, or the item missing) | No           | No                |
+| The section passes, but another section wins the weighted or UNIQUE pick        | No           | No                |
+| The section runs                                                                | Yes          | Yes               |
 
-What to keep in mind:
+A few details:
 
-1. **They happen before any section runs.** Every section for the event is checked first, top to bottom. If an early section's **`itemrequirement`** removes the player's last cookie, a later section with **`tool: OD_ITEM@fortunecookie`** no longer matches. Put the section with **`itemrequirement`** **last** among sections that check for the same item.
-2. **They count even if the section isn't picked.** [weight](#weight) and [UNIQUE](#unique) are applied after checking. A weighted or UNIQUE section that passed its checks has used its items (and started its cooldown) even if another section wins the pick. Treat it like paying to roll: the item is spent whether or not this particular reward comes up. To spend the item once for the whole pick, put **`itemrequirement`** on a [drop group](#drop-groups) and the weights on the drops inside it (like the [fortune cookie example](#example-fortune-cookie)).
-3. **`delay` doesn't change this.** Delay only postpones the drop and its actions, not the checks.
-4. **Cooldown is checked just before `itemrequirement`.** A player who is still on cooldown keeps their items. But if the cooldown check passes and the player then turns out not to have the required item, the cooldown has still started.
+- **Section order doesn't matter.** One section taking an item can't stop another section in the same event from seeing it. For example, a section with **`tool: OD_ITEM@fortunecookie`** still matches even if a different section uses up that cookie.
+- **Two sections can't spend the same item.** If two sections both need the player's last diamond, the first one to run takes it and the other one is cancelled. The same goes for two sections sharing a cooldown name: only the first one runs.
+- **`delay` doesn't postpone it.** Items are taken and cooldowns start at the moment of the event. A delayed drop still takes the item the player had when they clicked, even if they switch items before the drop happens.
+- **Drop groups:** an **`itemrequirement`** or **`cooldown`** on a [drop group](#drop-groups) is applied once, when the first of its drops runs. If none of its drops run, nothing is taken.
 
-This is different from actions like **`consumetool`**, which only happen when the section actually runs.
-
-> Leave out **`/q#`** on **`itemrequirement`** (check only) wherever you don't need to take the item, and use **`consumetool`** to take the tool instead.
 
 ## Order conditions are checked in
 Before any condition, the section's **`chance`** is rolled, its target and trigger are re-checked, then its **`tool`** and **flags** (build permissions, MobArena) are checked. After that, conditions are checked in this order, from broadest to most specific, and the first failure stops the checks:
@@ -200,3 +206,5 @@ Before any condition, the section's **`chance`** is rolled, its target and trigg
 9. `msir`
 10. `cooldown` / `globalcooldown`
 11. `itemrequirement`
+
+> Because side effects only happen once a section runs, this order mainly matters for performance: cheap, broad checks reject most sections before the expensive ones (like **`msir`**) are reached.

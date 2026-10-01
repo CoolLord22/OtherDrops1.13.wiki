@@ -32,10 +32,11 @@ When something happens in-game (a block breaks, a mob is hit, a player joins), O
    3. checks its **`tool`** and **[flags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags)** (including MobArena),
    4. checks every other **[condition](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions)**, in a [fixed order](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#order-conditions-are-checked-in) (not the order you write them). The first failure stops the checks.
 3. Of the sections that passed, applies **[weight](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight)** and **[UNIQUE](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique)** to decide which ones actually run.
-4. Runs the chosen sections: waits for any **`delay`**, then performs the drop and its **[actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)**.
-5. Removes the vanilla drop, unless one of the chosen sections drops **`DEFAULT`** (see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults)).
+4. For the chosen sections only, takes any **`itemrequirement`** items and starts any **`cooldown`** (see [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things)).
+5. Runs the chosen sections: waits for any **`delay`**, then performs the drop and its **[actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)**.
+6. Removes the vanilla drop, unless one of the chosen sections drops **`DEFAULT`** (see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults)).
 
-> **Every section is checked (step 2) before any section runs (step 4).** This matters for conditions that change something while they're being checked, such as **`itemrequirement`** (removes items) and **`cooldown`** (starts the cooldown). See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
+> **Every section is checked (step 2) before anything is changed (step 4).** A section that doesn't end up running never takes **`itemrequirement`** items or starts a **`cooldown`**.
 
 # Shared syntax
 These rules apply to most parameters. Anything that behaves differently is called out on its own page.

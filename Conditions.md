@@ -91,7 +91,7 @@ itemrequirement: ITEM/q#QUANTITY/s#SLOTS
 ```
 > The whole quantity must be in **one stack**. For **`/q#3`**, a stack of 3 or more passes, but two stacks of 2 don't.
 
-> ⚠️Items are removed while the section is being **checked**, not when it runs. **`itemrequirement`** is always checked last, so nothing is taken unless the chance roll and every other condition passed. But items are taken before any section runs, and even if a weighted or UNIQUE pick then chooses another section. Read [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things) before using quantities.
+> Items are only taken if the section actually **runs**. Nothing is taken if the chance roll or any condition fails, or if another section wins a weighted or UNIQUE pick. Items are taken at the moment of the event, even if the drop has a **`delay`**. See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
 
 > With several items in a list, the section passes if the player has **at least one** of them, and every listed item they have is removed.
 
@@ -376,13 +376,9 @@ Both can be used together. For example, with **`cooldown: break@60`** and **`glo
 - After 30 seconds, Player 2 can trigger it (Player 1 still has 30 seconds left). The global cooldown starts again.
 - After another 30 seconds, Player 1 can trigger it again, but Player 2 can't.
 
-> Cooldowns only work when a player triggered the drop. They are reset by **`/od reload`** and server restarts.
+> **`cooldown`** is per player, so it's skipped when no player is involved (Ex: **`LEAF_DECAY`**). **`globalcooldown`** works for any trigger. Both are reset by **`/od reload`** and server restarts.
 
-> Cooldowns are checked after every other condition except **`itemrequirement`**, so a cooldown only starts once the chance roll and those conditions passed. It still starts if the section then loses a weighted or UNIQUE pick. See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
-
-<!-- REVIEW (CoolLord22): still open: variables in cooldown names. CooldownCheck.checkInstance overwrites the
-     "cooldown" field with the parsed value, so a name like "%p_daily" is frozen to the first player. Not documented as a
-     feature until fixed. -->
+> A cooldown only starts if the section actually **runs**. It doesn't start if a condition fails or another section wins a weighted or UNIQUE pick, and it starts at the moment of the event even if the drop has a **`delay`**. If two sections share a cooldown name and both pass in the same event, only the first one runs. See [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things).
 
 # Flags
 **Aliases:** `flag`

@@ -135,9 +135,6 @@ Biome where the **fishing bobber** is, rather than where the player stands. Only
           hookbiome: [WARM_OCEAN, LUKEWARM_OCEAN]   # bobber was either in warm ocean or lukewarm ocean
           drop: TROPICAL_FISH
 ```
-<!-- REVIEW (CoolLord22): parseMaybeBiomesFrom falls back to defaultBiomes when hookbiome is empty, so a "biome:" in
-     the defaults section is also applied as a hookbiome requirement. Also getFishingLocation is likely null on
-     non-fishing triggers (possible NPE). -->
 
 ### `height`
 Y coordinate of the drop location. Uses [comparisons](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#comparisons).

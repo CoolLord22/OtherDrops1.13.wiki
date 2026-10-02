@@ -335,12 +335,12 @@ Gives potion effects. Format: **`EFFECT@DURATION@LEVEL`**, where duration is in 
 ### `pset`
 Sets or changes a player's stats. Prefix the value with **`+`** to add or **`-`** to subtract, and always put it in **quotes**: YAML reads an unquoted **`-5`** as "set to -5".
 
-Key | Value
--- | --
-**`pset.hunger`** | Food level, 0 to 20
-**`pset.exhaustion`** | Exhaustion, 0 to 4 (higher = hunger drains faster)
-**`pset.speed`** | Walk speed, -1 to 1 (normal is **`0.2`**)
-**`pset.xp`** | Gives that many experience points (negative removes them)
+| Key                   | Value                                                     |
+|-----------------------|-----------------------------------------------------------|
+| **`pset.hunger`**     | Food level, 0 to 20                                       |
+| **`pset.exhaustion`** | Exhaustion, 0 to 4 (higher = hunger drains faster)        |
+| **`pset.speed`**      | Walk speed, -1 to 1 (normal is **`0.2`**)                 |
+| **`pset.xp`**         | Gives that many experience points (negative removes them) |
 
 ```yaml
           pset.hunger: 20         # fill the hunger bar
@@ -385,6 +385,7 @@ Plays a sound. Format: **`NAME/<VOLUME>v/<PITCH>p`**, where volume and pitch are
           sound: [entity.chicken.egg, entity.item.pickup]   # plays both
           sound: {entity.cat.ambient, entity.wolf.ambient}  # plays one at random
 ```
+> **`sound`** on its own plays at the **target's** location. Use **`sound.attacker`** for the player's location, or the other [target](#targets) suffixes.
 
 ### `particleeffect`
 **Alias:** `particleeffects`
@@ -429,37 +430,30 @@ Waits this many ticks (20 ticks = 1 second) before the section's drop **and all 
 
 > On **`BREAK`** and mob deaths, a delayed drop does **not** remove the vanilla drop (Ex: stone still drops cobblestone, on top of your drop). The vanilla drop is decided when the event happens, before the delayed drop has run.
 
-<!-- REVIEW (CoolLord22): documents current behaviour. The override flag is only set inside DropRunner, which for delayed
-     drops runs after performDrop has already let the event through, and setReplaceBlockWith(AIR) is applied in performDrop
-     (line ~141) before the runner runs. Proposed fix in chat: for delayed, non-DEFAULT sections whose drop replaces vanilla,
-     call BlockBreakEvent.setDropItems(false) / clear EntityDeathEvent drops up front. If applied, replace this note with:
-     "On BREAK and mob deaths, a delayed drop removes the vanilla drop at the moment of the event, even if the drop's own
-     shorthand chance later fails (use chance: to avoid that)." -->
-
 > **`PLAYER_RESPAWN`** always waits at least 1 tick. **`RIGHT_CLICK`** with **`replacetool`** also waits 1 tick, so the new tool isn't used straight away.
 
 # Variables
 These can be used in messages, titles, boss bars and commands. Some also work in [cooldown](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown) names.
 
-Variable | Replaced with
--- | --
-**`%p`** / **`%P`** | Name of the player who caused the event (**`%P`**: upper case)
-**`%v`** | Name of the target (block, mob or player)
-**`%t`** / **`%T`** | Name of the tool (**`%T`**: upper case)
-**`%d`** / **`%D`** | Name of what was dropped (**`%D`**: upper case). For lists, this is the list as written (Ex: **`[coal, iron ingot/25.0%]`**), so it reads best with single drops.
-**`%q`** | The **`quantity:`** that was rolled (including Fortune). This isn't always the number of items: with **`drop: [COAL, IRON_INGOT/25%]`** and **`quantity: 5`**, **`%q`** is 5 even if 6 items dropped.
-**`%displayname`** | Custom name of the tool item or mob (alias: **`%lorename`**)
-**`%deathmessage`** | The death message (player deaths only)
-**`%uuid`** | UUID of the target mob/player (or the mob that spawned, for **`MOB_SPAWN`**)
-**`%loc.x`**, **`%loc.y`**, **`%loc.z`**, **`%loc.world`** | Where the event happened
-**`%date`** / **`%time`** | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))
+| Variable                                                   | Replaced with                                                                                                                                                                                         |
+|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`%p`** / **`%P`**                                        | Name of the player who caused the event (**`%P`**: upper case)                                                                                                                                        |
+| **`%v`**                                                   | Name of the target (block, mob or player)                                                                                                                                                             |
+| **`%t`** / **`%T`**                                        | Name of the tool (**`%T`**: upper case)                                                                                                                                                               |
+| **`%d`** / **`%D`**                                        | Name of what was dropped (**`%D`**: upper case). For lists, this is the list as written (Ex: **`[coal, iron ingot/25.0%]`**), so it reads best with single drops.                                     |
+| **`%q`**                                                   | The **`quantity:`** that was rolled (including Fortune). This isn't always the number of items: with **`drop: [COAL, IRON_INGOT/25%]`** and **`quantity: 5`**, **`%q`** is 5 even if 6 items dropped. |
+| **`%displayname`**                                         | Custom name of the tool item or mob (alias: **`%lorename`**)                                                                                                                                          |
+| **`%deathmessage`**                                        | The death message (player deaths only)                                                                                                                                                                |
+| **`%uuid`**                                                | UUID of the target mob/player (or the mob that spawned, for **`MOB_SPAWN`**)                                                                                                                          |
+| **`%loc.x`**, **`%loc.y`**, **`%loc.z`**, **`%loc.world`** | Where the event happened                                                                                                                                                                              |
+| **`%date`** / **`%time`**                                  | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))       |
 
 **Random text and numbers:**
 
-Syntax | Replaced with
--- | --
-**`<red\|green\|blue>`** | One of the options, at random
-**`<1-10>`** | A random whole number in the range
+| Syntax                   | Replaced with                      |
+|--------------------------|------------------------------------|
+| **`<red\|green\|blue>`** | One of the options, at random      |
+| **`<1-10>`**             | A random whole number in the range |
 
 ```yaml
           message: "&aYou found <a shiny|an old|a rusty> coin worth <1-50> gold!"
@@ -475,23 +469,23 @@ Syntax | Replaced with
 # Targets
 Most actions accept a suffix that chooses who or where they apply to.
 
-Suffix | Applies to
--- | --
-*(none)* or **`.attacker`** | The player or mob that caused the event (**`sound`**: the target's location)
-**`.victim`** (alias **`.target`**) | The target: the mob or player hit, killed, clicked, etc.
-**`.radius`** | Every player within **`action_radius`** blocks of the event (default 10; see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))
-**`.world`** | Every player in the same world
-**`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server
-**`.drop`** | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)
-**`.steal`** | Moves money from the victim to the attacker (**`money`** only)
+| Suffix                                            | Applies to                                                                                                                                                                                 |
+|---------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *(none)* or **`.attacker`**                       | The player or mob that caused the event (**`sound`**: the target's location)                                                                                                               |
+| **`.victim`** (alias **`.target`**)               | The target: the mob or player hit, killed, clicked, etc.                                                                                                                                   |
+| **`.radius`**                                     | Every player within **`action_radius`** blocks of the event (default 10; see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous)) |
+| **`.world`**                                      | Every player in the same world                                                                                                                                                             |
+| **`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server                                                                                                                                                                 |
+| **`.drop`**                                       | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)                                                                                                        |
+| **`.steal`**                                      | Moves money from the victim to the attacker (**`money`** only)                                                                                                                             |
 
-Action | `.attacker` | `.victim` | `.radius` | `.world` | `.server` | Other
--- | -- | -- | -- | -- | -- | --
-**`message`** | ✔ | ✔ | ✔ | ✔ | ✔ |
-**`damage`** | ✔ | ✔ | ✔ | ✔ | ✔ |
-**`potioneffect`** | ✔ | ✔ | ✔ | ✔ | ✔ | `.drop`, `.remove`
-**`pset.*`** | ✔ | ✔ | ✔ | ✔ | ✔ |
-**`money`** | ✔ | ✔ | ✔ | ✔ | ✔ | `.steal`
-**`sound`** | ✔ | ✔ | ✔ | ✔ | ✔ |
-**`particleeffect`** | ✔ | ✔ | ✔ | ✔ | ✔ | `.drop`
-**`title`** / **`bossbar`** | `sendto: ATTACKER` | `sendto: VICTIM` | `sendto: RADIUS` | `sendto: WORLD` | `sendto: SERVER` |
+| Action                      | `.attacker`        | `.victim`        | `.radius`        | `.world`        | `.server`        | Other              |
+|-----------------------------|--------------------|------------------|------------------|-----------------|------------------|--------------------|
+| **`message`**               | ✔                 | ✔               | ✔               | ✔              | ✔               |                    |
+| **`damage`**                | ✔                 | ✔               | ✔               | ✔              | ✔               |                    |
+| **`potioneffect`**          | ✔                 | ✔               | ✔               | ✔              | ✔               | `.drop`, `.remove` |
+| **`pset.*`**                | ✔                 | ✔               | ✔               | ✔              | ✔               |                    |
+| **`money`**                 | ✔                 | ✔               | ✔               | ✔              | ✔               | `.steal`           |
+| **`sound`**                 | ✔                 | ✔               | ✔               | ✔              | ✔               |                    |
+| **`particleeffect`**        | ✔                 | ✔               | ✔               | ✔              | ✔               | `.drop`            |
+| **`title`** / **`bossbar`** | `sendto: ATTACKER` | `sendto: VICTIM` | `sendto: RADIUS` | `sendto: WORLD` | `sendto: SERVER` |                    |

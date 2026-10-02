@@ -24,9 +24,6 @@ The file is generated on first start. After changing it, run **`/od reload`** (s
 | **`primed_tnt`**                     | `false` | Allow blocks to drop primed TNT. Normally only mobs can drop it, since blocks dropping TNT can create a chain reaction that crashes the server. **Only change this if you know what you are doing!** |
 | **`send_customblockbreak_to_mcmmo`** | `true`  | Intended to send cancelled custom block breaks to mcMMO so players still earn mcMMO XP.                                                                                                              |
 
-<!-- REVIEW (CoolLord22): send_customblockbreak_to_mcmmo is read into OtherDropsConfig.globalCustomBlockBreakToMcmmo
-     but nothing uses that value in 3.2.8, so it currently has no effect. Remove the row or re-wire the feature. -->
-
 ## Override defaults
 These decide whether a drop **replaces** the normal (vanilla) drop or is added **on top** of it.
 
@@ -74,10 +71,6 @@ Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an e
 | **`time_format`**                       | `HH:mm:ss`   | Format of the **`%time`** message variable. Uses Java's [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).                                             |
 | **`date_format`**                       | `yyyy/MM/dd` | Format of the **`%date`** message variable.                                                                                                                                                        |
 
-<!-- REVIEW (CoolLord22): action_radius is currently affected by the radius bug from the gap report
-     (|| instead of && in the distance check), so .radius actions reach the whole world. Keep this row
-     as-is if the bug is fixed for 3.2.8, otherwise add a warning. -->
-
 ## Advanced
 | Key                        | Default                | Usage                                                                      |
 |----------------------------|------------------------|----------------------------------------------------------------------------|
@@ -87,6 +80,9 @@ Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an e
 <!-- REVIEW (CoolLord22): the "events:" section (e.g. events: Trees: force-tile-entities: true) is read via
      new ConfigurationNode(ConfigurationSection), whose constructor is an empty stub ("FIXME: doesn't do anything").
      So event options are never loaded and force-tile-entities is always false. Left undocumented until fixed. -->
+<!-- REVIEW (CoolLord22): "priority" is written into a freshly generated empty config and has a parser
+     (CommonPlugin.getConfigPriority), but nothing calls it, so listener priority can't actually be changed.
+     Left out of this page. -->
 
 # Known lists
 When **`export_enum_lists`** is `true`, OtherDrops writes every valid value for your server version into **`plugins/OtherDrops/known_lists/`** on startup. These files are the easiest way to check the exact name of something:
@@ -107,3 +103,8 @@ When **`export_enum_lists`** is `true`, OtherDrops writes every valid value for 
 | `Profession.txt`, `Type.txt`                                                                                                                                                | Villager professions and villager types                                                     |
 | `Horse.Color.txt`, `Horse.Style.txt`, `Axolotl.Variant.txt`, `Cat.Type.txt`, `Fox.Type.txt`, `Frog.Variant.txt`, `Llama.Color.txt`, `Parrot.Variant.txt`, `Rabbit.Type.txt` | Mob variants (see [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures)) |
 | `ServerDetails.txt`                                                                                                                                                         | Your server version details (useful when asking for support)                                |
+| `Particle.txt`                                                                                                                                                              | **`particleeffect:`**                                                                       |
+
+> Newer Minecraft versions changed how some of these values are stored, so on newer servers a few lists (like `Sound.txt`, `Biome.txt` and the villager, cat and frog lists) may not be generated. The same names are listed in Spigot's documentation: [Sound](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html), [Biome](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html), [Villager.Profession](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Villager.Profession.html), [Villager.Type](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Villager.Type.html).
+
+<!-- REVIEW (CoolLord22): writeNames fallback (non-enum classes on 1.21.3+) not done yet; note above covers it. -->

@@ -79,10 +79,6 @@ Normally this gives seeds 20% of the time. When the 1% emerald hits, only the em
 # exclusive (removed)
 The old **`exclusive:`** parameter is no longer supported. It is ignored, and a warning is logged when the config loads. Use **[`weight`](#weight)** instead. It does the same job ("pick one of these sections"), and unlike **`exclusive`** the result doesn't depend on the order of the sections.
 
-<!-- REVIEW (CoolLord22): assumes the deprecation warning discussed in chat is added in loadConditions and the dead code
-     (setExclusiveKey, willDrop, ExclusiveMap, GroupDropEvent.run) is removed. If you decide to keep exclusive,
-     delete this subsection instead. Old wiki pages (Basic-Examples, Aliases) still use exclusive and need updating. -->
-
 # Drop groups
 A **drop group** bundles several drops under one set of conditions. The group is checked first; if it passes, the drops inside it are checked just like normal sections.
 ```yaml

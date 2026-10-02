@@ -46,13 +46,10 @@ BLOCK@[property=value,property=value]
 ## Changing a block's state
 **[`replacementblock`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#replacementblock)** accepts the same format:
 ```yaml
-    "WHEAT@[age=7]":
-        - drop: DEFAULT
-          replacementblock: "WHEAT@[age=0]"          # auto-replant
     "BEEHIVE@[honey_level=5]":
-        - trigger: RIGHT_CLICK
-          tool: GLASS_BOTTLE
-          replacementblock: "BEEHIVE@[honey_level=0]"
+      - trigger: RIGHT_CLICK
+        tool: GLASS_BOTTLE
+        replacementblock: "BEEHIVE@[honey_level=0]"
 ```
 > Properties you don't list are set to the block's default, not kept from the old block. Above, the beehive would end up facing north. List every property you care about (Ex: **`"BEEHIVE@[honey_level=0,facing=east]"`**).
 
@@ -61,6 +58,31 @@ BLOCK@[property=value,property=value]
      should keep the old state (e.g. a beehive keeps its facing), skip setType when bl.getType() == replacement
      material. If you make that change, replace the note above with: "When the block stays the same type, properties
      you don't list are kept." -->
+
+### Example: harvesting crops with a hoe
+Right-click fully grown crops with any hoe to harvest them. The crop replants itself, the hoe loses a little durability, and a Fortune hoe gives more.
+```yaml
+    "WHEAT@[age=7]":
+        - trigger: RIGHT_CLICK
+          tool: ANY_HOE
+          drop: [WHEAT, WHEAT_SEEDS/1-2]
+          fortune_enhance: true
+          replacementblock: "WHEAT@[age=0]"
+          damagetool: 1
+          sound: item.crop.plant
+    "CARROTS@[age=7]":
+        - trigger: RIGHT_CLICK
+          tool: ANY_HOE
+          drop: CARROT
+          quantity: 1-4
+          fortune_enhance: true
+          replacementblock: "CARROTS@[age=0]"
+          damagetool: 1
+          sound: item.crop.plant
+```
+The same pattern works for **`POTATOES`** (age 7), **`BEETROOTS`** (age 3) and **`NETHER_WART`** (age 3); adjust the drops to match.
+
+> Right-click is the better trigger for replanting. Harvesting by **breaking** the crop (with **`drop: DEFAULT`**) works too, but a player holding the mouse button can break the new seedling straight away, because crops break instantly.
 
 ## Spawners
 **`SPAWNER@MOB`** matches a spawner of that mob type (Ex: **`SPAWNER@ZOMBIE`**). Use any name from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures).

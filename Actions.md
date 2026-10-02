@@ -198,9 +198,12 @@ Any number from **N** can be a range (**`1-5`**) for a random amount.
 
 Turns the target block into another block after the drop. Add a [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#block-states) to set things like a crop's growth stage or a cauldron's level.
 ```yaml
-    "WHEAT@[age=7]":
-      - drop: [WHEAT, SEEDS/1-3]
-        replacementblock: "WHEAT@[age=0]"      # auto-replant
+    "WHEAT@[age=7]":                   # right-click with a hoe to harvest and replant
+      - trigger: RIGHT_CLICK
+        tool: ANY_HOE
+        drop: [WHEAT, WHEAT_SEEDS/0-2]
+        replacementblock: "WHEAT@[age=0]"
+        damagetool: 1
     DIAMOND_ORE:
       - drop: DIAMOND
         replacementblock: STONE

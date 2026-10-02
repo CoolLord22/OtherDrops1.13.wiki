@@ -79,7 +79,7 @@ Number-based conditions (**`height`**, **`lightlevel`**, **`attackrange`**) acce
 Anything that takes an amount (quantities, delays, levels) accepts a single number or a range written as **`MIN-MAX`** (Ex: **`1-5`**). A random value in the range is picked each time.
 
 ## Colors and variables
-Text values (messages, names, lore) support **`&`** color codes. Wrap them in quotes: **`"&aHello"`**. Many also support variables like **`%p`** (player name); see [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#supported-placeholders).
+Text values (messages, names, lore) support **`&`** color codes. Wrap them in quotes: **`"&aHello"`**. Many also support variables like **`%p`** (player name); see [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#variables).).
 
 # Defaults
 Each drops file can have a **`defaults:`** section. Its values apply to **every** drop section in that file (not to included files), unless a section sets its own value.

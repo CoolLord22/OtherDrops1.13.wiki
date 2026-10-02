@@ -363,7 +363,7 @@ Limit how often a drop section can run.
 | **`globalcooldown: name@seconds`** | Server-wide cooldown. One timer shared by everyone.                                                     |
 | **`cooldownmessage: text`**        | Sent to the player when a cooldown blocks the drop. **`%time`** is replaced with the seconds remaining. |
 
-The **name** links cooldowns together: sections that use the same name share the same timer. If **`@seconds`** is left out, the cooldown is 2 seconds.
+The **name** links cooldowns together: sections that use the same name share the same timer. If **`@seconds`** is left out, the cooldown is 2 seconds. Names can include [variables](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#variables), for example **`globalcooldown: "boss_%loc.world@600"`** gives each world its own timer.
 ```yaml
           cooldown: dailychest@86400
           globalcooldown: bosskill@300

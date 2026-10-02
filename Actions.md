@@ -8,7 +8,7 @@ Jump to: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · [Bloc
 ## What to drop
 
 ### Items
-Any item or block from the [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List). Enchantments, a name and lore can be added (see the [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ))). Saved and custom items work too (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items)).
+Any item or block from the [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List). Enchantments, display name, lore, potion effects and more can be added (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data)). Saved and custom items from other plugins work too (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items)).
 ```yaml
           drop: DIAMOND
           drop: DIAMOND_SWORD@!sharpness#5~&bExcalibur;&7Legendary
@@ -18,7 +18,7 @@ Any item or block from the [Material List](https://github.com/CoolLord22/OtherDr
 ```
 
 ### Mobs
-Any mob from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures), including mob data such as a baby, a name or equipment. MythicMobs work too.
+Any mob from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures), including [mob data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures#mob-data) such as a baby, a name or equipment. MythicMobs work here as well.
 ```yaml
           drop: ZOMBIE
           drop: MYTHIC_MOB@SkeletalKnight
@@ -196,14 +196,14 @@ Any number from **N** can be a range (**`1-5`**) for a random amount.
 ### `replacementblock`
 **Aliases:** `replaceblock`, `replace`
 
-Turns the target block into another block after the drop. Add **`@N`** for a growth stage or level (crops, cauldrons, composters, beehives).
+Turns the target block into another block after the drop. Add a [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#block-states) to set things like a crop's growth stage or a cauldron's level.
 ```yaml
-    WHEAT@7:
-        - drop: DEFAULT
-          replacementblock: WHEAT@0      # auto-replant
+    "WHEAT@[age=7]":
+      - drop: [WHEAT, SEEDS/1-3]
+        replacementblock: "WHEAT@[age=0]"      # auto-replant
     DIAMOND_ORE:
-        - drop: DIAMOND
-          replacementblock: STONE
+      - drop: DIAMOND
+        replacementblock: STONE
 ```
 > Only blocks are allowed unless **`allow_any_replacementblock`** is turned on in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops).
 

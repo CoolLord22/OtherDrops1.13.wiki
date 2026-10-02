@@ -99,7 +99,7 @@ A sword containing "&7Soulbound" as a lore line cannot be dropped.
 ## Lucky harvest
 Fully grown wheat has a 1% chance to also give a golden carrot when broken.
 ```yaml
-    WHEAT@7:
+    "WHEAT@[age=7]":
         - drop: [DEFAULT, GOLDEN_CARROT]
           chance: 1%
 ```

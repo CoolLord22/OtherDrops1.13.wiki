@@ -1,286 +1,168 @@
-This page contains a list of all creatures which can be referenced by name in OtherDrops. Creatures can be referenced in parameters in several ways:
-- If you use a creature as a drop, that creature is spawned on the spot.
-- If you use a creature as an object, you can set what the creature drops upon death or when a player clicks on it.
-- If you use a creature as a tool, you can restrict a drop such that it must have been triggered by that creature (for instance, requiring a pig to be killed by a zombie would use ZOMBIE as the tool).
+This page covers mobs: how to name them, mob groups, and mob data (baby or adult, colors, variants, equipment, health and names). Mobs can be **targets** (killed, hit, clicked…), **tools** (the mob that caused something) and **drops** (spawned).
 
-Note that all creature names (including group synonyms) optionally accept a space in place of an underscore. Creature names can also be prefaced with "CREATURE_", which _could_ come in handy if a future block/item name ever overlapped with a creature name.
+Jump to: [Mob names](#mob-names) · [Mob groups](#mob-groups) · [Mob data](#mob-data) · [Equipment, health & names](#equipment-health--names) · [Spawning mobs](#spawning-mobs)
 
-The plugin generally functions extremely well. However, in some cases, incorrectly interprets the separator. If you are having any issues with OtherDrops detecting a mob, please try swapping the separator. If you are using `!` attempt `!!` and if you are using `!!` attempt `!`
+# Mob names
+Use Minecraft's entity names, in any case. Spaces, **`-`** and **`_`** are ignored, so **`ZOMBIE_VILLAGER`**, **`zombie villager`** and **`ZombieVillager`** are all the same. The full list for your server is in **`known_lists/EntityType.txt`**, or in Spigot's [EntityType list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
 
-To reduce the overall length of this Wiki page, it has been sectioned off into spoilers. You can easily open the container which you need, and view the contents.
+```yaml
+    ZOMBIE:
+        - drop: [DEFAULT, EMERALD]
+          chance: 2%
+```
+
+> **Mobs that share a name with an item** (**`CHICKEN`**, **`COD`**, **`SALMON`**, **`PUFFERFISH`**, **`TROPICAL_FISH`**): on their own these names mean the **item**. Add **`CREATURE_`** to mean the mob: **`CREATURE_CHICKEN`**. Any mob can be written with **`CREATURE_`** in front.
+
+```yaml
+    CREATURE_CHICKEN:            # the mob
+        - drop: [DEFAULT, FEATHER]
+    PLAYER:
+        - trigger: CONSUME_ITEM
+          tool: COOKED_CHICKEN   # the item
+          message: "&7Tasty."
+```
+
+# Mob groups
+Groups match several mobs at once. As a **target** or **tool**, a group matches any of its mobs. As a **drop**, a group spawns **one** random mob from it; put **`^`** in front (Ex: **`^CREATURE_BOSS`**) to spawn **all** of them.
+
+| Group                                      | Mobs                                                                                                                   |
+|--------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| **`CREATURE_HOSTILE`**                     | Hostile mobs: zombies, skeletons, creepers, illagers, the Warden, bosses, etc. (spiders are in **`CREATURE_NEUTRAL`**) |
+| **`CREATURE_NEUTRAL`**                     | Mobs that only attack when provoked: wolves, bees, endermen, iron golems, piglins, spiders, polar bears, etc.          |
+| **`CREATURE_FRIENDLY`**                    | Passive mobs: farm animals, horses, villagers, fish, etc.                                                              |
+| **`CREATURE_ANIMAL`**                      | Animals (including neutral animals like wolves, bees and pandas)                                                       |
+| **`CREATURE_UNDEAD`**                      | Zombies, skeletons and their variants, drowned, phantoms, zoglins, zombified piglins                                   |
+| **`CREATURE_BUG`**                         | Bees, spiders, cave spiders, silverfish, endermites                                                                    |
+| **`CREATURE_WATER`**                       | Fish, squid, dolphins, axolotls, turtles, guardians, etc.                                                              |
+| **`CREATURE_BOSS`**                        | Ender Dragon, Wither, Elder Guardian, Ravager                                                                          |
+| **`CREATURE_NETHER`**                      | Mobs found in the Nether                                                                                               |
+| **`CREATURE_END`**                         | Ender Dragon, endermen, endermites, shulkers                                                                           |
+| **`CREATURE_ANY`** (or **`ANY_CREATURE`**) | Every mob                                                                                                              |
+
+Every Minecraft entity tag is also a group, named **`CREATURE_TAG_`** + the tag name (Ex: **`CREATURE_TAG_SKELETONS`**, **`CREATURE_TAG_RAIDERS`**). They're listed in **`known_lists/Tags.txt`**.
 
 <details>
-<summary> <b>Creature List</b> </summary>
-<p>
+<summary>Exact members of each group</summary>
 
-This list provides all of the possible creatures you can use. 
-* For an updated list of entities, refer to the [Spigot EntityTypes](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).
-* ALLAY
-* AXOLOTL
-* BAT
-* BEE
-* BLAZE
-* CAMEL
-* CAT
-* CAVE_SPIDER
-* ENTITY_CHICKEN
-* ENTITY_COD
-* COW
-* CREEPER
-* DOLPHIN
-* DONKEY
-* DROWNED
-* ELDER_GUARDIAN
-* ENDERMAN
-* ENDERMITE
-* ENDER_DRAGON
-* ENTITY_ENDER_CRYSTAL
-* EVOKER
-* EVOKER_FANGS
-* EXPERIENCE_ORB
-* ENTITY_FOX
-* FROG
-* GHAST
-* GIANT
-* GLOW_SQUID
-* GOAT
-* GUARDIAN
-* HOGLIN
-* HORSE
-* HUSK
-* ILLUSIONER
-* IRON_GOLEM
-* LLAMA
-* MAGMA_CUBE
-* MULE
-* MUSHROOM_COW
-* OCELOT
-* PANDA
-* PARROT
-* PHANTOM
-* PIG
-* PIGLIN
-* PIGLIN_BRUTE
-* POLAR_BEAR
-* ENTITY_PUFFERFISH
-* RABBIT
-* RAVAGER
-* ENTITY_SALMON
-* SHEEP
-* SHULKER
-* SILVERFISH
-* SKELETON
-* SKELETON_HORSE
-* SLIME
-* SNIFFER
-* SNOWMAN
-* SPIDER
-* SQUID
-* STRIDER
-* STRAY
-* TROPICAL_FISH
-* TURTLE
-* VEX
-* VILLAGER
-* VINDICATOR
-* WANDERING_TRADER
-* WARDEN
-* WITCH
-* WITHER
-* WITHER_SKELETON
-* WOLF
-* ZOMBIE
-* ZOMBIE_HORSE
-* ZOMBIE_VILLAGER
-* ZOMBIFIED_PIGLIN
-</p></details>
+| Group               | Mobs                                                                                                                                                                                                                                                                                                                                              |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `CREATURE_HOSTILE`  | BLAZE, BOGGED, BREEZE, CREAKING, CREEPER, ELDER_GUARDIAN, ENDER_DRAGON, ENDERMITE, EVOKER, GHAST, GIANT, GUARDIAN, HOGLIN, HUSK, ILLUSIONER, MAGMA_CUBE, PARCHED, PHANTOM, PIGLIN_BRUTE, PILLAGER, RAVAGER, SHULKER, SILVERFISH, SKELETON, SLIME, STRAY, VEX, VINDICATOR, WARDEN, WITCH, WITHER, WITHER_SKELETON, ZOGLIN, ZOMBIE, ZOMBIE_VILLAGER |
+| `CREATURE_NEUTRAL`  | BEE, CAVE_SPIDER, DOLPHIN, DROWNED, ENDERMAN, FOX, GOAT, IRON_GOLEM, LLAMA, NAUTILUS, PANDA, PIGLIN, POLAR_BEAR, PUFFERFISH, SPIDER, TRADER_LLAMA, WOLF, ZOMBIFIED_PIGLIN                                                                                                                                                                         |
+| `CREATURE_FRIENDLY` | ALLAY, ARMADILLO, AXOLOTL, BAT, CAMEL, CAT, CHICKEN, COD, COPPER_GOLEM, COW, DONKEY, FROG, GLOW_SQUID, HAPPY_GHAST, HORSE, MOOSHROOM, MULE, OCELOT, PARROT, PIG, RABBIT, SALMON, SHEEP, SKELETON_HORSE, SNIFFER, SNOW_GOLEM, SQUID, STRIDER, TADPOLE, TROPICAL_FISH, TURTLE, VILLAGER, WANDERING_TRADER, ZOMBIE_HORSE                             |
+| `CREATURE_ANIMAL`   | ARMADILLO, AXOLOTL, BAT, BEE, CAMEL, CAT, CHICKEN, COD, COW, DOLPHIN, DONKEY, FOX, FROG, GOAT, GLOW_SQUID, HORSE, LLAMA, MULE, MOOSHROOM, OCELOT, PANDA, PARROT, PIG, POLAR_BEAR, PUFFERFISH, RABBIT, SALMON, SHEEP, SNIFFER, SQUID, TADPOLE, TROPICAL_FISH, TURTLE, WOLF                                                                         |
+| `CREATURE_UNDEAD`   | BOGGED, DROWNED, GIANT, HUSK, PARCHED, PHANTOM, SKELETON, STRAY, WITHER_SKELETON, ZOGLIN, ZOMBIE, ZOMBIE_VILLAGER, ZOMBIFIED_PIGLIN                                                                                                                                                                                                               |
+| `CREATURE_BUG`      | BEE, CAVE_SPIDER, ENDERMITE, SILVERFISH, SPIDER                                                                                                                                                                                                                                                                                                   |
+| `CREATURE_WATER`    | AXOLOTL, COD, DOLPHIN, ELDER_GUARDIAN, GLOW_SQUID, GUARDIAN, NAUTILUS, PUFFERFISH, SALMON, SQUID, TADPOLE, TROPICAL_FISH, TURTLE                                                                                                                                                                                                                  |
+| `CREATURE_BOSS`     | ELDER_GUARDIAN, ENDER_DRAGON, RAVAGER, WITHER                                                                                                                                                                                                                                                                                                     |
+| `CREATURE_NETHER`   | BLAZE, CHICKEN, ENDERMAN, GHAST, HOGLIN, MAGMA_CUBE, PIGLIN, PIGLIN_BRUTE, SKELETON, STRIDER, WITHER_SKELETON, ZOMBIFIED_PIGLIN                                                                                                                                                                                                                   |
+| `CREATURE_END`      | ENDER_DRAGON, ENDERMAN, ENDERMITE, SHULKER                                                                                                                                                                                                                                                                                                        |
 
-***
-<details>
-<summary> <b>Creature Groups</b> </summary>
-<p>
-
-The creature group can be used to refer to all of the mobs inside the group, rather than individually defining each mob. If you have any suggestions for these mob groups (this includes things you feel should be added or removed from the groups), please create a [Ticket](https://github.com/CoolLord22/OtherDrops/issues)!
-
-* `CREATURE_HOSTILE` includes Blaze, Creeper, Elder Guardian, Ender Dragon, Endermite, Evoker, Drowned, Ghast, Giant, Guardian, Hoglin, Husk, Illusioner, Magma Cube, Phantom, Piglin Brute, Pillager, Ravager, Shulker, Silverfish, Skeleton, Slime, Stray, Vex, Vindicator, Warden, Witch, Wither, Wither Skeleton, Zoglin, Zombie and Zombie Villager.
-* `CREATURE_FRIENDLY` includes Allay, Bat, Camel, Cat, Chicken, Cod, Cow, Donkey, Fox, Frog, Horse, Mushroom Cow, Mule, Ocelot, Parrot, Pig, Pufferfish, Rabbit, Sheep, Salmon, Skeleton Horse, Sniffer, Snow Golem, Squid, Strider, Tadpole, Tropical Fish, Turtle, Villager, Wandering_Trade and Zombie Horse.
-* `CREATURE_NEUTRAL` includes Bee, Dolphin, Enderman, Goat, Iron Golem, Llama, Panda, Piglin, Polar Bear, Wolf and Zombified Piglin.
-* `CREATURE_ANIMAL` includes Axolotl, Bat, Bee, Camel, Cat, Cod, Cow, Chicken, Dolphin, Donkey, Fox, Frog, Glow Squid, Horse, Llama, Mule, Mushroom Cow, Ocelot, Panda, Parrot, Pig, Polar Bear, Pufferfish, Rabbit, Salmon, Sheep, Sniffer, Squid, Tadpole, Tropical Fish, Turtle and Wolf.
-* `CREATURE_UNDEAD` includes Drowned, Enderman, Husk, Phantom, Skeleton, Stray, Wither Skeleton, Zoglin, Zombie, Zombie Villager and Zombified Piglin. 
-* `CREATURE_BUG` includes Bee, Cave Spider, Endermite, Silverfish and Spider.
-* `CREATURE_WATER` includes Axolotl, Cod, Dolphin, Elder Guardian, Glow Squid, Guardian, Pufferfish, Salmon, Squid, Tadpole, Tropical Fish and Turtle.
-* `CREATURE_BOSS` includes Ender Dragon and Wither.
-* `CREATURE_NETHER` includes Blaze, Chicken, Enderman, Ghast, Hoglin, Magma Cube, Piglin, Piglin Brute, Skeleton, Strider, Wither Skeleton and Zombified Piglin.
-* `CREATURE_END` includes Ender Dragon, Enderman, Endermite and Shulker.
-
-You can also use the creature group synonyms as a drop. It can be prefaced with a carat (^) to force OtherDrops to spawn **every** applicable creature rather than just picking one. 
-For example, using ```^CREATURE_FRIENDLY``` would spawn all of the Friendly mobs, rather than just picking 1 mob to spawn when the ```^``` isn't specified.
-
-</p>
+Mobs that don't exist on your server version are skipped automatically.
 </details>
 
-*** 
-<details>
-<summary> <b>Data Values</b> </summary>
-<p>
-
-Some creatures also support data values. All creatures that support data values also support the "@NORMAL" data value. This specifies that only the normal variant of a mob is affected. This is because specifying only the mob-name, like "CHICKEN", will apply to all chickens regardless of their attributes (whether they're a baby or not).
-<details>
-<summary>Cow, Chicken, and Mushroom Cow </summary>
-<p>
-
-   * BABY
-   * ADULT
-</p>
-</details>
-<details>
-<summary>Creeper </summary><p>
-
-   * UNPOWERED (Default)
-   * POWERED</p></details>
-<details><summary>Enderman </summary><p>
-
-   * An Enderman's data value refers to the block type it's carrying (i.e. `ENDERMAN@DIRT`). 
-   * A dying Enderman can be forced to drop the block it's carrying by adding the parameter `drop: CONTENTS`</p></details>
-<details><summary>Husk, Zombie, and Zombie Villager</summary><p>
-
-* BABY
-* ADULT</p></details>
-<details>
-<summary>Horse </summary><p>
-
-   1. Styles:
-      * STYLE_NONE 
-      * STYLE_BLACK_DOTS 
-      * STYLE_WHITE_DOTS 
-      * STYLE_WHITE 
-      * STYLE_WHITEFIELD 
-   2. Colors:
-      * COLOR_WHITE 
-      * COLOR_CREAMY 
-      * COLOR_CHESTNUT 
-      * COLOR_BROWN
-      * COLOR_BLACK 
-      * COLOR_GRAY 
-      * COLOR_DARK_BROWN 
-   3. Data:
-      * ADULT
-      * BABY
-      * TAMED
-      * UNTAMED
-   * The format for a horse is ```HORSE@!<color>!<style>!<data>``` For example: ```HORSE@!COLOR_WHITE!STYLE_BLACK_DOTS!ADULT!TAMED``` Selects any tamed, adult Horse which is white with black dots. Please realize that if you want to specify a color you must use `!COLOR_<color>` and if you want to specify a style you must use `!STYLE_<style>` This is because there is both a `WHITE` color, and a `WHITE` style.</p></details>
-
-<details><summary>Pig</summary><p>
-
-* UNSADDLED (default)
-* SADDLED 
-* ADULT
-* BABY </p></details>
-
-<details><summary>Rabbit</summary><p>
-
-   1. Types:
-      * TYPE_BLACK
-      * TYPE_BLACK_AND_WHITE
-      * TYPE_BROWN
-      * TYPE_GOLD
-      * TYPE_SALT_AND_PEPPER
-      * TYPE_THE_KILLER_BUNNY
-      * TYPE_WHITE
-   2. Data:
-      * ADULT
-      * BABY
- </p></details>
-
-<details><summary>Sheep</summary><p>
-
-* UNSHEARED
-* SHEARED
-* BABY
-* ADULT
-* Use SHEEP@!COLOR to specify the color of the sheep. Possible colors are: WHITE, ORANGE, MAGENTA, LIGHT_BLUE, YELLOW, LIME, PINK, GRAY, SILVER, CYAN, PURPLE, BLUE, BROWN, GREEN, RED, BLACK. 
-* Sheep data is a bit different from most mobs. To specify **any** data, you must use the `!` ```SHEEP@SHEARED``` won't work because it needs to be ```SHEEP@!SHEARED``` 
-* To specify all three flags, you can use something like this: ```SHEEP@!BLUE!SHEARED!ADULT``` to specify an adult sheep, that has been dyed blue, and has no wool on it. If you specify a BABY sheep, but set it as SHEARED, the plugin will ignore your request since baby sheep cannot be sheared. </p></details>
-<details><summary>Slime/Magma Cube</summary><p>
-
-* TINY (size: 1)
-* SMALL (size: 2)
-* LARGE (size: 4)
-* HUGE (size: 8; does not spawn naturally)
-* An integer (1-32) can also be specified instead.</p></details>
-
-<details><summary>Wolf</summary><p>
-
-* Neutral (default)
-* Tamed
-* Angry </p></details>
-<details><summary>Villager</summary><p>
-
-* FARMER (default)
-* BUTCHER
-* LIBRARIAN
-* PRIEST
-* BLACKSMITH
-* BABY
-* You can combine BABY with any other type using the syntax: VILLAGER@BUTCHER!BABY </p></details>
-<details><summary>Zombie Pigman</summary><p>
-
-* BABY
-* ADULT
-* A zombie pigman's data value is an integer which determines how long it will remain angry (0 makes it neutral).</p></details>
-<details><summary>Mule, Donkey, Skeleton Horse, and Zombie Horse</summary><p>
-
-* BABY
-* ADULT
-* TAMED
-* UNTAMED
-* These 4 mobs utilize the same data. To specify a tamed, adult Skeleton Horse, use `SKELETON_HORSE@!TAMED!ADULT`
-
-</p></details>
-
-####
-Because I attempted to fix various data for newer mobs, the plugin will sometimes incorrectly interpret the separator ( `!` vs `!!` ) for some mobs. For example, one mob may require `!!` to work, whereas another requires just `!` This bug **cannot** be patched. If you are having any issues with detecting the mob, please try swapping the separator. If you are using `!` attempt `!!` and vice versa.
-</p></details>
-
-***
-
-<details><summary><b>Mob Equipment</b></summary><p>
-
-You can also specify equipment on mobs, as long as they're able to equip them. Mobs that can carry equipment in vanilla Minecraft are zombies, zombie pigmen, strays, husks, witches, vindicators, vexes, illusioner, wither skeletons, and skeletons.
-
-The format for specifying equipment on mobs follows below. Note that equipped mobs can both be specified as an object and as a drop.
+# Mob data
+Add keywords after **`@`**, separated by **`!`**, in any order:
 ```
-MOBNAME@eq:{slot}:{material}@{data}\!{enchantment}#{ench level}%{dropchance}!!{next slot...}
+MOB@KEYWORD!KEYWORD!KEYWORD
 ```
-* Slot refers to position. You can specify "head", "body", "mainhand", "offhand", "legs", or "feet". 
-* Material refers to the item name. 
-* Data refers to the item's damage value. 
-* The rest should be self-explanatory.
-
-You need "!!" rather than "!" as the main separator, and "\!" as the separator before any enchantments. This is because there is no easier way to parse the configuration. Here's an example that equips a skeleton with a diamond helmet (with Thorns 5) and a diamond sword (with sharpness 3):
+```yaml
+    "ZOMBIE@BABY":                          # baby zombies
+    "WOLF@TAMED!BABY":                      # tamed wolf puppies
+    "SHEEP@RED!SHEARED":                    # sheared red sheep
+    "HORSE@COLOR_WHITE!STYLE_BLACK_DOTS":   # white horses with black dots
 ```
-  SAND:
-    - drop: SKELETON@eq:head:DIAMOND_HELMET@\!THORNS#5%50!!eq:mainhand:DIAMOND_SWORD@\!DAMAGE_ALL#3%50
+- Keywords ignore case, spaces, **`-`** and **`_`** (**`LIGHT_BLUE`**, **`light blue`** and **`LightBlue`** all work).
+- As a **target or tool**, keywords narrow down which mobs match. Anything you don't list matches any value: **`SHEEP@RED`** matches red sheep, sheared or not.
+- As a **drop**, keywords set up the spawned mob.
+- Wrap the whole thing in quotes, like the examples. It's required inside lists, and safer everywhere.
+- **`/od id mob`** shows the data of the mob you're looking at.
+
+### Keywords for many mobs
+| Keywords                                                   | For                                                    | Meaning                  |
+|------------------------------------------------------------|--------------------------------------------------------|--------------------------|
+| **`BABY`**, **`ADULT`**                                    | Any mob that has a baby form                           | Age                      |
+| **`TAMED`** (or **`TAME`**), **`UNTAMED`** (or **`WILD`**) | Wolves, cats, parrots, horses, donkeys, mules, llamas… | Tamed by a player or not |
+| **`SADDLED`**, **`UNSADDLED`**                             | Pigs and striders                                      | Wearing a saddle or not  |
+
+### Keywords for specific mobs
+| Mob                           | Keywords                                                                                                                                                                                                                                                                                                                                                              |
+|-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`AXOLOTL`**                 | Variant: **`LUCY`**, **`WILD`**, **`GOLD`**, **`CYAN`**, **`BLUE`** (see [Axolotl.Variant](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/Axolotl.Variant.html))                                                                                                                                                                                          |
+| **`CAT`**                     | Type: **`TABBY`**, **`BLACK`**, **`RED`**, **`SIAMESE`**, **`BRITISH_SHORTHAIR`**, **`CALICO`**, **`PERSIAN`**, **`RAGDOLL`**, **`WHITE`**, **`JELLIE`**, **`ALL_BLACK`**. Collar: any dye color (see note below)                                                                                                                                                     |
+| **`CREEPER`**                 | **`POWERED`** (charged), **`UNPOWERED`**                                                                                                                                                                                                                                                                                                                              |
+| **`ENDERMAN`**                | **`CARRY`**, **`NOCARRY`**, or a block name for the block it's holding (Ex: **`ENDERMAN@GRASS_BLOCK`**)                                                                                                                                                                                                                                                               |
+| **`FOX`**                     | **`RED`**, **`SNOW`**                                                                                                                                                                                                                                                                                                                                                 |
+| **`FROG`**                    | **`TEMPERATE`**, **`WARM`**, **`COLD`**                                                                                                                                                                                                                                                                                                                               |
+| **`HORSE`**                   | Color: **`COLOR_WHITE`**, **`COLOR_CREAMY`**, **`COLOR_CHESTNUT`**, **`COLOR_BROWN`**, **`COLOR_BLACK`**, **`COLOR_GRAY`**, **`COLOR_DARK_BROWN`**. Markings: **`STYLE_NONE`**, **`STYLE_WHITE`**, **`STYLE_WHITEFIELD`**, **`STYLE_WHITE_DOTS`**, **`STYLE_BLACK_DOTS`**                                                                                             |
+| **`LLAMA`**                   | **`CREAMY`**, **`WHITE`**, **`BROWN`**, **`GRAY`**                                                                                                                                                                                                                                                                                                                    |
+| **`PARROT`**                  | **`RED`**, **`BLUE`**, **`GREEN`**, **`CYAN`**, **`GRAY`**                                                                                                                                                                                                                                                                                                            |
+| **`RABBIT`**                  | **`BROWN`**, **`WHITE`**, **`BLACK`**, **`BLACK_AND_WHITE`**, **`GOLD`**, **`SALT_AND_PEPPER`**, **`THE_KILLER_BUNNY`**                                                                                                                                                                                                                                               |
+| **`SHEEP`**                   | Wool: any dye color. **`SHEARED`**, **`UNSHEARED`**                                                                                                                                                                                                                                                                                                                   |
+| **`SLIME`**, **`MAGMA_CUBE`** | Size: **`TINY`** (1), **`SMALL`** (2), **`BIG`** (3), **`HUGE`** (4), or any number                                                                                                                                                                                                                                                                                   |
+| **`VILLAGER`**                | Profession: **`FARMER`**, **`LIBRARIAN`**, **`CLERIC`**, **`ARMORER`**, **`BUTCHER`**, **`CARTOGRAPHER`**, **`FISHERMAN`**, **`FLETCHER`**, **`LEATHERWORKER`**, **`MASON`**, **`SHEPHERD`**, **`TOOLSMITH`**, **`WEAPONSMITH`**, **`NITWIT`**, **`NONE`**. Biome type: **`PLAINS`**, **`DESERT`**, **`JUNGLE`**, **`SAVANNA`**, **`SNOW`**, **`SWAMP`**, **`TAIGA`** |
+| **`WOLF`**                    | **`ANGRY`**, **`NEUTRAL`**. Collar: any dye color                                                                                                                                                                                                                                                                                                                     |
+| **`ZOMBIFIED_PIGLIN`**        | A number: how long it stays angry                                                                                                                                                                                                                                                                                                                                     |
+
+Dye colors: **`WHITE`**, **`ORANGE`**, **`MAGENTA`**, **`LIGHT_BLUE`**, **`YELLOW`**, **`LIME`**, **`PINK`**, **`GRAY`**, **`LIGHT_GRAY`**, **`CYAN`**, **`PURPLE`**, **`BLUE`**, **`BROWN`**, **`GREEN`**, **`RED`**, **`BLACK`**.
+
+> **Cats:** **`BLACK`**, **`RED`** and **`WHITE`** are both cat types and dye colors, so **`CAT@BLACK`** means a black cat **with a black collar**. Use **`ALL_BLACK`** or another type name to avoid this.
+
+<!-- REVIEW (CoolLord22): the cat type/collar overlap (BLACK, RED, WHITE) could be fixed by requiring a prefix for the collar
+     (e.g. COLLAR_RED), the same way horses use COLOR_/STYLE_. Same idea would also make WOLF collars explicit. -->
+
+```yaml
+    "CREEPER@POWERED":
+        - drop: [DEFAULT, CREEPER_HEAD]
+    "SHEEP@PINK":
+        - drop: [DEFAULT, PINK_DYE]
+    "VILLAGER@LIBRARIAN":
+        - trigger: RIGHT_CLICK
+          tool: BOOK
+          consumetool: 1
+          drop: ENCHANTED_BOOK
 ```
-</p></details>
 
-***
-<details><summary><b>Mob Health</b></summary><p>
+# Equipment, health & names
+Mob data can also set equipment, maximum health and a custom name. These are most useful on **drops**, to spawn custom mobs.
 
-To specify the max health of a creature, simply use a number (as if it were a data value) followed by an "h". For example, `ZOMBIE@20h` means a zombie with a maximum health of 20 points.</p></details>
+| Part                           | Format                                                                                                            | Example                                                                           |
+|--------------------------------|-------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| Equipment                      | **`eq:SLOT:ITEM`**                                                                                                | **`eq:head:DIAMOND_HELMET`**                                                      |
+| Equipment drop chance          | **`eq:SLOT:ITEM%CHANCE`**                                                                                         | **`eq:mainhand:IRON_SWORD%10`** (10% chance to drop it when killed; default 100%) |
+| Equipment with item data       | The item's own **`@`**, as in any [item](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) | **`eq:head:LEATHER_HELMET@RED!protection#4`**                                     |
+| Enchanted equipment (shortcut) | Enchantments right after the item                                                                                 | **`eq:head:DIAMOND_HELMET!protection#4!thorns#3`**                                |
+| Health                         | A number followed by **`hp`**                                                                                     | **`40hp`** (20 hearts)                                                            |
+| Name                           | **`~`** and the name, at the **end**                                                                              | **`~&cZombie King`**                                                              |
 
-***
-<details><summary><b>Mob Names</b>
-</summary><p>
+Slots: **`head`**, **`chest`**, **`legs`**, **`feet`**, **`mainhand`**, **`offhand`** (**`helmet`**, **`chestplate`**, **`leggings`** and **`boots`** also work). The item can be any item, including [saved items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) (Ex: **`eq:mainhand:OD_ITEM@greatsword`**).
 
-You can specify drops to happen for only custom named mobs with the `~` symbol. Use Zombie@~Custom Name (color codes are supported!). If you want to include an `&` inside the mob's name, you MUST use `&&`. The plugin automatically replaces all occurrences of `_` with a space (` `). To specify an underscore inside the name, use `&_`. Lastly, to include very literally the text `&_` inside the name, use `&&_`. 
+Everything combines with **`!`**:
+```yaml
+    ZOMBIE:
+        - drop: "ZOMBIE@BABY!eq:head:GOLDEN_HELMET!eq:mainhand:GOLDEN_SWORD!sharpness#2!30hp~&6Tiny Tyrant"
+          chance: 1%
+          message.radius: "&6A Tiny Tyrant has appeared!"
+```
 
-If you want the drop to apply only to nameless, regular zombies, you must use `ZOMBIE@~:` This is because the `<name>` parameter is blank; essentially meaning a nameless zombie. This will make it so that named zombies will NOT perform the drop, but any unnamed zombies will. Do note that all data must be specified BEFORE the name. These guidelines apply for all creatures.</p></details>
+As a **target**, a name matches mobs with exactly that custom name (Ex: from a name tag):
+```yaml
+    "ZOMBIE~&6Tiny Tyrant":
+        - drop: [DEFAULT, GOLD_BLOCK]
+          message.server: "&6%p defeated the Tiny Tyrant!"
+```
 
-***
-<details><summary><b>Multiple Parameters</b></summary>
-<p>
+# Spawning mobs
+As a **drop**, a mob is spawned at the drop location. This works with all the mob data above, and with [loc-offset](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#loc-offset) to spawn it somewhere else.
 
-To specify multiple parameters on the same creature, you have to separate each type of parameter with a single exclamation mark, `!` To specify both data and names, the format is: `<MobName>@!<Data1>!<Data2>!<Etc><Name>` If you have any issues with this, it may be due to the following reason. The plugin will sometimes incorrectly interpret the separator ( `!` vs `!!` ) for some mobs. For example, one mob may require `!!` to work, whereas another requires just `!` This bug **cannot** be patched. If you are having any issues with detecting the mob, please try swapping the separator. If you are using `!` attempt `!!` and vice versa.
+| Drop                   | Spawns                                                                                                            |
+|------------------------|-------------------------------------------------------------------------------------------------------------------|
+| **`ZOMBIE`**           | A zombie                                                                                                          |
+| **`"ZOMBIE@BABY"`**    | A baby zombie                                                                                                     |
+| **`CREATURE_UNDEAD`**  | One random undead mob                                                                                             |
+| **`^CREATURE_UNDEAD`** | One of every undead mob                                                                                           |
+| **`SKELETON^SPIDER`**  | A spider with a skeleton riding it (Ex: a spider jockey)                                                          |
+| **`MYTHIC_MOB@name`**  | A MythicMobs mob (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items#mythic-mobs)) |
 
-</p></details>
+> **`ANY_CREATURE`** as a drop spawns a completely random mob, which can include bosses like the Wither or the Ender Dragon. Use a specific group instead.
+
+> Mobs spawned by OtherDrops don't trigger **`MOB_SPAWN`** drops again (see **`spawntrigger_ignores_otherdrops_spawn`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#mobs--spawning)), and spawning stops when a world reaches **`custom_spawn_limit`** mobs.

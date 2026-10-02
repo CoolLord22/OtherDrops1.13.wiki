@@ -1,4 +1,4 @@
-Besides normal items (see [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List) and the [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)) for the `ITEM@!ENCHANT#LEVEL!~Name;Lore` format), OtherDrops can use three kinds of "ready-made" items:
+Besides normal items (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) for the `ITEM@!ENCHANTMENT#LEVEL~Name;Lore` format), OtherDrops can use three kinds of "ready-made" items:
 
 | Identifier                             | What it is                                                 | Requires                                                              |
 |----------------------------------------|------------------------------------------------------------|-----------------------------------------------------------------------|
@@ -13,13 +13,10 @@ All three can be used anywhere an item is accepted:
 | **`drop:`**                     | `drop: OD_ITEM@greatsword`                     |
 | **`tool:`** / **`toolexcept:`** | `tool: MYTHIC_ITEM@SkeletonKingSword`          |
 | **`itemrequirement:`**          | `itemrequirement: OD_ITEM@ancient_key/q#1`     |
+| **`replacetool:`**              | `replacetool: OD_ITEM@cracked_pickaxe`         |
 | **`/od drop`**                  | `/odd NAMESPACE_ITEM@customrecipes:customlock` |
 
-> Quantity and chance work the same as normal items: **`drop: OD_ITEM@greatsword/2/10%`**, or with the **`quantity:`** and **`chance:`** parameters.
-
-<!-- REVIEW (CoolLord22): replacetool does NOT support these items. ToolDamage.replaceItem calls
-     ODItem.getMaterial(), which is null for a saved ItemStack, so "replacetool: OD_ITEM@x" would break.
-     Not listed above on purpose. -->
+> Quantity and chance work the same as normal items: **`drop: OD_ITEM@greatsword/2/10%`**, or with the **`quantity:`** and **`chance:`** parameters.  As a tool, **`tool: OD_ITEM@coin/5`** requires holding at least 5.
 
 # Saved items (OD_ITEM)
 Instead of writing long item strings like `DIAMOND_SWORD@!sharpness#5!unbreaking#3!~&6Greatsword;&7Forged in fire`, you can make the item in-game (with an anvil, another plugin, commands, etc.) and save it.

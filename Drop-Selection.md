@@ -157,11 +157,6 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
 - Use one or the other. If both are set, only **`drops.remove`** is used.
 - The filter only applies to items **dropped on the ground**. Items given straight to the player (**`flags: DROP_TO_INVENTORY`** or **`item_falls_on_ground: false`**) aren't filtered.
 
-<!-- REVIEW (CoolLord22): please sanity-check the CHEST example in game. The filter lives in DropType.drop(Location,
-     ItemStack, DropFlags), which ContentsDrop uses for container contents. DEFAULT keeps the chest item itself via
-     vanilla. Also confirm whether the vanilla contents spill is cancelled when CONTENTS is used, so the filter
-     actually has an effect. -->
-
 
 # Conditions that change things
 Most conditions only *look* at something. Two also *change* something:

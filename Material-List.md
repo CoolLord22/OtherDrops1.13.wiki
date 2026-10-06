@@ -56,13 +56,13 @@ Groups match many blocks or items at once. As a **target** or **tool**, a group 
 # Tag groups
 Every Minecraft block tag and item tag is also available as a group, named **`TAG_`** followed by the tag's name in upper case. They work as targets (block tags), tools and drops, just like the material groups above. As a drop, **`TAG_…`** drops one random member and **`EVERY_TAG_…`** (or **`^TAG_…`**) drops all of them.
 
-Minecraft tag | OtherDrops group | Contains
--- | -- | --
-`minecraft:logs` | **`TAG_LOGS`** | All logs and wood
-`minecraft:wool` | **`TAG_WOOL`** | All wool colors
-`minecraft:flowers` | **`TAG_FLOWERS`** | All flowers
-`minecraft:crops` | **`TAG_CROPS`** | Wheat, carrots, potatoes, beetroots…
-`minecraft:mineable/pickaxe` | **`TAG_MINEABLE/PICKAXE`** | Everything best mined with a pickaxe
+| Minecraft tag                | OtherDrops group           | Contains                             |
+|------------------------------|----------------------------|--------------------------------------|
+| `minecraft:logs`             | **`TAG_LOGS`**             | All logs and wood                    |
+| `minecraft:wool`             | **`TAG_WOOL`**             | All wool colors                      |
+| `minecraft:flowers`          | **`TAG_FLOWERS`**          | All flowers                          |
+| `minecraft:crops`            | **`TAG_CROPS`**            | Wheat, carrots, potatoes, beetroots… |
+| `minecraft:mineable/pickaxe` | **`TAG_MINEABLE/PICKAXE`** | Everything best mined with a pickaxe |
 
 All tag groups for your server are listed in **`known_lists/Tags.txt`**. The [Minecraft Wiki](https://minecraft.wiki/w/Tag) describes what each tag contains.
 
@@ -117,7 +117,9 @@ All tag groups for your server are listed in **`known_lists/Tags.txt`**. The [Mi
 | **`MYTHIC_MOB@name`**                           | A MythicMobs mob (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items#mythic-mobs))                                                                                                                                    |
 
 ### Projectiles
-After **`PROJECTILE_`**, use one of: **`ARROW`**, **`SPECTRALARROW`**, **`TIPPEDARROW`**, **`SNOWBALL`**, **`EGG`**, **`ENDERPEARL`**, **`POTION`**, **`EXPBOTTLE`**, **`FIREBALL`**, **`WITHERSKULL`**, **`FISHINGROD`**, **`ANY`**.
+After **`PROJECTILE_`**, use one of: **`ARROW`**, **`SPECTRAL_ARROW`**, **`TIPPED_ARROW`**, **`TRIDENT`**, **`SNOWBALL`**, **`EGG`**, **`ENDER_PEARL`**, **`POTION`** (splash and lingering), **`EXPERIENCE_BOTTLE`**, **`FIREBALL`** (any fireball), **`WITHER_SKULL`**, **`FIREWORK_ROCKET`** (from a crossbow), **`FISHING_ROD`** (the bobber), **`WIND_CHARGE`** (1.21+), or **`ANY`**. Underscores are optional (**`ENDERPEARL`** works too).
+
+> **`TIPPED_ARROW`** and **`SPECTRAL_ARROW`** are separate from **`ARROW`**: **`PROJECTILE_ARROW`** only matches plain arrows. To match any arrow, list them all: **`tool: [PROJECTILE_ARROW, PROJECTILE_TIPPED_ARROW, PROJECTILE_SPECTRAL_ARROW]`**.
 
 Add **`@`** and a shooter to only match projectiles fired by them:
 
@@ -138,6 +140,5 @@ Add **`@`** and a shooter to only match projectiles fired by them:
 
 > Conditions like **`lorename`**, **`loreline`** and **`permissions`** check the player who **fired** the projectile.
 
-<!-- REVIEW (CoolLord22): projectile names must match exactly, with no underscores (ENDER_PEARL / SPECTRAL_ARROW fail).
-     ProjectileAgent.parse already computes checkName (underscores stripped) but switches on name; switching on checkName
-     would accept both forms. Tridents, wind charges, shulker bullets, llama spit and firework rockets aren't supported. -->
+<!-- REVIEW (CoolLord22): shulker bullets and llama spit aren't supported (no item to identify them by). An ANY_ARROW group and
+     matching the projectile's own item (getItem / getWeapon) are planned with the projectile rework. -->

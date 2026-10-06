@@ -26,31 +26,32 @@ Any mob from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creat
 
 ### Special drops
 
-| Value                      | Drops                                                                                                                                                                                                       |
-|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`DEFAULT`**              | The normal vanilla drop. Combine it with other drops to *add* to the vanilla drop: **`drop: [DEFAULT, DIAMOND]`**                                                                                           |
-| **`NOTHING`**              | Nothing (removes the vanilla drop)                                                                                                                                                                          |
-| **`DENY`**                 | Cancels the event entirely: the block isn't broken, the item isn't dropped, the mob isn't hurt, etc.                                                                                                        |
-| **`THIS`** (or **`SELF`**) | The target itself (Ex: the block that was broken)                                                                                                                                                           |
-| **`CONTENTS`**             | The contents of the target (a chest's items, a mob's equipment, etc.). See [filtering with `drops.keep` / `drops.remove`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#content-filter). |
-| **`XP`**                   | Experience orbs                                                                                                                                                                                             |
-| **`MONEY`**                | Money, given straight to the player (requires Vault). See also the [money](#money) action.                                                                                                                  |
+| Value                      | Drops                                                                                                                                                                                                                                                                                   |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`DEFAULT`**              | The normal vanilla drop. Combine it with other drops to *add* to the vanilla drop: **`drop: [DEFAULT, DIAMOND]`**                                                                                                                                                                       |
+| **`NOTHING`**              | Nothing (removes the vanilla drop)                                                                                                                                                                                                                                                      |
+| **`DENY`**                 | Cancels the event entirely: the block isn't broken, the item isn't dropped, the mob isn't hurt, etc.                                                                                                                                                                                    |
+| **`THIS`** (or **`SELF`**) | The target itself, as the item you'd get with pick-block (Ex: redstone dust gives **`REDSTONE`**, a wall sign gives the sign, carrots give **`CARROT`**). Spawners and trial spawners keep their mob, and beehives and bee nests keep their bees and honey level, like with Silk Touch. |
+| **`CONTENTS`**             | The contents of the target (a chest's items, a mob's equipment, etc.). See [filtering with `drops.keep` / `drops.remove`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#content-filter).                                                                             |
+| **`XP`**                   | Experience orbs (use **`quantity:`** for the amount of XP). XP is added **on top of** the vanilla drop unless **`xp_overrides_default: true`** ([Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops)).                                  |
+| **`MONEY`**                | Money, given straight to the player (requires Vault; use **`quantity:`** for the amount). See also the [money](#money) action.                                                                                                                                                          |
 
 > By default, a custom drop **replaces** the vanilla drop. Use **`DEFAULT`** to keep it, or see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults).
 
 ### Lists and groups
 
-| Value                                   | Drops                                                                                           |
-|-----------------------------------------|-------------------------------------------------------------------------------------------------|
-| **`[A, B, C]`**                         | **All** of the listed drops                                                                     |
-| **`{A, B, C}`**                         | **One** of the listed drops, picked at random                                                   |
-| **`ANY_SWORD`**                         | One random item from a [group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List) |
-| **`EVERY_SWORD`** (or **`^ANY_SWORD`**) | Every item in a group                                                                           |
+| Value                                   | Drops                                                                                                                                                                                                              |
+|-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`[A, B, C]`**                         | **All** of the listed drops                                                                                                                                                                                        |
+| **`{A, B, C}`**                         | **One** of the listed drops, picked at random. If the pick is **`DEFAULT`**, or nothing is picked (shorthand chances under 100%), the vanilla drop happens. Add **`NOTHING`** as an entry to drop nothing instead. |
+| **`ANY_SWORD`**                         | One random item from a [group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List)                                                                                                                    |
+| **`EVERY_SWORD`** (or **`^ANY_SWORD`**) | Every item in a group                                                                                                                                                                                              |
 
 ```yaml
           drop: [COAL, IRON_INGOT, GOLD_INGOT]   # all three
           drop: {COAL, IRON_INGOT, GOLD_INGOT}   # one of the three
 ```
+> **Don't put quotes around a whole list.** **`[ ]`** and **`{ }`** are YAML lists here; in quotes they become a single name and the drop fails. Quote the **entries** inside instead when they need it: **`drop: {"DIAMOND_SWORD@sharpness#5~&bExcalibur", EMERALD}`**.
 
 ## How many and how likely
 
@@ -94,7 +95,7 @@ For a single drop, prefer **`quantity:`** and **`chance:`**. They're easier to r
 - **`chance:`** is rolled **first**, before anything else. A failed roll costs nothing.
 - The **shorthand chance** is rolled only when the section **runs**: after [weight / UNIQUE](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight) picked it, after any **`delay`**, and after **`itemrequirement`** items were taken and cooldowns started. A failed roll can still cost the player those, and a weighted pick can land on a section that then drops nothing.
 
-> In a **`{ }`** list, shorthand chances act as weights. If they add up to less than 100%, the rest is "nothing". If they add up to more, each is picked in proportion. With no chances, every entry is equally likely.
+> In a **`{ }`** list, shorthand chances act as weights. If they add up to less than 100%, the rest of the time nothing is picked and the **vanilla drop** happens (to drop nothing instead, add **`NOTHING`** with the remaining chance: **`{DIAMOND/1/10%, EMERALD/1/30%, NOTHING/1/60%}`**). If they add up to more, each is picked in proportion. With no chances, every entry is equally likely.
 
 ## Where and how it drops
 
@@ -115,6 +116,8 @@ For a single drop, prefer **`quantity:`** and **`chance:`**. They're easier to r
 
 ### `dropspread`
 **`true`** drops items one by one (scattered, like lapis from lapis ore). **`false`** drops them as a single stack. A chance (Ex: **`50%`**) decides randomly each time. Defaults to **`default_dropspread`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops).
+
+> **`dropspread`** only decides whether **one** drop's stack is split up. **`quantity:`** repeats the whole drop, so each repeat is already a separate item on the ground, whatever **`dropspread`** says.
 
 ### `loc-offset`
 **Alias:** `offsetloc`
@@ -208,6 +211,11 @@ Turns the target block into another block after the drop. Add a [block state](ht
       - drop: DIAMOND
         replacementblock: STONE
 ```
+> A fuller crop-harvesting example can be found at [Data Values](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#example-harvesting-crops-with-a-hoe).
+
+
+> **Timing:** on **`BREAK`** and **`BLOCK_PLACE`**, the new block is set **one tick later**, once Minecraft has finished breaking or placing. A placement still goes ahead (it's never undone); the placed block is then replaced. **`loc-offset`** doesn't move the replacement - it always replaces the target block.
+
 > Only blocks are allowed unless **`allow_any_replacementblock`** is turned on in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops).
 
 # Message actions
@@ -332,9 +340,6 @@ Gives potion effects. Format: **`EFFECT@DURATION@LEVEL`**, where duration is in 
 - Add **`.remove`** to a key to **remove** the listed effects instead (Ex: **`potioneffect.victim.remove`**).
 - **`potioneffect.drop`** applies the effects to the mobs this section drops.
 
-<!-- REVIEW (CoolLord22): same getByName() version caveat as potionrequirement (see Conditions REVIEW): modern names like
-     SLOWNESS only resolve on 1.20.5+, and the built-in "strength" alias maps to the legacy INCREASE_DAMAGE. -->
-
 ### `pset`
 Sets or changes a player's stats. Prefix the value with **`+`** to add or **`-`** to subtract, and always put it in **quotes**: YAML reads an unquoted **`-5`** as "set to -5".
 
@@ -433,23 +438,23 @@ Waits this many ticks (20 ticks = 1 second) before the section's drop **and all 
 
 > On **`BREAK`** and mob deaths, a delayed drop does **not** remove the vanilla drop (Ex: stone still drops cobblestone, on top of your drop). The vanilla drop is decided when the event happens, before the delayed drop has run.
 
-> **`PLAYER_RESPAWN`** always waits at least 1 tick. **`RIGHT_CLICK`** with **`replacetool`** also waits 1 tick, so the new tool isn't used straight away.
-
+> **`PLAYER_RESPAWN`** always waits at least 1 tick. With **`RIGHT_CLICK`**, **`replacetool`** swaps the tool **1 tick after** the click, so the click itself still uses the old tool (Ex: an empty bucket isn't emptied as the water bucket it's turning into). Everything else in the section happens straight away.
+> 
 # Variables
 These can be used in messages, titles, boss bars and commands. Some also work in [cooldown](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown) names.
 
-| Variable                                                   | Replaced with                                                                                                                                                                                         |
-|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`%p`** / **`%P`**                                        | Name of the player who caused the event (**`%P`**: upper case)                                                                                                                                        |
-| **`%v`**                                                   | Name of the target (block, mob or player)                                                                                                                                                             |
-| **`%t`** / **`%T`**                                        | Name of the tool (**`%T`**: upper case)                                                                                                                                                               |
-| **`%d`** / **`%D`**                                        | Name of what was dropped (**`%D`**: upper case). For lists, this is the list as written (Ex: **`[coal, iron ingot/25.0%]`**), so it reads best with single drops.                                     |
-| **`%q`**                                                   | The **`quantity:`** that was rolled (including Fortune). This isn't always the number of items: with **`drop: [COAL, IRON_INGOT/25%]`** and **`quantity: 5`**, **`%q`** is 5 even if 6 items dropped. |
-| **`%displayname`**                                         | Custom name of the tool item or mob (alias: **`%lorename`**)                                                                                                                                          |
-| **`%deathmessage`**                                        | The death message (player deaths only)                                                                                                                                                                |
-| **`%uuid`**                                                | UUID of the target mob/player (or the mob that spawned, for **`MOB_SPAWN`**)                                                                                                                          |
-| **`%loc.x`**, **`%loc.y`**, **`%loc.z`**, **`%loc.world`** | Where the event happened                                                                                                                                                                              |
-| **`%date`** / **`%time`**                                  | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))       |
+| Variable                                                   | Replaced with                                                                                                                                                                                                |
+|------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`%p`** / **`%P`**                                        | Name of the player who caused the event (**`%P`**: upper case)                                                                                                                                               |
+| **`%v`**                                                   | Name of the target (block, mob or player)                                                                                                                                                                    |
+| **`%t`** / **`%T`**                                        | Name of the tool (**`%T`**: upper case)                                                                                                                                                                      |
+| **`%d`** / **`%D`**                                        | What was dropped, as written in the config (**`%D`**: upper case). For items with data or lists this includes the extra text (Ex: **`[coal, iron ingot/25.0%]`**), so it reads best with plain single drops. |
+| **`%q`**                                                   | The **`quantity:`** that was rolled (including Fortune). This isn't always the number of items: with **`drop: [COAL, IRON_INGOT/25%]`** and **`quantity: 5`**, **`%q`** is 5 even if 6 items dropped.        |
+| **`%displayname`**                                         | Custom name of the tool item or mob (alias: **`%lorename`**)                                                                                                                                                 |
+| **`%deathmessage`**                                        | The death message (player deaths only)                                                                                                                                                                       |
+| **`%uuid`**                                                | UUID of the target mob/player (or the mob that spawned, for **`MOB_SPAWN`**)                                                                                                                                 |
+| **`%loc.x`**, **`%loc.y`**, **`%loc.z`**, **`%loc.world`** | Where the event happened                                                                                                                                                                                     |
+| **`%date`** / **`%time`**                                  | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))              |
 
 **Random text and numbers:**
 
@@ -472,15 +477,15 @@ These can be used in messages, titles, boss bars and commands. Some also work in
 # Targets
 Most actions accept a suffix that chooses who or where they apply to.
 
-| Suffix                                            | Applies to                                                                                                                                                                                 |
-|---------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *(none)* or **`.attacker`**                       | The player or mob that caused the event (**`sound`**: the target's location)                                                                                                               |
-| **`.victim`** (alias **`.target`**)               | The target: the mob or player hit, killed, clicked, etc.                                                                                                                                   |
-| **`.radius`**                                     | Every player within **`action_radius`** blocks of the event (default 10; see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous)) |
-| **`.world`**                                      | Every player in the same world                                                                                                                                                             |
-| **`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server                                                                                                                                                                 |
-| **`.drop`**                                       | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)                                                                                                        |
-| **`.steal`**                                      | Moves money from the victim to the attacker (**`money`** only)                                                                                                                             |
+| Suffix                                            | Applies to                                                                                                                                                                                                                                                                                    |
+|---------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *(none)* or **`.attacker`**                       | The player or mob that caused the event (**`sound`**: the target's location)                                                                                                                                                                                                                  |
+| **`.victim`** (alias **`.target`**)               | The target: the mob or player hit, killed, clicked, etc.                                                                                                                                                                                                                                      |
+| **`.radius`**                                     | Every player within **`action_radius`** blocks of the event location: the target block or mob (for projectiles, where it **hit**, not where it was fired from). Default 10; see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous)) |
+| **`.world`**                                      | Every player in the same world                                                                                                                                                                                                                                                                |
+| **`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server                                                                                                                                                                                                                                                                    |
+| **`.drop`**                                       | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)                                                                                                                                                                                                           |
+| **`.steal`**                                      | Moves money from the victim to the attacker (**`money`** only)                                                                                                                                                                                                                                |
 
 | Action                      | `.attacker`        | `.victim`        | `.radius`        | `.world`        | `.server`        | Other              |
 |-----------------------------|--------------------|------------------|------------------|-----------------|------------------|--------------------|

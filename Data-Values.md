@@ -87,6 +87,18 @@ The same pattern works for **`POTATOES`** (age 7), **`BEETROOTS`** (age 3) and *
 ## Spawners
 **`SPAWNER@MOB`** matches a spawner of that mob type (Ex: **`SPAWNER@ZOMBIE`**). Use any name from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures).
 
+### Keeping a spawner item's mob when it's placed
+A spawner item can carry a mob type (from **`drop: THIS`** on a spawner, or **`drop: SPAWNER@ZOMBIE`**), but Minecraft only applies it when an **op in creative mode** places it. Everyone else gets a pig spawner. This section puts the mob back for everyone - one section per mob type:
+```yaml
+    SPAWNER:
+        - trigger: BLOCK_PLACE
+          tool: "SPAWNER@ZOMBIE"
+          replacementblock: "SPAWNER@ZOMBIE"
+        - trigger: BLOCK_PLACE
+          tool: "SPAWNER@SKELETON"
+          replacementblock: "SPAWNER@SKELETON"
+```
+
 ## Old format
 Earlier versions used numbers and short names after **`@`** (Ex: **`WHEAT@7`**, **`OAK_STAIRS@NORTH`**). These still work, but are **deprecated and will be removed** in a future version. OtherDrops logs a warning for each one when the config loads, with the new format to use (Ex: **`WHEAT@7`** → **`WHEAT@[age=7]`**).
 
@@ -169,6 +181,8 @@ A dye color (**`RED`**, **`LIGHT_BLUE`**, **`PINK`**…, in any case) or a hex c
 ```
 > On 1.17, use the older effect names instead (Ex: **`INCREASE_DAMAGE`** for strength, **`SLOW`** for slowness).
 
+> **Tipped arrows** show only **1/8** of the duration in their tooltip (**`TIPPED_ARROW@slowness@200`** shows about 1 second). That's how Minecraft displays arrow effects; the full duration you wrote is what's applied.
+
 ### Fireworks
 **`effect=`** describes one explosion. Its parts are separated by **`:`**, in any order:
 - a shape: **`BALL`**, **`BALL_LARGE`**, **`STAR`**, **`BURST`** or **`CREEPER`** (default **`BALL`**),
@@ -195,14 +209,16 @@ Banner patterns are applied in the order written, on top of the banner's own col
 ```
 
 ### Bundles and crossbows
-List items by name, with **`*N`** for a count. [Saved items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) work too.
+List the items inside, separated by **`,`**, with **`*N`** for a count. Each one is a full item, so item data and [saved items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) work too. A crossbow with **`*3`** is loaded with three projectiles (pair it with **`multishot#1`**).
 ```yaml
           drop: "BUNDLE@contents=DIAMOND*3,EMERALD,OD_ITEM@coin"
-          drop: "CROSSBOW@charged=ARROW,ARROW,ARROW!multishot#1"
+          drop: "CROSSBOW@charged=TIPPED_ARROW@slowness@2000@1*3!multishot#1"
+          drop: 'BUNDLE@contents=DIAMOND_SWORD@sharpness#5\!unbreaking#3,EMERALD*2'
 ```
+> An item inside another item can't use **`,`** (it separates the list) or **`;`** (lore lines), so nested items can't have lore. Between a nested item's **own** entries, write **`\!`** - and wrap the whole thing in **single** quotes, since YAML rejects **`\!`** inside double quotes. **`/od id`** writes nested items this way, ready to paste.
 
 ### Player heads
-The player's name, **`%v`** for the victim, or a skin texture URL. With **`%v`**, a player drops their own head and mobs drop their Mojang head where one exists (creepers, zombies, skeletons, endermen…).
+The player's name, **`%v`** for the victim, or a skin texture URL. With **`%v`**, a player drops their own head.
 ```yaml
     PLAYER:
         - drop: PLAYER_HEAD@%v
@@ -211,7 +227,9 @@ The player's name, **`%v`** for the victim, or a skin texture URL. With **`%v`**
 ```
 > Skin URLs (**`PLAYER_HEAD@https://textures.minecraft.net/texture/…`**) need 1.18.1 or newer.
 
+> For **mobs**, **`%v`** can currently show the default skin. Use the mob's own head item instead (**`CREEPER_HEAD`**, **`ZOMBIE_HEAD`**, **`SKELETON_SKULL`**, **`WITHER_SKELETON_SKULL`**, **`PIGLIN_HEAD`**, **`DRAGON_HEAD`**), or a skin URL. Hold any head and use **`/od id`** to get its URL.
+
 ### Other items
-- **Spawners:** **`SPAWNER@ZOMBIE`** spawns that mob once placed.
+- **Spawners:** **`SPAWNER@ZOMBIE`** spawns that mob once placed. Outside creative mode, Minecraft drops the mob on placement unless you add the [placement section](#keeping-a-spawner-items-mob-when-its-placed).
 - **Filled maps:** **`FILLED_MAP@map=12`** shows map number 12.
 - **Tropical fish buckets:** **`TROPICAL_FISH_BUCKET@fish=KOB:ORANGE:WHITE`** (pattern, body color, pattern color).

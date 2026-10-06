@@ -71,7 +71,11 @@ Number-based conditions (**`height`**, **`lightlevel`**, **`attackrange`**) acce
 | `"=10"` or `10` | exactly 10                   |
 | `"<10"`         | less than 10                 |
 | `">10"`         | greater than 10              |
+| `"<=10"`        | 10 or less                   |
+| `">=10"`        | 10 or more                   |
 | `"5-10"`        | between 5 and 10 (inclusive) |
+
+Negative numbers work everywhere, which matters for **`height`** below Y=0: **`">-1"`** (above -1), **`"<=-32"`**, **`"-64--1"`** (between -64 and -1), **`"-10-10"`** (between -10 and 10).
 
 > Always put comparisons in **quotes**. Without quotes, YAML reads **`>`** as a special character and the line breaks.
 
@@ -79,7 +83,7 @@ Number-based conditions (**`height`**, **`lightlevel`**, **`attackrange`**) acce
 Anything that takes an amount (quantities, delays, levels) accepts a single number or a range written as **`MIN-MAX`** (Ex: **`1-5`**). A random value in the range is picked each time.
 
 ## Colors and variables
-Text values (messages, names, lore) support **`&`** color codes. Wrap them in quotes: **`"&aHello"`**. Many also support variables like **`%p`** (player name); see [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#variables).).
+Text values (messages, names, lore) support **`&`** color codes. Wrap them in quotes: **`"&aHello"`**. Many also support variables like **`%p`** (player name); see [Actions variables](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#variables).
 
 # Defaults
 Each drops file can have a **`defaults:`** section. Its values apply to **every** drop section in that file (not to included files), unless a section sets its own value.

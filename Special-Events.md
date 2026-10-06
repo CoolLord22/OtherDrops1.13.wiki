@@ -11,33 +11,31 @@ event: NAME@OPTION@OPTION
 Like every other action, the event only runs when the drop runs, so it respects **`chance:`**, **`delay:`** and every condition on the drop.
 
 # Events
-| Event              | Options                                | Usage                                                                                                                                                                                                                                                                   |
-|--------------------|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`EXPLOSION`**    | `<power>`, `FIRE`, `NOBREAK`, `PLAYER` | Creates an explosion. Power defaults to `4` (TNT). `FIRE` sets fire to blocks, `NOBREAK` stops blocks from being destroyed, `PLAYER` explodes at the player/tool instead of the drop location (for projectiles: at whoever or whatever fired it, including dispensers). |
-| **`LIGHTNING`**    | `HARMLESS`, `PLAYER`                   | Strikes lightning. `HARMLESS` shows the effect only (no damage or fire). `PLAYER` strikes the player/tool instead of the drop location (for projectiles: at whoever or whatever fired it, including dispensers).                                                        |
-| **`STORM`**        | `ON`, `OFF`, `<ticks>`                 | Starts or stops rain in the world. With a number, rain lasts that many ticks (default `2400` = 2 minutes). `ON` starts rain without changing how long it lasts. Doesn't run in Nether biomes.                                                                           |
-| **`THUNDERSTORM`** | `ON`, `OFF`, `<ticks>`                 | Same as `STORM`, but for thunder. Maximum `32767` ticks.                                                                                                                                                                                                                |
-| **`TREE`**         | `<TreeType>`                           | Grows a tree at the drop location. If that location is a solid block (Ex: the block you clicked), the tree grows **on top** of it. Defaults to `TREE` (oak). Needs a valid spot to grow (dirt or grass below, enough room).                                             |
-| **`FORCETREE`**    | `<TreeType>`                           | Same as `TREE`, but temporarily turns the block underneath into dirt so the tree always has something to grow on. The original block is put back afterwards. Blocks with inventories or special data (chests, spawners, signs, heads, etc.) are left alone.             |
-| **`SHEAR`**        | —                                      | Shears the target sheep.                                                                                                                                                                                                                                                |
-| **`UNSHEAR`**      | —                                      | Regrows the target sheep's wool.                                                                                                                                                                                                                                        |
-| **`SHEARTOGGLE`**  | —                                      | Shears the sheep if it has wool, regrows the wool if it's sheared.                                                                                                                                                                                                      |
-| **`DYE`**          | `<DyeColor>`                           | Dyes the target sheep. Without a color, a random color is picked.                                                                                                                                                                                                       |
 
+<!--StartFragment-->
+Event | Options | Usage
+-- | -- | --
+**`EXPLOSION`** | `<power>`, `FIRE`, `NOBREAK`, `PLAYER` | Creates an explosion. Power defaults to `4` (TNT). `FIRE` sets fire to blocks, `NOBREAK` stops blocks from being destroyed, `PLAYER` explodes at the player/tool instead of the drop location (for projectiles: at whoever or whatever fired it, including dispensers).
+**`LIGHTNING`** | `HARMLESS`, `PLAYER` | Strikes lightning. `HARMLESS` shows the effect only (no damage or fire). `PLAYER` strikes the player/tool instead of the drop location (for projectiles: at whoever or whatever fired it, including dispensers).
+**`STORM`** | `ON`, `OFF`, `<ticks>` | Starts or stops rain in the world. With a number, rain lasts that many ticks (default `2400` = 2 minutes). `ON` starts rain without changing how long it lasts. Doesn't run in Nether biomes.
+**`THUNDERSTORM`** | `ON`, `OFF`, `<ticks>` | Same as `STORM`, but for thunder. Maximum `32767` ticks.
+**`TREE`** | `<TreeType>` | Grows a tree at the drop location. If that location is a solid block (Ex: the block you clicked), the tree grows **on top** of it. Defaults to `TREE` (oak). Needs a valid spot to grow (dirt or grass below, enough room).
+**`FORCETREE`** | `<TreeType>` | Same as `TREE` (including growing on top of a clicked block), but temporarily turns the block underneath into dirt so the tree always has something to grow on. The original block is put back afterwards. Blocks with inventories or special data (chests, spawners, signs, heads, etc.) are left alone.
+**`SHEAR`** | — | Shears the target sheep.
+**`UNSHEAR`** | — | Regrows the target sheep's wool.
+**`SHEARTOGGLE`** | — | Shears the sheep if it has wool, regrows the wool if it's sheared.
+**`DYE`** | `<DyeColor>` | Dyes the target sheep. Without a color, a random color is picked.
+<!--EndFragment-->
 
 > Valid tree types can be found in Spigot's [TreeType](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/TreeType.html) list (Ex: `BIRCH`, `REDWOOD`, `JUNGLE`, `DARK_OAK`, `CHERRY`, `MANGROVE`). Valid colors are in **`known_lists/DyeColor.txt`**.
+
+> If a tree can't grow there (not enough room above, or unsuitable ground for `TREE`), nothing happens. With **`verbosity: high`** the console says why.
+
+> Events happen at the **event location** (the target block or mob). **`loc-offset`** and **`loc-randomise`** only move **drops**, not events.
 
 > `SHEAR`, `UNSHEAR`, `SHEARTOGGLE` and `DYE` only work when the target is a **`SHEEP`**. On any other target they are removed when the config loads.
 
 > Explosions are capped at power 100 unless **`override_explosion_cap`** is set to `true` in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration).
-
-<!-- REVIEW (CoolLord22): DYE without a color always picks a random color. DyeEvent.executeAt works out a color
-     from the dye the player is holding, but the following "if (colour == null)" block then overwrites it with a
-     random one. If the intent was "use the held dye", that's a bug; the table above describes current behaviour. -->
-
-<!-- REVIEW (CoolLord22): StormEvent.canRunFor(SimpleDrop) reads drop.getTarget().getLocation() while the config
-     is loading. For block/mob targets that location is probably null, which would throw an NPE on load.
-     Worth a quick in-game test of "event: STORM" before release. -->
 
 # Examples
 
@@ -82,7 +80,6 @@ Left-clicking any block with a stick grows a jungle tree on top of it. The coold
           event: TREE@SMALL_JUNGLE
           cooldown: magic_wand@1
 ```
-
 
 ## Replanting lumberjack
 Breaking an oak log with a golden axe has a 5% chance of growing a new oak tree in its place. This works best on the bottom log of a tree, since a tree needs dirt or grass underneath to grow (use `FORCETREE` to skip that requirement).

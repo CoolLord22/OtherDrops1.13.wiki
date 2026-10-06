@@ -64,7 +64,7 @@ itemrequirement: ITEM/q#QUANTITY/s#SLOTS
 |---------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `ITEM`        | ✔       | Any item, with any [item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) (Ex: **`NETHER_STAR@~&dMining Enhancer`**, **`LEATHER_HELMET@RED`**), or a [custom item](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) (**`OD_ITEM@key`**). The player's item must have everything you list. |
 | `/q#QUANTITY` |          | How many to **remove**. Can be a range (**`/q#1-3`**, a random amount each time). Leave it out (or use **`/q#0`**) to require the item without removing it.                                                                                                                                                                            |
-| `/s#SLOTS`    |          | Only look in these inventory slots. Comma-separated, ranges allowed (**`/s#0-8,40`**). Leave it out to search the whole inventory.                                                                                                                                                                                                     |
+| `/s#SLOTS`    |          | Only look in these inventory slots. Comma-separated, ranges allowed (**`/s#0-8,40`**). Leave it out to search the whole inventory - items are then taken from the **first** matching stacks, not necessarily the one in the player's hand. Use **`/s#40`** for the off hand.                                                           |
 
 | Slot                   | Location                            |
 |------------------------|-------------------------------------|
@@ -148,6 +148,7 @@ Light level (0-15) at the drop location. Uses [comparisons](https://github.com/C
 ```yaml
           lightlevel: "<8"
 ```
+> **How it's measured:** for air, glass, plants and other blocks light passes through, it's the light at the block itself. For solid blocks (which have no light inside them), it's the light on their **brightest open side** - so a block with a torch next to it counts as lit. It's the **combined** sky and block light, and sky light dims with the time of day: open sky reads about 15 at noon but about 4 at night. (The F3 screen shows sky light *before* that dimming, so it can say 15 while OtherDrops reads 4.)
 
 ### `distance`
 The drop location must be **further** than this many blocks from a point, measured horizontally (X and Z; Y is ignored). The point defaults to **0, 0**.
@@ -169,7 +170,7 @@ The side of the block that was clicked: **`UP`**, **`DOWN`**, **`NORTH`**, **`SO
 ### `msir`
 **Aliases:** `mobspawnerinradius`, `mobspawnerwithinradius`
 
-A mob spawner must be within this many blocks. Use **`msir.not`** (or `mobspawnerinradius.not`) to require that there is **no** spawner nearby.
+A mob spawner (a regular spawner or, on 1.21+, a trial spawner) must be within this many blocks. Use **`msir.not`** (or `mobspawnerinradius.not`) to require that there is **no** spawner nearby.
 ```yaml
     ZOMBIE:
         - drop: DEFAULT
@@ -296,11 +297,6 @@ Each entry is **`EFFECT`** or **`EFFECT@LEVEL`**. Level uses [comparisons](https
 ```
 > Levels are counted like in-game: **`STRENGTH@1`** is Strength I.
 
-<!-- REVIEW (CoolLord22): PotionEffectCondition uses PotionEffectType.getByName(). On 1.20.5+ the modern names used
-     above (STRENGTH, SLOWNESS) work. On 1.17-1.20.4 getByName only knows the legacy names (INCREASE_DAMAGE, SLOW),
-     so the examples fail there. Since the wiki is going modern-only, consider a lookup that tries
-     Registry.EFFECT / NamespacedKey.minecraft(name.toLowerCase()) first and falls back to getByName, so modern
-     names work on every supported version. Same applies to potioneffect actions. -->
 
 ### `jobs`
 **Requires:** [Jobs Reborn](https://www.spigotmc.org/resources/jobs-reborn.4216/)
@@ -329,7 +325,18 @@ Whether the target block was placed by a player or generated naturally. Values: 
 > Placement tracking started with OtherDrops **3.2.7**. Blocks placed before that count as **`NATURAL`**.
 
 ### `spawnedby`
-How the target mob was spawned. Accepts any of Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html) (also in **`known_lists/SpawnReason.txt`**).
+How the target mob was spawned. Accepts any of Spigot's [SpawnReasons](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/event/entity/CreatureSpawnEvent.SpawnReason.html) (also in **`known_lists/SpawnReason.txt`**). Some of the common ones:
+
+| Reason             | How the mob appeared         |
+|--------------------|------------------------------|
+| **`NATURAL`**      | Normal world spawning        |
+| **`SPAWNER`**      | A mob spawner                |
+| **`SPAWNER_EGG`**  | A player used a spawn egg    |
+| **`DISPENSE_EGG`** | A dispenser used a spawn egg |
+| **`BREEDING`**     | Bred by a player             |
+| **`COMMAND`**      | **`/summon`**                |
+| **`CUSTOM`**       | Spawned by a plugin          |
+
 ```yaml
     ZOMBIE:
         - spawnedby: [-SPAWNER, -SPAWNER_EGG] # mob came from any source except spawner or egg
@@ -366,12 +373,13 @@ The **name** links cooldowns together: sections that use the same name share the
           globalcooldown: bosskill@300
           cooldownmessage: "&cYou must wait %time seconds!"
 ```
-Both can be used together. For example, with **`cooldown: break@60`** and **`globalcooldown: serverbreak@30`**:
-
+Both can be used **in the same section**; the section then runs only when **both** timers have run out. For example, with **`cooldown: break@60`** and **`globalcooldown: serverbreak@30`**:
 - Player 1 triggers the drop. Both cooldowns start.
 - For 30 seconds, nobody can trigger it.
 - After 30 seconds, Player 2 can trigger it (Player 1 still has 30 seconds left). The global cooldown starts again.
 - After another 30 seconds, Player 1 can trigger it again, but Player 2 can't.
+
+> Cooldowns in **separate** sections are independent: each section only checks its own. So a **`cooldown`** section and a **`globalcooldown`** section for the same target can each run while the other is still cooling down. Put both in one section to require both.
 
 > **`cooldown`** is per player, so it's skipped when no player is involved (Ex: **`LEAF_DECAY`**). **`globalcooldown`** works for any trigger. Both are reset by **`/od reload`** and server restarts.
 

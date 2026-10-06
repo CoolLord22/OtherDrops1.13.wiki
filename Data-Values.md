@@ -1,6 +1,6 @@
 This page explains how to match or create blocks and items **in a particular state**: fully grown crops, full beehives, stairs facing a certain way, enchanted or renamed items, potions, dyed armor, and so on. For mobs (baby zombies, sheep colors…), see [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures).
 
-Jump to: [Block states](#block-states) · [Item data](#item-data)
+On this page: [Block states](#block-states) · [Item data](#item-data)
 
 # Block states
 Add the block's state after **`@`**, in square brackets. This is the same format Minecraft uses in commands like **`/setblock`** and on the F3 debug screen:

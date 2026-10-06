@@ -1,8 +1,21 @@
-* GriefPrevention
-* Jobs
-* MythicsMobs
-* Towny
-* WildStacker
-* Worldguard
+OtherDrops works on its own. These plugins are **optional**: when one is installed, OtherDrops detects it at startup and unlocks the features below. The console lists any it didn't find; that message is informational only.
 
-More formatting will be added soon...
+| Plugin                                                                           | What it adds                                                                                                                                               | Where it's documented                                                                   |
+|----------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| [**Vault**](https://www.spigotmc.org/resources/vault.34315/) + an economy plugin | Money rewards and penalties: **`money:`**, **`money.steal`**, and plain numbers in the quick format (**`ZOMBIE: 5`**)                                      | [Actions → money](Actions#money)                                                        |
+| [**WorldGuard**](https://enginehub.org/worldguard)                               | The **`region`** condition, and the **`WORLDGUARD_BUILD_PERMISSION`** flag (only run where the player may build)                                           | [Conditions → region](Conditions#region) · [flags](Conditions#flags)                    |
+| [**Towny**](https://www.spigotmc.org/resources/towny-advanced.72694/)            | The **`TOWNY_BUILD_PERMISSION`** flag                                                                                                                      | [Conditions → flags](Conditions#flags)                                                  |
+| [**GriefPrevention**](https://www.spigotmc.org/resources/griefprevention.1884/)  | The **`GRIEFPREVENTION_BUILD_PERMISSION`** flag                                                                                                            | [Conditions → flags](Conditions#flags)                                                  |
+| [**PlaceholderAPI**](https://www.spigotmc.org/resources/placeholderapi.6245/)    | Any placeholder in messages, commands and names: **`%:PAPI:player&_level%`** (write `&_` for the underscores in a placeholder)                             | [Actions → variables](Actions#variables)                                                |
+| [**MythicMobs**](https://www.spigotmc.org/resources/mythicmobs.5702/)            | Mythic mobs as targets and drops (**`MYTHIC_MOB@name`**), and Mythic items as drops and tools (**`MYTHIC_ITEM@name`**)                                     | [Saved & Custom Items → MythicMobs](Custom-Items#mythicmobs)                            |
+| [**Jobs Reborn**](https://www.spigotmc.org/resources/jobs-reborn.4216/)          | Triggers for job level-ups, experience and payments, and the **`jobs`** condition                                                                          | [Triggers → Jobs](Triggers#jobs-reborn-triggers) · [Conditions → jobs](Conditions#jobs) |
+| [**MobArena**](https://www.spigotmc.org/resources/mobarena.34110/)               | A flag to only run drops inside a running arena                                                                                                            | [Conditions → flags](Conditions#flags)                                                  |
+| [**WildStacker**](https://www.spigotmc.org/resources/wildstacker.87404/)         | When a stacked mob dies and an OtherDrops section runs, OtherDrops' drops are used instead of WildStacker multiplying the vanilla loot for the whole stack | *(automatic)*                                                                           |
+| [**mcMMO**](https://www.spigotmc.org/resources/mcmmo.64348/)                     | Optional: let players still earn mcMMO XP for blocks whose drops OtherDrops replaced                                                                       | [Global Configuration](Global-Configuration#miscellaneous)                              |
+
+> With WorldGuard installed, **`enable_wg_matching: true`** in the [Global Configuration](Global-Configuration#region-protection) makes **every** drop require build permission, as if each had the **`WORLDGUARD_BUILD_PERMISSION`** flag.
+
+<!-- REVIEW (CoolLord22): WildStacker: DropRunner.run() sets the stacked mob's temp loot table to AIR after ANY section runs,
+     including sections whose drop is DEFAULT - so "drop: DEFAULT" on a stack of 20 zombies would lose the stacked loot.
+     Worth checking; skipping the override when customDrop.isDefault() would fix it.
+     Heroes is detected but only used by the hidden /od heroestest debug command, so it's left out of this table. -->

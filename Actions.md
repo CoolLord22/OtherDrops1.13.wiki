@@ -1,6 +1,6 @@
 **Actions** decide *what happens* when a drop section runs: items or mobs appear, messages are sent, commands run, effects are applied, and so on. Every action is optional and independent. A section doesn't need a **`drop:`** at all; for example, a section with only **`message:`** just sends a message. See [Parameters](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters) for how a section is processed.
 
-Jump to: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · [Block actions](#block-actions) · [Message actions](#message-actions) · [Command actions](#command-actions) · [Player & mob actions](#player--mob-actions) · [Sound & visual actions](#sound--visual-actions) · [Timing](#timing) · [Variables](#variables) · [Targets](#targets)
+On this page: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · [Block actions](#block-actions) · [Message actions](#message-actions) · [Command actions](#command-actions) · [Player & mob actions](#player--mob-actions) · [Sound & visual actions](#sound--visual-actions) · [Timing](#timing) · [Variables](#variables) · [Targets](#targets)
 
 # Drop actions
 **`drop:`** decides what appears when the section runs. Below are all the kinds of things it can drop, then how to control the amount, the chance and where they appear.
@@ -78,7 +78,7 @@ The chance that the section runs at all. See [chance](https://github.com/CoolLor
 Inside **`drop:`** you can also give an amount and a chance for each individual drop, separated by **`/`**. This is mainly useful **inside lists**, where each entry needs its own amount or chance:
 ```yaml
           drop: [COAL/2, IRON_INGOT/1/25%]         # 2 coal, plus a 25% chance of an iron ingot
-          drop: {DIAMOND/1/10%, EMERALD/1/30%}     # 10% diamond, 30% emerald, 60% nothing
+          drop: {DIAMOND/1/10%, EMERALD/1/30%}     # 10% diamond, 30% emerald, 60% the vanilla drop
 ```
 For a single drop, prefer **`quantity:`** and **`chance:`**. They're easier to read. If you do combine them with the shorthand, this is how they work together: **`quantity:`** repeats the drop, and each repeat rolls the shorthand chance on its own (in lists too).
 

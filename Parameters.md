@@ -1,5 +1,7 @@
 Every drop in OtherDrops is a **drop section**: a list entry under a target (a block, mob, player, etc.) made of **parameters**. This page explains how a drop section is put together and processed, and lists every parameter with a link to its full documentation.
 
+On this page: [Anatomy](#anatomy-of-a-drop-section) · [How drops are processed](#how-a-drop-is-processed) · [Shared syntax](#shared-syntax) · [Defaults](#defaults) · [Parameter index](#parameter-index)
+
 | Page                                                                                   | What it covers                                                                      |
 |----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
 | **[Triggers](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)**             | *When* a drop section is checked (breaking, clicking, fishing, joining, etc.)       |

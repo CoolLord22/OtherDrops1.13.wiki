@@ -1,5 +1,7 @@
 Besides normal items (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) for the `ITEM@!ENCHANTMENT#LEVEL~Name;Lore` format), OtherDrops can use three kinds of "ready-made" items:
 
+On this page: [Saved items](#saved-items-od_item) · [Custom recipe items](#custom-recipe-items-namespace_item) · [MythicMobs](#mythicmobs) · [Examples](#examples)
+
 | Identifier                             | What it is                                                 | Requires                                                              |
 |----------------------------------------|------------------------------------------------------------|-----------------------------------------------------------------------|
 | **`OD_ITEM@<key>`**                    | Any item you saved in-game with **`/od saveitem`**         | —                                                                     |
@@ -16,7 +18,7 @@ All three can be used anywhere an item is accepted:
 | **`replacetool:`**              | `replacetool: OD_ITEM@cracked_pickaxe`         |
 | **`/od drop`**                  | `/odd NAMESPACE_ITEM@customrecipes:customlock` |
 
-> Quantity and chance work the same as normal items: **`drop: OD_ITEM@greatsword/2/10%`**, or with the **`quantity:`** and **`chance:`** parameters.  As a tool, **`tool: OD_ITEM@coin/5`** requires holding at least 5.
+> Quantity and chance work the same as normal items: **`drop: OD_ITEM@greatsword/2/10%`**, or with the **`quantity:`** and **`chance:`** parameters. As a tool, **`tool: OD_ITEM@coin/5`** requires holding at least 5.
 
 # Saved items (OD_ITEM)
 Instead of writing long item strings like `DIAMOND_SWORD@!sharpness#5!unbreaking#3!~&6Greatsword;&7Forged in fire`, you can make the item in-game (with an anvil, another plugin, commands, etc.) and save it.
@@ -30,7 +32,7 @@ Everything about the item is saved: name, lore, enchantments, attributes, item f
 
 > **Important:** the saved item keeps the **stack size** you were holding. If you saved a stack of 16, every drop of `OD_ITEM@key` gives 16. Save a single item unless you want a full stack each time.
 
-> Keys are **not case-sensitive** (they are stored in lowercase). Saving with a key that already exists **replaces** the old item.
+> Keys are **not case-sensitive** (they are always stored in lowercase). Saving with a key that already exists **replaces** the old item.
 
 Saved items are stored in **`plugins/OtherDrops/ODItems.yml`**:
 ```yaml

@@ -1,6 +1,6 @@
 This page covers mobs: how to name them, mob groups, and mob data (baby or adult, colors, variants, equipment, health and names). Mobs can be **targets** (killed, hit, clicked…), **tools** (the mob that caused something) and **drops** (spawned).
 
-Jump to: [Mob names](#mob-names) · [Mob groups](#mob-groups) · [Mob data](#mob-data) · [Equipment, health & names](#equipment-health--names) · [Spawning mobs](#spawning-mobs)
+On this page: [Mob names](#mob-names) · [Mob groups](#mob-groups) · [Mob data](#mob-data) · [Equipment, health & names](#equipment-health--names) · [Spawning mobs](#spawning-mobs)
 
 # Mob names
 Use Minecraft's entity names, in any case. Spaces, **`-`** and **`_`** are ignored, so **`ZOMBIE_VILLAGER`**, **`zombie villager`** and **`ZombieVillager`** are all the same. The full list for your server is in **`known_lists/EntityType.txt`**, or in Spigot's [EntityType list](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/entity/EntityType.html).

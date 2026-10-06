@@ -1,6 +1,6 @@
 **Conditions** decide *whether* a drop section runs. Every condition on a section must pass. See [Parameters](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#shared-syntax) for how lists, negation (**`-`**) and comparisons (**`"<10"`**) work in general. Anything different is noted below.
 
-Jump to: [Tool & item](#tool--item) · [Location](#location) · [Time & weather](#time--weather) · [Player](#player) · [Target](#target) · [Cooldowns](#cooldown) · [Flags](#flags)
+On this page: [Tool & item](#tool--item) · [Location](#location) · [Time & weather](#time--weather) · [Player](#player) · [Target](#target) · [Cooldowns](#cooldown) · [Flags](#flags)
 
 # Tool & item
 

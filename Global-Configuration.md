@@ -1,5 +1,7 @@
 This page covers **`plugins/OtherDrops/otherdrops-config.yml`**, which holds the global settings for OtherDrops. Your actual drops go in **`otherdrops-drops.yml`** (see [Home](https://github.com/CoolLord22/OtherDrops1.13/wiki)).
 
+On this page: [General](#general) · [Drops](#drops) · [Money](#money) · [Enchantments](#enchantments) · [Region protection](#region-protection) · [Mobs & spawning](#mobs--spawning) · [Miscellaneous](#miscellaneous) · [Known lists](#known-lists)
+
 The file is generated on first start. After changing it, run **`/od reload`** (see [Commands and Permissions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Commands-and-Permissions)).
 
 > If you are upgrading from an old version, OtherDrops will still read an old **`otherblocks-globalconfig.yml`** if no `otherdrops-config.yml` exists. An old **`plugins/OtherDrops_1.13`** folder is automatically copied into **`plugins/OtherDrops`** on startup and then deleted.
@@ -40,7 +42,7 @@ These decide whether a drop **replaces** the normal (vanilla) drop or is added *
 |-----------------------|---------|------------------------------------------------------------------------------|
 | **`money-precision`** | `2`     | Number of decimal places money drops are rounded to (also used in messages). |
 
-Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin. See [Customising Money & XP Drops](https://github.com/CoolLord22/OtherDrops1.13/wiki/Customising-Money-XP-Drops).
+Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin. See [money](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#money).
 
 # Enchantments
 | Key                                  | Default | Usage                                                                                                                                                                                                                                          |

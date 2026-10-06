@@ -1,6 +1,6 @@
 When several drop sections match the same event, these parameters decide **which** of them actually run. For the full processing order, see [How a drop is processed](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#how-a-drop-is-processed).
 
-Jump to: [chance](#chance) · [weight](#weight) · [UNIQUE](#unique) · [exclusive](#exclusive-removed) · [Drop groups](#drop-groups) · [Content filter](#content-filter) · [Conditions that change things](#conditions-that-change-things)
+On this page: [chance](#chance) · [weight](#weight) · [UNIQUE](#unique) · [exclusive](#exclusive-removed) · [Drop groups](#drop-groups) · [Content filter](#content-filter) · [Conditions that change things](#conditions-that-change-things)
 
 # chance
 The percent chance (0-100) that the section runs. The **`%`** is optional and decimals are allowed. If left out, the chance is **100%**.
@@ -100,8 +100,7 @@ A **drop group** bundles several drops under one set of conditions. The group is
 - **`trigger`** must be on the group, not on the drops inside it.
 - **`message`** on the group is sent to the player when at least one of the group's drops actually runs. If every drop inside fails (Ex: all their chance rolls miss), no message is sent.
 - **`weight`** and **`UNIQUE`** inside a group only compete with other drops in the same group.
-
-See [Drop Groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Groups) for more examples.
+- The group's message is sent at the moment of the event, so it pairs well with a **`delay`** on the drops inside: the player gets the message straight away and the drops a moment later.
 
 ## Example: fortune cookie
 Right-clicking with a saved fortune cookie item uses it up, shows a random fortune, and gives one weighted reward. (Example by Basd007.)

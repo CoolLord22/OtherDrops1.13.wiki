@@ -1,5 +1,7 @@
 A **trigger** decides *when* a drop section is checked. Set it with **`trigger:`** (aliases: **`triggers`**, **`trig`**). This page lists every trigger, what counts as its **target** (the key the drop section sits under) and its **tool** (what caused it).
 
+On this page: [Default trigger](#default-trigger) · [Block & entity triggers](#block--entity-triggers) · [Player triggers](#player-triggers) · [Jobs Reborn triggers](#jobs-reborn-triggers) · [Examples](#examples)
+
 ```yaml
     OAK_LEAVES:
         - trigger: LEAF_DECAY

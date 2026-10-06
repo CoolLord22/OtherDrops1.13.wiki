@@ -1,6 +1,6 @@
 This page lists everything you can use as a **target** (what the drop section sits under), a **[tool](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#tool)** (what caused the event) or a **[drop](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#drop-actions)**, apart from mobs (see [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures)) and saved/custom items (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items)).
 
-Jump to: [Blocks & items](#blocks--items) · [Material groups](#material-groups) · [Tag groups](#tag-groups) · [Special targets](#special-targets) · [Special tools](#special-tools)
+On this page: [Blocks & items](#blocks--items) · [Material groups](#material-groups) · [Tag groups](#tag-groups) · [Special targets](#special-targets) · [Special tools](#special-tools)
 
 # Blocks & items
 Use Minecraft's own block and item IDs, in any case. They're the same names as in **`/give`**, without the **`minecraft:`** prefix: **`minecraft:diamond_pickaxe`** → **`DIAMOND_PICKAXE`**.

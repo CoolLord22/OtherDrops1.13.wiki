@@ -102,7 +102,8 @@ Your config uses an older syntax that still works for now but will be removed. T
 #### How do I install beta builds of OtherDrops?
 Beta builds have the newest features and fixes before they reach Spigot. They're tested, but may still have bugs, so back up **`plugins/OtherDrops/`** first, and please report anything odd.
 1. Join our [Discord](https://discord.gg/eHBxk5q) and accept the rules.
-2. In the plugin selection channel, pick **Release Notifications and Beta Access**, then **Beta Builds**.
+2. In the [#plugin-selection](https://discord.com/channels/418432278113550337/604078032671473715) channel, find **Release Notifications and Beta Access**, then select **Beta Builds**.
+![Plugin Selection Menu](https://i.imgur.com/wIwt6VF.png)
 3. The beta updates channel appears. Download the jar from its most recent message, and install it like a normal update.
 
 For a stable version, use the latest release on [Spigot](https://www.spigotmc.org/resources/otherdrops-updated.51793/).

@@ -65,7 +65,7 @@ Minecraft sends a right-click once per hand. When **both** hands hold an item th
 # Questions about items and mobs
 
 #### How do I drop an item with a name, lore or enchantments?
-Hold a finished item in game and run **`/od id`**; it prints the exact config text. Or write it yourself: **`"DIAMOND_SWORD@sharpness#5~&bExcalibur;&7A legendary blade"`**. Everything you can set is on [Block & Item Data](Data-Values#item-data).
+Hold a finished item in game and run **`/od id`**; it prints the exact config text. Or write it yourself: **`"DIAMOND_SWORD@sharpness#5~&bExcalibur;&7A legendary blade"`**. Everything you can set is on [Items → Item data](Items#item-data).
 
 ---
 
@@ -75,12 +75,12 @@ Put the name in the tool: **`tool: "STICK~&aMagic Wand"`**. The player's item mu
 ---
 
 #### Can I use items from other plugins?
-Save the item with **`/od saveitem <key>`** and use **`OD_ITEM@<key>`** anywhere. MythicMobs items and custom recipe items are supported natively. See [Saved & Custom Items](Custom-Items).
+Save the item with **`/od saveitem <key>`** and use **`OD_ITEM@<key>`** anywhere. MythicMobs items and custom recipe items are supported natively. See [Saved & plugin items](Items#saved--plugin-items).
 
 ---
 
 #### How do I drop a mob with equipment or a name?
-**`drop: "ZOMBIE@BABY!eq:head:DIAMOND_HELMET~&cTiny Knight"`**. See [Creatures](Creatures#equipment-health--names).
+**`drop: "ZOMBIE@BABY!eq:head:DIAMOND_HELMET~&cTiny Knight"`**. See [Mobs](Mobs#equipment-health--names).
 
 ---
 

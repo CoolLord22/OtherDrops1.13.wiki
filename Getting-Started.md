@@ -1,15 +1,15 @@
-This page walks you through writing your own drops, from a single line up to complete sections with conditions and messages. It takes about ten minutes. After that, the reference pages ([Triggers](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers), [Conditions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions), [Actions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)…) cover every option in detail.
+This page walks you through writing your own drops, from a single line up to complete sections with conditions and messages. It takes about ten minutes. After that, the reference pages ([Triggers](Triggers), [Conditions](Conditions), [Actions](Actions)…) cover every option in detail.
 
 On this page: [Where drops go](#where-your-drops-go) · [Your first drop](#your-first-drop) · [Building a section](#building-up-a-section) · [The normal drop](#what-happens-to-the-normal-drop) · [Testing](#testing-your-drops) · [Several items](#dropping-several-items) · [Quick format](#the-quick-format) · [Next steps](#next-steps)
 
 # Where your drops go
 After the first start, OtherDrops creates **`plugins/OtherDrops/`** with:
 
-| File                        | What it's for                                                                                                         |
-|-----------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| **`otherdrops-drops.yml`**  | **Your drops.** This is the file you'll edit.                                                                         |
-| **`otherdrops-config.yml`** | Global settings (see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration)). |
-| **`includes/`**             | Example drop files you can switch on, and a good place for your own files.                                            |
+| File                        | What it's for                                                              |
+|-----------------------------|----------------------------------------------------------------------------|
+| **`otherdrops-drops.yml`**  | **Your drops.** This is the file you'll edit.                              |
+| **`otherdrops-config.yml`** | Global settings (see [Global Configuration](Global-Configuration)).        |
+| **`includes/`**             | Example drop files you can switch on, and a good place for your own files. |
 
 Everything goes under **`otherdrops:`** in the drops file:
 ```yaml
@@ -40,16 +40,16 @@ otherdrops:
 ```
 Breaking diamond ore now drops an emerald **instead of** a diamond.
 
-- **`DIAMOND_ORE`** is the **target**: what the drop is for. Targets can be blocks (**`OAK_LOG`**), mobs (**`ZOMBIE`**), players (**`PLAYER`**) or groups (**`ANY_LOG`**); see [Blocks & Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List) and [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) for more info on what these entail.
+- **`DIAMOND_ORE`** is the **target**: what the drop is for. [Targets](Targets-and-Tools) can be blocks (**`OAK_LOG`**), mobs (**`ZOMBIE`**), players (**`PLAYER`**) or groups (**`ANY_LOG`**); see [Blocks](Blocks), [Items](Items) and [Mobs](Mobs) for more info on what each of these entail.
 - Under it is a list of **sections**. Each section starts with **`- `** and is one rule: "*when this happens, under these conditions, do this.*"
 - **`drop: EMERALD`** is an **action**: what to drop.
 
-For a block, the drop happens when it's **broken**. For a mob, when it **dies**. That's the default **trigger**; other triggers (right-clicking, fishing, crops growing…) can be found on the [Triggers](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers) page.
+For a block, the drop happens when it's **broken**. For a mob, when it **dies**. That's the default **trigger**; other triggers (right-clicking, fishing, crops growing…) can be found on the [Triggers](Triggers) page.
 
 # Building up a section
 Let's turn that into something more interesting, one option at a time.
 
-**1. Make it rare** with drop-selection using [chance](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#chance):
+**1. Make it rare** with drop-selection using [chance](Drop-Selection#chance):
 ```yaml
     DIAMOND_ORE:
         - drop: EMERALD
@@ -57,7 +57,7 @@ Let's turn that into something more interesting, one option at a time.
 ```
 Now the section only runs a quarter of the time. The other 75%, it doesn't run at all, so the ore drops its normal diamond.
 
-**2. Require a tool** with a [condition](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions):
+**2. Require a tool** with a [condition](Conditions):
 ```yaml
     DIAMOND_ORE:
         - drop: EMERALD
@@ -66,7 +66,7 @@ Now the section only runs a quarter of the time. The other 75%, it doesn't run a
 ```
 Only diamond pickaxes can find the emerald. Note that EVERY condition must pass for the section to run.
 
-**3. Add a fun message** with an [action](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#message-actions):
+**3. Add a fun message** with an [action](Actions#message-actions):
 ```yaml
     DIAMOND_ORE:
         - drop: EMERALD
@@ -74,7 +74,7 @@ Only diamond pickaxes can find the emerald. Note that EVERY condition must pass 
           tool: DIAMOND_PICKAXE
           message: "&aYou're quite lucky, %p! &7You found an emerald!"    # new ACTION
 ```
-**`&a`** is the color code and **`%p`** is the player's name; see [variables](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#variables) for what else you can include in a message.
+**`&a`** is the color code and **`%p`** is the player's name; see [variables](Actions#variables) for what else you can include in a message.
 
 **4. Add a second section.** Each section is checked on its own, so one target can have as many as you like:
 ```yaml
@@ -91,14 +91,14 @@ Mining diamond ore at night now also gives 20 XP, whatever the tool, and indepen
 
 That's the whole model. Every option you'll find on the other pages is one of three kinds:
 
-| Kind                                                                                                                                                                      | Answers                 | Examples                                                        |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|-----------------------------------------------------------------|
-| [**Trigger**](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers)                                                                                                 | *When* is this checked? | **`BREAK`** (default), **`RIGHT_CLICK`**, **`FISH_CAUGHT`**     |
-| [**Conditions**](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions) and [**drop selection**](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection) | *Should* it run?        | **`tool`**, **`world`**, **`time`**, **`chance`**, **`weight`** |
-| [**Actions**](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions)                                                                                                  | *What* happens?         | **`drop`**, **`message`**, **`commands`**, **`potioneffect`**   |
+| Kind                                                                  | Answers                 | Examples                                                        |
+|-----------------------------------------------------------------------|-------------------------|-----------------------------------------------------------------|
+| [**Trigger**](Triggers)                                               | *When* is this checked? | **`BREAK`** (default), **`RIGHT_CLICK`**, **`FISH_CAUGHT`**     |
+| [**Conditions**](Conditions) and [**drop selection**](Drop-Selection) | *Should* it run?        | **`tool`**, **`world`**, **`time`**, **`chance`**, **`weight`** |
+| [**Actions**](Actions)                                                | *What* happens?         | **`drop`**, **`message`**, **`commands`**, **`potioneffect`**   |
 
 # What happens to the normal drop
-This is the part that surprises people most, so it's worth a minute:
+This is the part that surprises people most, so it's worth a minute.
 
 | When a section runs with…                                           | The normal (vanilla) drop…                                                                        | Configuration                        |
 |---------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|--------------------------------------|
@@ -117,17 +117,17 @@ To **add** something to the normal drop, you must include **`DEFAULT`**:
         - drop: [DEFAULT, GOLD_NUGGET]
           chance: 10%
 ```
-> The "replaced" / "added on top" defaults can be changed with **`loot_overrides_default`**, **`xp_overrides_default`** and **`money_overrides_default`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults).
+> The "replaced" / "added on top" defaults can be changed with **`loot_overrides_default`**, **`xp_overrides_default`** and **`money_overrides_default`** in the [Global Configuration](Global-Configuration#override-defaults).
 
 # Testing your drops
-| Command                    | Use it to                                                                                                                                                                                                                          |
-|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`/od reload`**           | Load your changes. **Read the console**: any section that couldn't be loaded is reported, with the reason.                                                                                                                         |
-| **`/od show DIAMOND_ORE`** | See every section OtherDrops loaded for a target.                                                                                                                                                                                  |
-| **`/od id`**               | Hold an item to see exactly how to write it in a config (enchantments, name, colors…). Also shows the block you're looking at, with its [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#block-states). |
-| **`/od drop EMERALD/3`**   | Try out a drop without editing the config.                                                                                                                                                                                         |
+| Command                    | Use it to                                                                                                                                                                   |
+|----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`/od reload`**           | Load your changes. **Read the console**: any section that couldn't be loaded is reported, with the reason.                                                                  |
+| **`/od show DIAMOND_ORE`** | See every section OtherDrops loaded for a target.                                                                                                                           |
+| **`/od id`**               | Hold an item to see exactly how to write it in a config (enchantments, name, colors…). Also shows the block you're looking at, with its [block state](Blocks#block-states). |
+| **`/od drop EMERALD/3`**   | Try out a drop without editing the config.                                                                                                                                  |
 
-> **Nothing happens?** Set **`verbosity: highest`** in **`otherdrops-config.yml`**, run **`/od reload`** and try again. The console then shows every section OtherDrops checked and which condition stopped it. Set it back to **`normal`** when you're done, as it's very chatty. The [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)) covers the most common mistakes.
+> **Nothing happens?** Set **`verbosity: highest`** in **`otherdrops-config.yml`**, run **`/od reload`** and try again. The console then shows every section OtherDrops checked and which condition stopped it. Set it back to **`normal`** when you're done, as it's very chatty. The [FAQ](Frequently-Asked-Questions-(FAQ)) covers the most common mistakes.
 
 # Dropping several items
 **`drop:`** can also take lists. These can be `[INCLUSIVE]` or `{EXCLUSIVE}`
@@ -146,9 +146,9 @@ Inside the drop you can optionally add an amount and chance directly: **`ITEM/AM
 ```
 > In a **`{ }`** list, if nothing is picked (the chances add up to less than 100%), the normal vanilla drop happens. Add **`NOTHING`** with the remaining chance to drop nothing instead i.e., **`{DIAMOND/1/10%, EMERALD/1/30%, NOTHING/1/60%}`**.
 
-> **NEVER put quotes around a whole list.** Quote individual entries instead if they need it: **`drop: [DEFAULT, "DIAMOND_SWORD~&bExcalibur"]`**.
+> ⚠️ **NEVER put quotes around a whole list.** Quote individual entries if they need it: **`drop: [DEFAULT, "DIAMOND_SWORD~&bExcalibur"]`**.
 
-Lists are handy for simple loot. When different items need **different conditions or messages**, give each its own section instead, or group them with a [drop group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#drop-groups). For more granular control, see [Drop Selection](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection) on conditions such as **`weight`** (pick one section out of several) and **`UNIQUE`**.
+Lists are handy for simple loot. When different items need **different conditions or messages**, give each its own section instead, or group them with a [drop group](Drop-Selection#drop-groups). For more granular control on when a drop triggers, see [Drop Selection](Drop-Selection) on conditions such as **`weight`** (pick one section out of several) and **`UNIQUE`**.
 
 # The quick format
 For the very simplest cases, a target can be followed by the drop directly, with no section at all. Keep in mind, the default trigger is `BREAK` (block broken, mob killed):
@@ -171,7 +171,7 @@ Each line is a shortcut for a one-section drop. The following two are identical,
 The quick format can't have conditions, messages, other triggers or multiple sections. **As soon as you need any of those, switch that target to the full format.** All examples on this wiki will use the full format for that reason.
 
 # Next steps
-- **See what's possible:** [Examples](https://github.com/CoolLord22/OtherDrops1.13/wiki/Basic-Examples) has ready-to-use configs, grouped by what they do.
-- **Look something up:** the [Parameter index](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#parameter-index) lists every option in one table, with a link to their full descriptions.
-- **Go deeper on items and mobs:** [Block & Item Data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values) (learn how to specify enchantments, custom display name, lores, potions, crop growth…) and [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) (specify baby mobs, sheep colors, custom mob equipment…).
-- **Stuck somewhere?** Check the [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)), or ask us for help on [Discord](https://discord.gg/eHBxk5q).
+- **See what's possible:** [Examples](Basic-Examples) has ready-to-use configs, grouped by what they do.
+- **Look something up:** the [Parameter index](Parameters#parameter-index) lists every option in one table, with a link to their full descriptions.
+- **Go deeper on blocks, items and mobs:**  [Blocks](Blocks#block-states) (specify crop growth, block states…), [Item Data](Items#item-data) (specify enchantments, custom display name, lores, potions, crop growth…) and [Creatures](Mobs) (specify baby mobs, sheep colors, custom mob equipment…).
+- **Stuck somewhere?** Check the [FAQ](Frequently-Asked-Questions-(FAQ)), or ask us for help on [Discord](https://discord.gg/eHBxk5q).

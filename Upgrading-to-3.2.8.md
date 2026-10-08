@@ -4,25 +4,25 @@ On this page: [Old formats](#old-formats-still-work-for-now) · [Removed](#remov
 
 # Old formats (still work for now)
 
-| Old                                       | New                                             | Notes                                                                                                         |
-|-------------------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
-| **`WHEAT@7`**                             | **`"WHEAT@[age=7]"`**                           | Block data now uses Minecraft's own block states. See [Block states](Data-Values#block-states).               |
-| **`OAK_STAIRS@NORTH`**                    | **`"OAK_STAIRS@[facing=north]"`**               | Only the properties you list are checked.                                                                     |
-| **`SPECIAL_LEAFDECAY`**                   | **`ANY_LEAVES`** with **`trigger: LEAF_DECAY`** | Or **`TAG_LEAVES`** for every leaf type.                                                                      |
-| **`WOLF@TAMED!!BABY`**, **`WOLF@!TAMED`** | **`"WOLF@TAMED!BABY"`**                         | Mob data is separated by a single **`!`**, in any order. See [Mob data](Creatures#mob-data).                  |
-| **`DIAMOND_SWORD@!SHARPNESS#5~Name`**     | **`"DIAMOND_SWORD@sharpness#5~Name"`**          | Item data can be in any order; a leading **`!`** is no longer needed. See [Item data](Data-Values#item-data). |
+| Old                                       | New                                             | Notes                                                                                                   |
+|-------------------------------------------|-------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| **`WHEAT@7`**                             | **`"WHEAT@[age=7]"`**                           | Block data now uses Minecraft's own block states. See [Block states](Blocks#block-states).              |
+| **`OAK_STAIRS@NORTH`**                    | **`"OAK_STAIRS@[facing=north]"`**               | Only the properties you list are checked.                                                               |
+| **`SPECIAL_LEAFDECAY`**                   | **`ANY_LEAVES`** with **`trigger: LEAF_DECAY`** | Or **`TAG_LEAVES`** for every leaf type.                                                                |
+| **`WOLF@TAMED!!BABY`**, **`WOLF@!TAMED`** | **`"WOLF@TAMED!BABY"`**                         | Mob data is separated by a single **`!`**, in any order. See [Mob data](Mobs#mob-data).                 |
+| **`DIAMOND_SWORD@!SHARPNESS#5~Name`**     | **`"DIAMOND_SWORD@sharpness#5~Name"`**          | Item data can be in any order; a leading **`!`** is no longer needed. See [Item data](Items#item-data). |
 
 > Hold any item and run **`/od id`** to get it in the current format.
 
 # Removed
 
-| Removed                                                                           | Use instead                                                                                                                         |
-|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| **`exclusive:`**                                                                  | **`weight:`** (pick one section out of several). **`exclusive`** is ignored, with a warning. See [weight](Drop-Selection#weight).   |
-| **`RICHRED`**, **`RICHGREEN`** and other named rich colors                        | Hex colors: **`"LEATHER_CHESTPLATE@#AA0000"`**                                                                                      |
-| **`THIS`** in spawner and spawn egg names                                         | The mob name: **`SPAWNER@ZOMBIE`**, **`ZOMBIE_SPAWN_EGG`**                                                                          |
-| A plain number on items without durability (**`STONE@3`**)                        | Nothing; it has no meaning on those items, and now logs a warning                                                                   |
-| Pre-1.13 names (**`GOLD_SPADE`**, **`LEAVES@BIRCH`**, **`PROJECTILE_SNOW_BALL`**) | Minecraft's current names: **`GOLDEN_SHOVEL`**, **`BIRCH_LEAVES`**, **`PROJECTILE_SNOWBALL`**. See [Blocks & Items](Material-List). |
+| Removed                                                                           | Use instead                                                                                                                                                    |
+|-----------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`exclusive:`**                                                                  | **`weight:`** (pick one section out of several). **`exclusive`** is ignored, with a warning. See [weight](Drop-Selection#weight).                              |
+| **`RICHRED`**, **`RICHGREEN`** and other named rich colors                        | Hex colors: **`"LEATHER_CHESTPLATE@#AA0000"`**                                                                                                                 |
+| **`THIS`** in spawner and spawn egg names                                         | The mob name: **`SPAWNER@ZOMBIE`**, **`ZOMBIE_SPAWN_EGG`**                                                                                                     |
+| A plain number on items without durability (**`STONE@3`**)                        | Nothing; it has no meaning on those items, and now logs a warning                                                                                              |
+| Pre-1.13 names (**`GOLD_SPADE`**, **`LEAVES@BIRCH`**, **`PROJECTILE_SNOW_BALL`**) | Minecraft's current names: **`GOLDEN_SHOVEL`**, **`BIRCH_LEAVES`**, **`PROJECTILE_SNOWBALL`**. See [Blocks](Blocks#block-names) and [Items](Items#item-names). |
 
 # Behaviour changes to check
 These don't produce warnings, so check whether your config relies on the old behaviour.

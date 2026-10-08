@@ -11,7 +11,7 @@ Out of the box it does nothing; **you** decide what changes.
 | **Write my first drops**           | [🚀 Getting Started](Getting-Started): a 10-minute walkthrough              |
 | **See what's possible**            | [💡 Examples](Basic-Examples): ready-to-use configs                         |
 | **Look up an option**              | [📇 Parameter index](Parameters#parameter-index): every option in one table |
-| **Find a block, item or mob name** | [Blocks & Items](Material-List) · [Creatures](Creatures)                    |
+| **Find a block, item or mob name** | [Blocks](Blocks) · [Items](Items) · [Mobs](Mobs)                            |
 | **Fix a drop that doesn't work**   | [❓ FAQ & troubleshooting](Frequently-Asked-Questions-(FAQ))                |
 | **Upgrade from an older version**  | [⬆️ Upgrading to 3.2.8](Upgrading-to-3.2.8)                                 |
 

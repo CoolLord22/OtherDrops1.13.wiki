@@ -12,10 +12,10 @@
 * [Special Events](Special-Events)
 
 **Targets & items**
-* [Blocks & Items](Material-List)
-* [Block & Item Data](Data-Values)
-* [Creatures](Creatures)
-* [Saved & Custom Items](Custom-Items)
+* [Overview](Targets-and-Tools)
+* [Blocks](Blocks)
+* [Items](Items)
+* [Mobs](Mobs)
 
 **More**
 * [Examples](Basic-Examples)

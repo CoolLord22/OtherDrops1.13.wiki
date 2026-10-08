@@ -7,40 +7,52 @@ On this page: [Tool & item](#tool--item) · [Location](#location) · [Time & wea
 ### `tool`
 **Aliases:** `tools`, `agent`, `agents`
 
-What caused the event. For players this is the item in the hand they used. It can also be a mob, a projectile, an explosion or a damage cause.
+**What caused the event.** When a player did it, that's the **item** in the hand they used. When nobody was holding anything, it's the **thing** that caused it: a mob, a projectile, an explosion or a type of damage. Full lists of every kind of tool are on [Targets & Tools](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#tools).
+
+**Item tools** (the player's item: usually for triggers involving breaking, clicking, hitting, killing, eating, fishing…):
 ```yaml
-# Item tools (typically seen in interact, break, hit, kill style events)
-          tool: ANY_PICKAXE                               # using a pickaxe 
-          tool: [DIAMOND_PICKAXE, NETHERITE_PICKAXE]      # using only diamond or netherite pickaxe
-          tool: [ANY, -WOODEN_PICKAXE]                    # using any item except a wooden pickaxe
-          tool: DIAMOND_SWORD@!sharpness#5!~&bExcalibur   # using a diamond sword with sharpness V named &bExcalibur
-
-# Entity tools (typically seen in hit, damage, kill style events)
-          tool: SKELETON           # caused by a skeleton 
-          tool: PROJECTILE_ARROW   # caused by an arrow projectile 
-          tool: DAMAGE_FALL        # caused by fall damage 
+          tool: ANY_PICKAXE                                 # any pickaxe
+          tool: [DIAMOND_PICKAXE, NETHERITE_PICKAXE]        # only a diamond or netherite pickaxe
+          tool: [ANY, -WOODEN_PICKAXE]                      # anything except a wooden pickaxe
+          tool: "DIAMOND_SWORD@sharpness#5~&bExcalibur"     # a Sharpness V diamond sword named Excalibur
+          tool: AIR                                         # both hands empty
 ```
-| Accepted values                                                                                                                                                                  | See                                                                                                                                                                    |
-|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Items and blocks (with optional enchantments, name and lore)                                                                                                                     | [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List), [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) | [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List), [FAQ](https://github.com/CoolLord22/OtherDrops1.13/wiki/Frequently-Asked-Questions-(FAQ)) |
-| Item groups like **`ANY_PICKAXE`**, **`ANY_SWORD`** and **`TAG_`** groups                                                                                                        | [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List)                                                                                       |
-| Reserved **`ANY`**, **`ANY_CREATURE`**, **`ANY_PROJECTILE`**, **`ANY_EXPLOSION`**, **`ANY_DAMAGE`**, **`PLAYER`**, mob types, **`PROJECTILE_`**, **`EXPLOSION_`**, **`DAMAGE_`** | [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List), [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures)             |
-| **`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**, **`MYTHIC_MOB@`**                                                                                                     | [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items)                                                                                         |
 
-> If no **`tool`** is set, any tool matches.
+**Causation tools** (no item involved: usually for triggers involving mob attacks, projectiles, explosions, environmental damage):
+```yaml
+          tool: SKELETON                    # caused by a skeleton
+          tool: CREATURE_UNDEAD             # caused by any undead mob
+          tool: PROJECTILE_ARROW@PLAYER     # an arrow shot by a player
+          tool: EXPLOSION_CREEPER           # a creeper explosion
+          tool: DAMAGE_FALL                 # fall damage
+```
 
-> **Excluding tools:** a **`tool`** list needs at least one allowed entry. **`tool: -WOODEN_PICKAXE`** on its own never matches; write **`tool: [ANY, -WOODEN_PICKAXE]`** instead.
+| Tool Type                                                                                   | See                                                                                                                                              |
+|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| An item, with optional enchantments, name, lore and other data                              | [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items), [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-data) |
+| An item group or tag (**`ANY_PICKAXE`**, **`ANY_SWORD`**, **`TAG_…`**)                      | [Item groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-groups)                                                               |
+| A saved or external plugin item (**`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**) | [Saved & plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items)                                              |
+| A mob or mob group (the attacker), or a MythicMobs mob (**`MYTHIC_MOB@`**)                  | [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs), [MythicMobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#mythicmobs)  |
+| A player or permission group (**`PLAYER`**, **`PLAYERGROUP@role`**)                         | [Players](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#players)                                                                        |
+| A projectile, explosion or damage type (**`PROJECTILE_`**, **`EXPLOSION_`**, **`DAMAGE_`**) | [Causes](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#causes-damage-projectiles--explosions)                              |
+| A wildcard (**`ANY`**, **`ANY_OBJECT`**, **`AIR`**, **`ANY_CREATURE`**, **`ANY_DAMAGE`**…)  | [Wildcards](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#wildcards)                                                       |
+
+If no tool is set, any tool matches.
+
+> **Excluding tools:** a tool list needs at least one allowed entry. **`tool: -WOODEN_PICKAXE`** on its own never matches; write **`tool: [ANY, -WOODEN_PICKAXE]`** instead.
 
 > **`toolexcept:`** (aliases: `toolsexcept`, `agentexcept`, `agentsexcept`) works the same as adding **`-`** entries to **`tool`**, but it is only read when **`tool`** is also set. Using the **`-`** form inside **`tool`** is clearer.
 
-> **Groups ignore enchantments, names and lore.** For groups like **`ANY_PICKAXE`** or **`TAG_`** groups, only the item type is checked, and anything after **`@`** is silently ignored: **`tool: ANY_PICKAXE@!silk_touch#1`** matches **any** pickaxe. To require an enchantment, list each item instead (**`tool: [DIAMOND_PICKAXE@!silk_touch#1, NETHERITE_PICKAXE@!silk_touch#1]`**). To require a name or lore line, keep the group and add **[`lorename`](#lorename)** or **[`loreline`](#loreline)**, which work with groups.
+> **Groups ignore item data.** For groups like **`ANY_PICKAXE`** or **`TAG_`** groups, only the item type is checked, and anything after **`@`** is ignored: **`tool: ANY_PICKAXE@silk_touch#1`** matches any pickaxe. To require an enchantment, list each item instead (**`tool: [DIAMOND_PICKAXE@silk_touch#1, NETHERITE_PICKAXE@silk_touch#1]`**). To require a name or lore line, keep the group and add **[`lorename`](#lorename)** or **[`loreline`](#loreline)**, which work with groups.
 
-> Enchantment matching is exact by default: a tool set as **`DIAMOND_PICKAXE@!efficiency#5`** won't match a pickaxe that also has unbreaking. Change this with **`enchantments_restrict_matching`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#enchantments).
+> **Enchantment matching is exact by default:** a tool set as **`DIAMOND_PICKAXE@efficiency#5`** won't match a pickaxe that also has Unbreaking. Change this with **`enchantments_restrict_matching`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#enchantments).
+
+> **Right-clicks** are checked once per hand that holds something; see [Hands](https://github.com/CoolLord22/OtherDrops1.13/wiki/Triggers#block--entity-triggers).
 
 ### `lorename`
 **Aliases:** `displayname`
 
-The tool's display name must match exactly (not case-sensitive). Supports **`&`** color codes, so wrap the value in quotes.
+The tool's display name must match exactly. Supports **`&`** color codes, so wrap the value in quotes.
 ```yaml
           tool: DIAMOND_SHOVEL
           lorename: "&aSuper Shovel"
@@ -48,7 +60,7 @@ The tool's display name must match exactly (not case-sensitive). Supports **`&`*
 > Also works for projectiles. It checks the item held by the player who shot it.
 
 ### `loreline`
-One line of the tool's lore must match exactly. Case-sensitive, and supports **`&`** color codes.
+One line of the tool's lore must match exactly. Supports **`&`** color codes.
 ```yaml
           tool: ANY_PICKAXE
           loreline: "&7Ore Finder"
@@ -56,15 +68,15 @@ One line of the tool's lore must match exactly. Case-sensitive, and supports **`
 > The item can have other lore lines; only one needs to match. Works for projectiles the same way as **`lorename`**.
 
 ### `itemrequirement`
-The player must have the item(s) in their inventory. By default the item is only checked. Add a quantity to also **remove** it.
+The player must have the item(s) in their inventory. By default the item is only checked. Adding a quantity to also **remove** it.
 ```
 itemrequirement: ITEM/q#QUANTITY/s#SLOTS
 ```
-| Part          | Required | Usage                                                                                                                                                                                                                                                                                                                                  |
-|---------------|----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ITEM`        | ✔       | Any item, with any [item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data) (Ex: **`NETHER_STAR@~&dMining Enhancer`**, **`LEATHER_HELMET@RED`**), or a [custom item](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) (**`OD_ITEM@key`**). The player's item must have everything you list. |
-| `/q#QUANTITY` |          | How many to **remove**. Can be a range (**`/q#1-3`**, a random amount each time). Leave it out (or use **`/q#0`**) to require the item without removing it.                                                                                                                                                                            |
-| `/s#SLOTS`    |          | Only look in these inventory slots. Comma-separated, ranges allowed (**`/s#0-8,40`**). Leave it out to search the whole inventory - items are then taken from the **first** matching stacks, not necessarily the one in the player's hand. Use **`/s#40`** for the off hand.                                                           |
+| Part          | Required | Usage                                                                                                                                                                                                                                                                                                                                                  |
+|---------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ITEM`        | ✔       | Any item, with any [item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-data) (Ex: **`NETHER_STAR@~&dMining Enhancer`**, **`LEATHER_HELMET@RED`**), or a [saved or plugin item](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items) (**`OD_ITEM@key`**). The player's item must have everything you list. |
+| `/q#QUANTITY` |          | How many to **remove**. Can be a range (**`/q#1-3`**, a random amount each time). Leave it out (or use **`/q#0`**) to require the item without removing it.                                                                                                                                                                                            |
+| `/s#SLOTS`    |          | Only look in these inventory slots. Comma-separated, ranges allowed (**`/s#0-8,40`**). Leave it out to search the whole inventory - items are then taken from the **first** matching stacks, not necessarily the one in the player's hand. Use **`/s#40`** for the off hand.                                                                           |
 
 | Slot                   | Location                            |
 |------------------------|-------------------------------------|
@@ -390,11 +402,11 @@ Both can be used **in the same section**; the section then runs only when **both
 
 Extra switches for a drop section. Several can be combined as a list: **`flags: [UNIQUE, WORLDGUARD_BUILD_PERMISSION]`**.
 
-| Flag                                   | Usage                                                                                                                                                                                                                                            |
-|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`WORLDGUARD_BUILD_PERMISSION`**      | Only run if the player can build here according to WorldGuard. Can be turned on for every drop with **`enable_wg_matching`** ([Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#region-protection)). |
-| **`TOWNY_BUILD_PERMISSION`**           | Only run if the player can build here according to Towny.                                                                                                                                                                                        |
-| **`GRIEFPREVENTION_BUILD_PERMISSION`** | Only run if the player can build here according to GriefPrevention.                                                                                                                                                                              |
-| **`IN_MOB_ARENA`**                     | Only run inside a running MobArena arena. Without this flag, drops **never** run inside running arenas.                                                                                                                                          |
-| **`UNIQUE`**                           | Only one section can run. See [Drop Selection](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique).                                                                                                                         |
-| **`DROP_TO_INVENTORY`**                | Put dropped items straight into the player's inventory. Items that don't fit fall on the ground.                                                                                                                                                 |
+| Flag                                      | Usage                                                                                                                                                                                                                                            |
+|-------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`WORLDGUARD_BUILD_PERMISSION`**         | Only run if the player can build here according to WorldGuard. Can be turned on for every drop with **`enable_wg_matching`** ([Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#region-protection)). |
+| **`TOWNY_BUILD_PERMISSION`**              | Only run if the player can build here according to Towny.                                                                                                                                                                                        |
+| **`GRIEFPREVENTION_BUILD_PERMISSION`**    | Only run if the player can build here according to GriefPrevention.                                                                                                                                                                              |
+| **`IN_MOB_ARENA`**                        | Only run inside a running MobArena arena. Without this flag, drops **never** run inside running arenas.                                                                                                                                          |
+| **`UNIQUE`**                              | Only one section can run. See [Drop Selection](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#unique).                                                                                                                         |
+| **`DROP_TO_INVENTORY`** (not a condition) | Put dropped items straight into the player's inventory. Items that don't fit fall on the ground.                                                                                                                                                 |

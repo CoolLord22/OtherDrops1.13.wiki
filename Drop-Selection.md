@@ -106,7 +106,7 @@ A **drop group** bundles several drops under one set of conditions. The group is
 Right-clicking with a saved fortune cookie item uses it up, shows a random fortune, and gives one weighted reward. (Example by Basd007.)
 ```yaml
     ANY_OBJECT:
-      # 1. Fortune message. 
+      # 1. Delayed Fortune "note" 
       - trigger: RIGHT_CLICK
         tool: OD_ITEM@fortunecookie
         delay: 1
@@ -152,7 +152,7 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
         - drop: [DEFAULT, CONTENTS]
           drops.keep: [DIAMOND, EMERALD, GOLD_INGOT, OD_ITEM@treasure_map]
 ```
-- Items use the normal item format, including enchantments/names and [custom items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items).
+- Items use the normal item format, including enchantments/names and [saved and plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items).
 - Use one or the other. If both are set, only **`drops.remove`** is used.
 - The filter only applies to items **dropped on the ground**. Items given straight to the player (**`flags: DROP_TO_INVENTORY`** or **`item_falls_on_ground: false`**) aren't filtered.
 

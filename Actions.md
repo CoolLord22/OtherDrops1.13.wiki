@@ -8,7 +8,7 @@ On this page: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · 
 ## What to drop
 
 ### Items
-Any item or block from the [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List). Enchantments, display name, lore, potion effects and more can be added (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#item-data)). Saved and custom items from other plugins work too (see [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items)).
+Any item (see [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items)). Blocks drop as their item: **`drop: STONE`** drops a stone item. Enchantments, display name, lore, potion effects and more can be added (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-data)). Saved and custom items from other plugins work too (see [Saved & plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items)).
 ```yaml
           drop: DIAMOND
           drop: DIAMOND_SWORD@!sharpness#5~&bExcalibur;&7Legendary
@@ -17,12 +17,14 @@ Any item or block from the [Material List](https://github.com/CoolLord22/OtherDr
           drop: NAMESPACE_ITEM@customrecipes:customlock
 ```
 
-### Mobs
-Any mob from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures), including [mob data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures#mob-data) such as a baby, a name or equipment. MythicMobs work here as well.
+### Mobs and vehicles
+Any mob from [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs), including [mob data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#mob-data) such as a baby, a name or equipment. MythicMobs work here as well.
 ```yaml
           drop: ZOMBIE
           drop: MYTHIC_MOB@SkeletalKnight
+          drop: VEHICLE_MINECART      # spawns a minecart (plain MINECART drops the item)
 ```
+> Vehicles need the **`VEHICLE_`** prefix to be spawned; see [Mobs → Vehicles](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#vehicles).
 
 ### Special drops
 
@@ -44,7 +46,7 @@ Any mob from [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creat
 |-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`[A, B, C]`**                         | **All** of the listed drops                                                                                                                                                                                        |
 | **`{A, B, C}`**                         | **One** of the listed drops, picked at random. If the pick is **`DEFAULT`**, or nothing is picked (shorthand chances under 100%), the vanilla drop happens. Add **`NOTHING`** as an entry to drop nothing instead. |
-| **`ANY_SWORD`**                         | One random item from a [group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List)                                                                                                                    |
+| **`ANY_SWORD`**                         | One random item from a [group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#groups)                                                                                                         |
 | **`EVERY_SWORD`** (or **`^ANY_SWORD`**) | Every item in a group                                                                                                                                                                                              |
 
 ```yaml
@@ -144,13 +146,13 @@ Puts dropped items straight into the player's inventory instead of on the ground
 # Tool actions
 These change the tool the player used: the item in whichever hand they used (main or off hand).
 
-| Key                     | Usage                                                                                                                                                                                                                                                                                                                                                             |
-|-------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`damagetool: N`**     | Removes **N** durability. Respects Unbreaking. The tool breaks when its durability runs out.                                                                                                                                                                                                                                                                      |
-| **`fixtool: N`**        | Repairs **N** durability, up to full. Ignored if **`damagetool`** is set.                                                                                                                                                                                                                                                                                         |
-| **`consumetool: N`**    | Takes **N** from the stack (Ex: uses up 1 from a stack of bones).                                                                                                                                                                                                                                                                                                 |
-| **`growtool: N`**       | Adds **N** to the stack. Ignored if **`consumetool`** is set.                                                                                                                                                                                                                                                                                                     |
-| **`replacetool: ITEM`** | Replaces the tool with another item. Add **`/q#N`** for a quantity (range allowed). Accepts normal items with enchantments/name/lore and [custom items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) (**`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**). The replacement is a brand new item: nothing carries over from the old tool. |
+| Key                     | Usage                                                                                                                                                                                                                                                                                                                                                                                    |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`damagetool: N`**     | Removes **N** durability. Respects Unbreaking. The tool breaks when its durability runs out.                                                                                                                                                                                                                                                                                             |
+| **`fixtool: N`**        | Repairs **N** durability, up to full. Ignored if **`damagetool`** is set.                                                                                                                                                                                                                                                                                                                |
+| **`consumetool: N`**    | Takes **N** from the stack (Ex: uses up 1 from a stack of bones).                                                                                                                                                                                                                                                                                                                        |
+| **`growtool: N`**       | Adds **N** to the stack. Ignored if **`consumetool`** is set.                                                                                                                                                                                                                                                                                                                            |
+| **`replacetool: ITEM`** | Replaces the tool with another item. Add **`/q#N`** for a quantity (range allowed). Accepts normal items with enchantments/name/lore and [saved and plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items) (**`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**). The replacement is a brand new item: nothing carries over from the old tool. |
 
 Any number from **N** can be a range (**`1-5`**) for a random amount.
 
@@ -199,7 +201,7 @@ Any number from **N** can be a range (**`1-5`**) for a random amount.
 ### `replacementblock`
 **Aliases:** `replaceblock`, `replace`
 
-Turns the target block into another block after the drop. Add a [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#block-states) to set things like a crop's growth stage or a cauldron's level.
+Turns the target block into another block after the drop. Add a [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#block-states) to set things like a crop's growth stage or a cauldron's level.
 ```yaml
     "WHEAT@[age=7]":                   # right-click with a hoe to harvest and replant
       - trigger: RIGHT_CLICK
@@ -211,7 +213,7 @@ Turns the target block into another block after the drop. Add a [block state](ht
       - drop: DIAMOND
         replacementblock: STONE
 ```
-> A fuller crop-harvesting example can be found at [Data Values](https://github.com/CoolLord22/OtherDrops1.13/wiki/Data-Values#example-harvesting-crops-with-a-hoe).
+> A fuller crop-harvesting example can be found at [Blocks](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#example-harvesting-crops-with-a-hoe).
 
 
 > **Timing:** on **`BREAK`** and **`BLOCK_PLACE`**, the new block is set **one tick later**, once Minecraft has finished breaking or placing. A placement still goes ahead (it's never undone); the placed block is then replaced. **`loc-offset`** doesn't move the replacement - it always replaces the target block.

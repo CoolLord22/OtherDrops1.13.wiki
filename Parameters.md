@@ -20,7 +20,7 @@ otherdrops:
           drop: RAW_IRON/1-2            # actions     (what)
           message: "&7You found some iron!"
 ```
-- The **target** is the key the list sits under. See [Material List](https://github.com/CoolLord22/OtherDrops1.13/wiki/Material-List), [Creatures](https://github.com/CoolLord22/OtherDrops1.13/wiki/Creatures) and [Custom Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Custom-Items) for valid targets.
+- The **target** is the key the list sits under. See [Targets & Tools](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools), [Blocks](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks), [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items) and [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs) for valid targets.
 - Each **`-`** starts a new, independent drop section. A target can have as many as you like.
 - Parameters can be written in any order. Parameter names are **case-sensitive** and must be spelled exactly as documented. A misspelled parameter is silently ignored.
 

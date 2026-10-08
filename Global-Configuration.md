@@ -2,7 +2,7 @@ This page covers **`plugins/OtherDrops/otherdrops-config.yml`**, which holds the
 
 On this page: [General](#general) · [Drops](#drops) · [Money](#money) · [Enchantments](#enchantments) · [Region protection](#region-protection) · [Mobs & spawning](#mobs--spawning) · [Miscellaneous](#miscellaneous) · [Known lists](#known-lists)
 
-The file is generated on first start. After changing it, run **`/od reload`** (see [Commands and Permissions](https://github.com/CoolLord22/OtherDrops1.13/wiki/Commands-and-Permissions)).
+The file is generated on first start. After changing it, run **`/od reload`** (see [Commands and Permissions](Commands-and-Permissions)).
 
 > If you are upgrading from an old version, OtherDrops will still read an old **`otherblocks-globalconfig.yml`** if no `otherdrops-config.yml` exists. An old **`plugins/OtherDrops_1.13`** folder is automatically copied into **`plugins/OtherDrops`** on startup and then deleted.
 
@@ -42,7 +42,7 @@ These decide whether a drop **replaces** the normal (vanilla) drop or is added *
 |-----------------------|---------|------------------------------------------------------------------------------|
 | **`money-precision`** | `2`     | Number of decimal places money drops are rounded to (also used in messages). |
 
-Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin. See [money](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#money).
+Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an economy plugin. See [money](Actions#money).
 
 # Enchantments
 | Key                                  | Default | Usage                                                                                                                                                                                                                                          |
@@ -64,14 +64,14 @@ Money requires [Vault](https://www.spigotmc.org/resources/vault.34315/) and an e
 | **`match_mob_by_name_only`**                | `true`  | Compare mob types by name rather than by internal type. Leave this alone unless told otherwise. *(not in the default file)*                                         |
 
 # Miscellaneous
-| Key                                     | Default      | Usage                                                                                                                                                                                              |
-|-----------------------------------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`action_radius`**                     | `10`         | Radius (in blocks) used by the `.radius` versions of actions such as **`message.radius`**, **`potioneffect.radius`**, **`damage.radius`**, and by **`sendto: RADIUS`**.                            |
-| **`override_explosion_cap`**            | `false`      | Explosions from the **`EXPLOSION`** [special event](https://github.com/CoolLord22/OtherDrops1.13/wiki/Special-Events) are capped at power 100 to protect the server. Set `true` to remove the cap. |
-| **`redstonewire_triggers_surrounding`** | `true`       | When redstone wire powers up or down, also fire **`POWER_UP`**/**`POWER_DOWN`** for the blocks around it. *(not in the default file)*                                                              |
-| **`enableblockto`**                     | `false`      | Let flowing water and lava fire the **`BREAK`** trigger for blocks they wash away (Ex: crops, torches). This runs very often, so use it carefully. *(not in the default file)*                     |
-| **`time_format`**                       | `HH:mm:ss`   | Format of the **`%time`** message variable. Uses Java's [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).                                             |
-| **`date_format`**                       | `yyyy/MM/dd` | Format of the **`%date`** message variable.                                                                                                                                                        |
+| Key                                     | Default      | Usage                                                                                                                                                                          |
+|-----------------------------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`action_radius`**                     | `10`         | Radius (in blocks) used by the `.radius` versions of actions such as **`message.radius`**, **`potioneffect.radius`**, **`damage.radius`**, and by **`sendto: RADIUS`**.        |
+| **`override_explosion_cap`**            | `false`      | Explosions from the **`EXPLOSION`** [special event](Special-Events) are capped at power 100 to protect the server. Set `true` to remove the cap.                               |
+| **`redstonewire_triggers_surrounding`** | `true`       | When redstone wire powers up or down, also fire **`POWER_UP`**/**`POWER_DOWN`** for the blocks around it. *(not in the default file)*                                          |
+| **`enableblockto`**                     | `false`      | Let flowing water and lava fire the **`BREAK`** trigger for blocks they wash away (Ex: crops, torches). This runs very often, so use it carefully. *(not in the default file)* |
+| **`time_format`**                       | `HH:mm:ss`   | Format of the **`%time`** message variable. Uses Java's [SimpleDateFormat](https://docs.oracle.com/javase/8/docs/api/java/text/SimpleDateFormat.html).                         |
+| **`date_format`**                       | `yyyy/MM/dd` | Format of the **`%date`** message variable.                                                                                                                                    |
 
 ## Advanced
 | Key                        | Default                | Usage                                                                      |

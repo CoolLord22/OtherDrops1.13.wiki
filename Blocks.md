@@ -1,4 +1,4 @@
-This page covers **blocks**: how to write them, block groups and tags, and block states (fully grown crops, full beehives, stairs facing a certain way…). Blocks are a type of **target** (something broken, clicked, placed, grown…). A block in a player's hand or in a **`drop:`** is an **item**: see [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items). For how names, groups and data work in general, see [Targets & Tools](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools).
+This page covers **blocks**: how to write them, block groups and tags, and block states (fully grown crops, full beehives, stairs facing a certain way…). Blocks are a type of **target** (something broken, clicked, placed, grown…). A block in a player's hand or in a **`drop:`** is an **item**: see [Items](Items). For how names, groups and data work in general, see [Targets & Tools](Targets-and-Tools).
 
 On this page: [Block names](#block-names) · [Block groups](#block-groups) · [Block tags](#block-tags) · [Block states](#block-states) · [Changing a block's state](#changing-a-blocks-state) · [Spawners](#spawners)
 
@@ -17,7 +17,7 @@ Use Minecraft's own block IDs, in any case. They're the same names as in **`/set
 > Some pre-1.13 names (Ex: **`GOLD_SPADE`**) still work for backwards compatibility, but always try to use the modern name.
 
 # Block groups
-Material groups match multiple blocks at once: as a **target**, a group matches any of its members. The same groups also work as [item groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-groups) in **`tool:`** and **`drop:`** (Ex: **`drop: ANY_LOGS`** drops one random log item).
+Material groups match multiple blocks at once: as a **target**, a group matches any of its members. The same groups also work as [item groups](Items#item-groups) in **`tool:`** and **`drop:`** (Ex: **`drop: ANY_LOGS`** drops one random log item).
 
 | Group                    | Contains                                          |
 |--------------------------|---------------------------------------------------|
@@ -105,7 +105,7 @@ BLOCK@[property=value,property=value]
 Earlier versions used numbers and short names after **`@`** (Ex: **`WHEAT@7`**, **`OAK_STAIRS@NORTH`**). These still work, but are **deprecated and will be removed** in a future version. OtherDrops logs a warning for each one when the config loads, with the new format to use (Ex: **`WHEAT@7`** → **`WHEAT@[age=7]`**).
 
 # Changing a block's state
-**[`replacementblock`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Actions#replacementblock)** action accepts the same format:
+**[`replacementblock`](Actions#replacementblock)** action accepts the same format:
 ```yaml
     "BEEHIVE@[honey_level=5]":
       - trigger: RIGHT_CLICK
@@ -146,7 +146,7 @@ The same pattern works for **`POTATOES`** (age 7), **`BEETROOTS`** (age 3) and *
 > Right-click is the better trigger for replanting. Harvesting by **breaking** the crop (with **`drop: DEFAULT`**) works too, but a player holding the mouse button can break the new seedling straight away, because crops break instantly.
 
 # Spawners
-**`SPAWNER@MOB`** matches a spawner of that mob type (Ex: **`SPAWNER@ZOMBIE`**). Use any name from [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs).
+**`SPAWNER@MOB`** matches a spawner of that mob type (Ex: **`SPAWNER@ZOMBIE`**). Use any name from [Mobs](Mobs).
 
 **`drop: THIS`** on a spawner or trial spawner gives a spawner item that keeps its mob, and on a beehive or bee nest keeps the bees and honey level, like Silk Touch.
 

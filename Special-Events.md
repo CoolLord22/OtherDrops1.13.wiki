@@ -35,7 +35,7 @@ Like every other action, the event only runs when the drop runs, so it respects 
 
 > `SHEAR`, `UNSHEAR`, `SHEARTOGGLE` and `DYE` only work when the target is a **`SHEEP`**. On any other target they are removed when the config loads.
 
-> Explosions are capped at power 100 unless **`override_explosion_cap`** is set to `true` in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration).
+> Explosions are capped at power 100 unless **`override_explosion_cap`** is set to `true` in the [Global Configuration](Global-Configuration).
 
 # Examples
 
@@ -51,7 +51,7 @@ Creepers have a 10% chance of exploding again when they die, without breaking an
 ```
 
 ## Rain dance
-Right-clicking a cauldron with a water bucket starts a 5 minute rainstorm.
+Right-clicking a cauldron with a water bucket starts a 5-minute rainstorm.
 ```yaml
     CAULDRON:
         - trigger: RIGHT_CLICK

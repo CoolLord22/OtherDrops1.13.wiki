@@ -1,4 +1,4 @@
-**Actions** decide *what happens* when a drop section runs: items or mobs appear, messages are sent, commands run, effects are applied, and so on. Every action is optional and independent. A section doesn't need a **`drop:`** at all; for example, a section with only **`message:`** just sends a message. See [Parameters](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters) for how a section is processed.
+**Actions** decide *what happens* when a drop section runs: items or mobs appear, messages are sent, commands run, effects are applied, and so on. Every action is optional and independent. A section doesn't need a **`drop:`** at all; for example, a section with only **`message:`** just sends a message. See [Parameters](Parameters) for how a section is processed.
 
 On this page: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · [Block actions](#block-actions) · [Message actions](#message-actions) · [Command actions](#command-actions) · [Player & mob actions](#player--mob-actions) · [Sound & visual actions](#sound--visual-actions) · [Timing](#timing) · [Variables](#variables) · [Targets](#targets)
 
@@ -8,7 +8,7 @@ On this page: [Drop actions](#drop-actions) · [Tool actions](#tool-actions) · 
 ## What to drop
 
 ### Items
-Any item (see [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items)). Blocks drop as their item: **`drop: STONE`** drops a stone item. Enchantments, display name, lore, potion effects and more can be added (see [Item data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-data)). Saved and custom items from other plugins work too (see [Saved & plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items)).
+Any item (see [Items](Items)). Blocks drop as their item: **`drop: STONE`** drops a stone item. Enchantments, display name, lore, potion effects and more can be added (see [Item data](Items#item-data)). Saved and custom items from other plugins work too (see [Saved & plugin items](Items#saved--plugin-items)).
 ```yaml
           drop: DIAMOND
           drop: DIAMOND_SWORD@!sharpness#5~&bExcalibur;&7Legendary
@@ -18,13 +18,13 @@ Any item (see [Items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items)).
 ```
 
 ### Mobs and vehicles
-Any mob from [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs), including [mob data](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#mob-data) such as a baby, a name or equipment. MythicMobs work here as well.
+Any mob from [Mobs](Mobs), including [mob data](Mobs#mob-data) such as a baby, a name or equipment. MythicMobs work here as well.
 ```yaml
           drop: ZOMBIE
           drop: MYTHIC_MOB@SkeletalKnight
           drop: VEHICLE_MINECART      # spawns a minecart (plain MINECART drops the item)
 ```
-> Vehicles need the **`VEHICLE_`** prefix to be spawned; see [Mobs → Vehicles](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#vehicles).
+> Vehicles need the **`VEHICLE_`** prefix to be spawned; see [Mobs → Vehicles](Mobs#vehicles).
 
 ### Special drops
 
@@ -34,11 +34,11 @@ Any mob from [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs), inc
 | **`NOTHING`**              | Nothing (removes the vanilla drop)                                                                                                                                                                                                                                                      |
 | **`DENY`**                 | Cancels the event entirely: the block isn't broken, the item isn't dropped, the mob isn't hurt, etc.                                                                                                                                                                                    |
 | **`THIS`** (or **`SELF`**) | The target itself, as the item you'd get with pick-block (Ex: redstone dust gives **`REDSTONE`**, a wall sign gives the sign, carrots give **`CARROT`**). Spawners and trial spawners keep their mob, and beehives and bee nests keep their bees and honey level, like with Silk Touch. |
-| **`CONTENTS`**             | The contents of the target (a chest's items, a mob's equipment, etc.). See [filtering with `drops.keep` / `drops.remove`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#content-filter).                                                                             |
-| **`XP`**                   | Experience orbs (use **`quantity:`** for the amount of XP). XP is added **on top of** the vanilla drop unless **`xp_overrides_default: true`** ([Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops)).                                  |
+| **`CONTENTS`**             | The contents of the target (a chest's items, a mob's equipment, etc.). See [filtering with `drops.keep` / `drops.remove`](Drop-Selection#content-filter).                                                                                                                               |
+| **`XP`**                   | Experience orbs (use **`quantity:`** for the amount of XP). XP is added **on top of** the vanilla drop unless **`xp_overrides_default: true`** ([Global Configuration](Global-Configuration#drops)).                                                                                    |
 | **`MONEY`**                | Money, given straight to the player (requires Vault; use **`quantity:`** for the amount). See also the [money](#money) action.                                                                                                                                                          |
 
-> By default, a custom drop **replaces** the vanilla drop. Use **`DEFAULT`** to keep it, or see [Override defaults](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#override-defaults).
+> By default, a custom drop **replaces** the vanilla drop. Use **`DEFAULT`** to keep it, or see [Override defaults](Global-Configuration#override-defaults).
 
 ### Lists and groups
 
@@ -46,7 +46,7 @@ Any mob from [Mobs](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs), inc
 |-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **`[A, B, C]`**                         | **All** of the listed drops                                                                                                                                                                                        |
 | **`{A, B, C}`**                         | **One** of the listed drops, picked at random. If the pick is **`DEFAULT`**, or nothing is picked (shorthand chances under 100%), the vanilla drop happens. Add **`NOTHING`** as an entry to drop nothing instead. |
-| **`ANY_SWORD`**                         | One random item from a [group](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#groups)                                                                                                         |
+| **`ANY_SWORD`**                         | One random item from a [group](Targets-and-Tools#groups)                                                                                                                                                           |
 | **`EVERY_SWORD`** (or **`^ANY_SWORD`**) | Every item in a group                                                                                                                                                                                              |
 
 ```yaml
@@ -69,7 +69,7 @@ How many to drop. A number or a range (a random amount each time).
 > **`quantity`** repeats the whole drop. With a list, the list is repeated: **`drop: [COAL, IRON_INGOT]`** with **`quantity: 2`** gives 2 coal and 2 iron, and **`drop: {COAL, IRON_INGOT}`** with **`quantity: 3`** makes 3 separate random picks.
 
 ### `chance`
-The chance that the section runs at all. See [chance](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#chance).
+The chance that the section runs at all. See [chance](Drop-Selection#chance).
 ```yaml
         - drop: DIAMOND
           chance: 5%
@@ -95,7 +95,7 @@ For a single drop, prefer **`quantity:`** and **`chance:`**. They're easier to r
 **Shorthand chance vs. `chance:`** — the section only counts as having run if **something** dropped. If every shorthand roll fails (for a single drop, or for every entry in a list), the whole section is skipped, just like a failed **`chance:`**: no messages, commands or other actions, and the vanilla drop is kept. The difference is *when* it's rolled:
 
 - **`chance:`** is rolled **first**, before anything else. A failed roll costs nothing.
-- The **shorthand chance** is rolled only when the section **runs**: after [weight / UNIQUE](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#weight) picked it, after any **`delay`**, and after **`itemrequirement`** items were taken and cooldowns started. A failed roll can still cost the player those, and a weighted pick can land on a section that then drops nothing.
+- The **shorthand chance** is rolled only when the section **runs**: after [weight / UNIQUE](Drop-Selection#weight) picked it, after any **`delay`**, and after **`itemrequirement`** items were taken and cooldowns started. A failed roll can still cost the player those, and a weighted pick can land on a section that then drops nothing.
 
 > In a **`{ }`** list, shorthand chances act as weights. If they add up to less than 100%, the rest of the time nothing is picked and the **vanilla drop** happens (to drop nothing instead, add **`NOTHING`** with the remaining chance: **`{DIAMOND/1/10%, EMERALD/1/30%, NOTHING/1/60%}`**). If they add up to more, each is picked in proportion. With no chances, every entry is equally likely.
 
@@ -117,7 +117,7 @@ For a single drop, prefer **`quantity:`** and **`chance:`**. They're easier to r
 </details>
 
 ### `dropspread`
-**`true`** drops items one by one (scattered, like lapis from lapis ore). **`false`** drops them as a single stack. A chance (Ex: **`50%`**) decides randomly each time. Defaults to **`default_dropspread`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops).
+**`true`** drops items one by one (scattered, like lapis from lapis ore). **`false`** drops them as a single stack. A chance (Ex: **`50%`**) decides randomly each time. Defaults to **`default_dropspread`** in the [Global Configuration](Global-Configuration#drops).
 
 > **`dropspread`** only decides whether **one** drop's stack is split up. **`quantity:`** repeats the whole drop, so each repeat is already a separate item on the ground, whatever **`dropspread`** says.
 
@@ -141,18 +141,18 @@ Moves the drop a random amount, up to **`X/Y/Z`** blocks in each direction.
 ```
 
 ### `flags: [DROP_TO_INVENTORY]`
-Puts dropped items straight into the player's inventory instead of on the ground. Items that don't fit fall on the ground. See [Flags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#flags).
+Puts dropped items straight into the player's inventory instead of on the ground. Items that don't fit fall on the ground. See [Flags](Conditions#flags).
 
 # Tool actions
 These change the tool the player used: the item in whichever hand they used (main or off hand).
 
-| Key                     | Usage                                                                                                                                                                                                                                                                                                                                                                                    |
-|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`damagetool: N`**     | Removes **N** durability. Respects Unbreaking. The tool breaks when its durability runs out.                                                                                                                                                                                                                                                                                             |
-| **`fixtool: N`**        | Repairs **N** durability, up to full. Ignored if **`damagetool`** is set.                                                                                                                                                                                                                                                                                                                |
-| **`consumetool: N`**    | Takes **N** from the stack (Ex: uses up 1 from a stack of bones).                                                                                                                                                                                                                                                                                                                        |
-| **`growtool: N`**       | Adds **N** to the stack. Ignored if **`consumetool`** is set.                                                                                                                                                                                                                                                                                                                            |
-| **`replacetool: ITEM`** | Replaces the tool with another item. Add **`/q#N`** for a quantity (range allowed). Accepts normal items with enchantments/name/lore and [saved and plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items) (**`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**). The replacement is a brand new item: nothing carries over from the old tool. |
+| Key                     | Usage                                                                                                                                                                                                                                                                                                                                  |
+|-------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **`damagetool: N`**     | Removes **N** durability. Respects Unbreaking. The tool breaks when its durability runs out.                                                                                                                                                                                                                                           |
+| **`fixtool: N`**        | Repairs **N** durability, up to full. Ignored if **`damagetool`** is set.                                                                                                                                                                                                                                                              |
+| **`consumetool: N`**    | Takes **N** from the stack (Ex: uses up 1 from a stack of bones).                                                                                                                                                                                                                                                                      |
+| **`growtool: N`**       | Adds **N** to the stack. Ignored if **`consumetool`** is set.                                                                                                                                                                                                                                                                          |
+| **`replacetool: ITEM`** | Replaces the tool with another item. Add **`/q#N`** for a quantity (range allowed). Accepts normal items with enchantments/name/lore and [saved and plugin items](Items#saved--plugin-items) (**`OD_ITEM@`**, **`MYTHIC_ITEM@`**, **`NAMESPACE_ITEM@`**). The replacement is a brand new item: nothing carries over from the old tool. |
 
 Any number from **N** can be a range (**`1-5`**) for a random amount.
 
@@ -201,7 +201,7 @@ Any number from **N** can be a range (**`1-5`**) for a random amount.
 ### `replacementblock`
 **Aliases:** `replaceblock`, `replace`
 
-Turns the target block into another block after the drop. Add a [block state](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#block-states) to set things like a crop's growth stage or a cauldron's level.
+Turns the target block into another block after the drop. Add a [block state](Blocks#block-states) to set things like a crop's growth stage or a cauldron's level.
 ```yaml
     "WHEAT@[age=7]":                   # right-click with a hoe to harvest and replant
       - trigger: RIGHT_CLICK
@@ -213,12 +213,12 @@ Turns the target block into another block after the drop. Add a [block state](ht
       - drop: DIAMOND
         replacementblock: STONE
 ```
-> A fuller crop-harvesting example can be found at [Blocks](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#example-harvesting-crops-with-a-hoe).
+> A fuller crop-harvesting example can be found at [Blocks](Blocks#example-harvesting-crops-with-a-hoe).
 
 
 > **Timing:** on **`BREAK`** and **`BLOCK_PLACE`**, the new block is set **one tick later**, once Minecraft has finished breaking or placing. A placement still goes ahead (it's never undone); the placed block is then replaced. **`loc-offset`** doesn't move the replacement - it always replaces the target block.
 
-> Only blocks are allowed unless **`allow_any_replacementblock`** is turned on in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#drops).
+> Only blocks are allowed unless **`allow_any_replacementblock`** is turned on in the [Global Configuration](Global-Configuration#drops).
 
 # Message actions
 
@@ -234,13 +234,13 @@ Sends a chat message. Supports **`&`** color codes and [variables](#variables). 
             - "&7The cave provides."
 ```
 
-| Key                  | Sent to                                                                                                                                                           |
-|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **`message`**        | The player who caused the event (alias: **`message.attacker`**)                                                                                                   |
-| **`message.victim`** | The target, if it's a player                                                                                                                                      |
-| **`message.radius`** | Every player within **`action_radius`** blocks (see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous)) |
-| **`message.world`**  | Every player in the same world                                                                                                                                    |
-| **`message.server`** | Every player on the server (aliases: **`message.global`**, **`message.all`**)                                                                                     |
+| Key                  | Sent to                                                                                                         |
+|----------------------|-----------------------------------------------------------------------------------------------------------------|
+| **`message`**        | The player who caused the event (alias: **`message.attacker`**)                                                 |
+| **`message.victim`** | The target, if it's a player                                                                                    |
+| **`message.radius`** | Every player within **`action_radius`** blocks (see [Global Configuration](Global-Configuration#miscellaneous)) |
+| **`message.world`**  | Every player in the same world                                                                                  |
+| **`message.server`** | Every player on the server (aliases: **`message.global`**, **`message.all`**)                                   |
 
 > Underscores in messages become spaces (**`Hello_world`** → **`Hello world`**). Use **`&_`** for a real underscore, and **`&&`** for a literal **`&`**.
 
@@ -337,7 +337,7 @@ Gives potion effects. Format: **`EFFECT@DURATION@LEVEL`**, where duration is in 
           potioneffect.remove: POISON                     # removes poison instead
           potioneffect.drop: REGENERATION                 # give regeneration to whatever entity was dropped
 ```
-- Duration defaults to 100 ticks (5 seconds) and level to I if left out.
+- Duration defaults to `100` ticks (5 seconds) and level to `I` if left out.
 - Any existing effect of the same type is replaced.
 - Add **`.remove`** to a key to **remove** the listed effects instead (Ex: **`potioneffect.victim.remove`**).
 - **`potioneffect.drop`** applies the effects to the mobs this section drops.
@@ -421,7 +421,7 @@ Plays a built-in world effect at the drop location, like smoke, mob spawner flam
 ### `event`
 **Alias:** `events`
 
-Explosions, lightning, weather, trees and sheep effects. See [Special Events](https://github.com/CoolLord22/OtherDrops1.13/wiki/Special-Events).
+Explosions, lightning, weather, trees and sheep effects. See [Special Events](Special-Events).
 
 # Timing
 
@@ -436,14 +436,14 @@ Waits this many ticks (20 ticks = 1 second) before the section's drop **and all 
 ```yaml
           delay: 20-100                      # somewhere between 1 and 5 seconds
 ```
-> Conditions are always checked straight away, not after the delay. **`itemrequirement`** items are taken and cooldowns start at the moment of the event (see [Conditions that change things](https://github.com/CoolLord22/OtherDrops1.13/wiki/Drop-Selection#conditions-that-change-things)).
+> Conditions are always checked straight away, not after the delay. **`itemrequirement`** items are taken and cooldowns start at the moment of the event (see [Conditions that change things](Drop-Selection#conditions-that-change-things)).
 
 > On **`BREAK`** and mob deaths, a delayed drop does **not** remove the vanilla drop (Ex: stone still drops cobblestone, on top of your drop). The vanilla drop is decided when the event happens, before the delayed drop has run.
 
 > **`PLAYER_RESPAWN`** always waits at least 1 tick. With **`RIGHT_CLICK`**, **`replacetool`** swaps the tool **1 tick after** the click, so the click itself still uses the old tool (Ex: an empty bucket isn't emptied as the water bucket it's turning into). Everything else in the section happens straight away.
 > 
 # Variables
-These can be used in messages, titles, boss bars and commands. Some also work in [cooldown](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown) names.
+These can be used in messages, titles, boss bars and commands. Some also work in [cooldown](Conditions#cooldown) names.
 
 | Variable                                                   | Replaced with                                                                                                                                                                                                |
 |------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -456,7 +456,7 @@ These can be used in messages, titles, boss bars and commands. Some also work in
 | **`%deathmessage`**                                        | The death message (player deaths only)                                                                                                                                                                       |
 | **`%uuid`**                                                | UUID of the target mob/player (or the mob that spawned, for **`MOB_SPAWN`**)                                                                                                                                 |
 | **`%loc.x`**, **`%loc.y`**, **`%loc.z`**, **`%loc.world`** | Where the event happened                                                                                                                                                                                     |
-| **`%date`** / **`%time`**                                  | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous))              |
+| **`%date`** / **`%time`**                                  | Current date and time (format set by **`date_format`** / **`time_format`** in the [Global Configuration](Global-Configuration#miscellaneous))                                                                |
 
 **Random text and numbers:**
 
@@ -479,15 +479,15 @@ These can be used in messages, titles, boss bars and commands. Some also work in
 # Targets
 Most actions accept a suffix that chooses who or where they apply to.
 
-| Suffix                                            | Applies to                                                                                                                                                                                                                                                                                    |
-|---------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| *(none)* or **`.attacker`**                       | The player or mob that caused the event (**`sound`**: the target's location)                                                                                                                                                                                                                  |
-| **`.victim`** (alias **`.target`**)               | The target: the mob or player hit, killed, clicked, etc.                                                                                                                                                                                                                                      |
-| **`.radius`**                                     | Every player within **`action_radius`** blocks of the event location: the target block or mob (for projectiles, where it **hit**, not where it was fired from). Default 10; see [Global Configuration](https://github.com/CoolLord22/OtherDrops1.13/wiki/Global-Configuration#miscellaneous)) |
-| **`.world`**                                      | Every player in the same world                                                                                                                                                                                                                                                                |
-| **`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server                                                                                                                                                                                                                                                                    |
-| **`.drop`**                                       | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)                                                                                                                                                                                                           |
-| **`.steal`**                                      | Moves money from the victim to the attacker (**`money`** only)                                                                                                                                                                                                                                |
+| Suffix                                            | Applies to                                                                                                                                                                                                                                  |
+|---------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *(none)* or **`.attacker`**                       | The player or mob that caused the event (**`sound`**: the target's location)                                                                                                                                                                |
+| **`.victim`** (alias **`.target`**)               | The target: the mob or player hit, killed, clicked, etc.                                                                                                                                                                                    |
+| **`.radius`**                                     | Every player within **`action_radius`** blocks of the event location: the target block or mob (for projectiles, where it **hit**, not where it was fired from). Default 10; see [Global Configuration](Global-Configuration#miscellaneous)) |
+| **`.world`**                                      | Every player in the same world                                                                                                                                                                                                              |
+| **`.server`** (aliases **`.global`**, **`.all`**) | Every player on the server                                                                                                                                                                                                                  |
+| **`.drop`**                                       | The mobs dropped by this section (**`potioneffect`** and **`particleeffect`** only)                                                                                                                                                         |
+| **`.steal`**                                      | Moves money from the victim to the attacker (**`money`** only)                                                                                                                                                                              |
 
 | Action                      | `.attacker`        | `.victim`        | `.radius`        | `.world`        | `.server`        | Other              |
 |-----------------------------|--------------------|------------------|------------------|-----------------|------------------|--------------------|

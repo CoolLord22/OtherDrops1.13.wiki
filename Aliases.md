@@ -2,7 +2,7 @@ This page explains aliases, an advanced YAML technique which can save you from h
 
 YAML allows you to use an advanced tool called "aliases". These tricks work in any config file that's written in YAML.
 
-Aliases allow you to define a string/list/number or even a whole block of data, give it a name and recall it later with just that name. You can even modify sub-sections of the data when recalling the alias.
+Aliases allow you to define a string/list/number or even a whole block of data, give it a name and recall it later with just that name. You can even modify subsections of the data when recalling the alias.
 
 Some examples follow:
 ## Simple Example

@@ -125,14 +125,14 @@ Dye colors: **`WHITE`**, **`ORANGE`**, **`MAGENTA`**, **`LIGHT_BLUE`**, **`YELLO
 # Equipment, health & names
 Mob data can also set equipment, maximum health and a custom name. These are most useful on **drops**, to spawn custom mobs.
 
-| Part                           | Format                                                                                                      | Example                                                                           |
-|--------------------------------|-------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
-| Equipment                      | **`eq:SLOT:ITEM`**                                                                                          | **`eq:head:DIAMOND_HELMET`**                                                      |
-| Equipment drop chance          | **`eq:SLOT:ITEM%CHANCE`**                                                                                   | **`eq:mainhand:IRON_SWORD%10`** (10% chance to drop it when killed; default 100%) |
+| Part                           | Format                                                    | Example                                                                           |
+|--------------------------------|-----------------------------------------------------------|-----------------------------------------------------------------------------------|
+| Equipment                      | **`eq:SLOT:ITEM`**                                        | **`eq:head:DIAMOND_HELMET`**                                                      |
+| Equipment drop chance          | **`eq:SLOT:ITEM%CHANCE`**                                 | **`eq:mainhand:IRON_SWORD%10`** (10% chance to drop it when killed; default 100%) |
 | Equipment with item data       | The item's own **`@`**, as in any [item](Items#item-data) | **`eq:head:LEATHER_HELMET@RED!protection#4`**                                     |
-| Enchanted equipment (shortcut) | Enchantments right after the item                                                                           | **`eq:head:DIAMOND_HELMET!protection#4!thorns#3`**                                |
-| Health                         | A number followed by **`hp`**                                                                               | **`40hp`** (20 hearts)                                                            |
-| Name                           | **`~`** and the name, at the **end**                                                                        | **`~&cZombie King`**                                                              |
+| Enchanted equipment (shortcut) | Enchantments right after the item                         | **`eq:head:DIAMOND_HELMET!protection#4!thorns#3`**                                |
+| Health                         | A number followed by **`hp`**                             | **`40hp`** (20 hearts)                                                            |
+| Name                           | **`~`** and the name, at the **end**                      | **`~&cZombie King`**                                                              |
 
 Slots: **`head`**, **`chest`**, **`legs`**, **`feet`**, **`mainhand`**, **`offhand`** (**`helmet`**, **`chestplate`**, **`leggings`** and **`boots`** also work). The item can be any item, including [saved items](Items#saved-items-od_item) (Ex: **`eq:mainhand:OD_ITEM@greatsword`**).
 
@@ -209,11 +209,11 @@ Players hit by the Skeletal Knight take 2 extra damage (ignores armor), and play
 ```
 
 # Players
-| Name                    | As a target                                                                                                                                                                                                        | As a tool                                        |
-|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|
+| Name                    | As a target                                                                                                                                                      | As a tool                                        |
+|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------|
 | **`PLAYER`**            | Any player: when they die, are hit, or for player triggers (**`PLAYER_JOIN`**, **`CONSUME_ITEM`**, **`FISH_CAUGHT`**…; see [Triggers](Triggers#player-triggers)) | Any player (Ex: for **`HIT`** on another player) |
-| **`PLAYER@name`**       | One specific player                                                                                                                                                                                                | One specific player                              |
-| **`PLAYERGROUP@group`** | Players in a permission group                                                                                                                                                                                      | Players in a permission group                    |
+| **`PLAYER@name`**       | One specific player                                                                                                                                              | One specific player                              |
+| **`PLAYERGROUP@group`** | Players in a permission group                                                                                                                                    | Players in a permission group                    |
 
 For player triggers, the item involved (the food eaten, the item dropped, the fishing rod) is the **tool**:
 ```yaml

@@ -1,4 +1,4 @@
-This page walks you through writing your own drops, from a single line up to complete sections with conditions and messages. It takes about ten minutes. After that, the reference pages ([Triggers](Triggers), [Conditions](Conditions), [Actions](Actions)…) cover every option in detail.
+This page walks you through writing your own drops, from a single line all the way up to complete sections with conditions and messages. It takes about ten minutes. After that, the reference pages ([Triggers](Triggers), [Conditions](Conditions), [Actions](Actions)…) cover every option in detail.
 
 On this page: [Where drops go](#where-your-drops-go) · [Your first drop](#your-first-drop) · [Building a section](#building-up-a-section) · [The normal drop](#what-happens-to-the-normal-drop) · [Testing](#testing-your-drops) · [Several items](#dropping-several-items) · [Quick format](#the-quick-format) · [Next steps](#next-steps)
 

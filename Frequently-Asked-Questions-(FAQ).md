@@ -9,7 +9,7 @@ Work through these in order. Most problems are found by step 2 or 3.
 3. **Check the names.** Look at the block (or hold the item) and run **`/od id`**; it prints the exact name, and for items the full config text. **`/od id mob`** does the same for the mob you're looking at.
     - Mobs that share a name with an item (**`CHICKEN`**, **`COD`**, **`SALMON`**, **`PUFFERFISH`**, **`TROPICAL_FISH`**) need **`CREATURE_`** in front: **`CREATURE_CHICKEN`**.
     - Blocks with a growth stage or other state need it written out: **`"WHEAT@[age=7]"`** is only fully grown wheat; plain **`WHEAT`** is any wheat.
-4. **If it is loaded properly, figure out why it didn't run.** Set **`verbosity: highest`** in **`otherdrops-config.yml`**, run **`/od reload`**, and try again. The console now shows each section OtherDrops checked and which condition stopped it (Ex: `Tool match = false`). Set verbosity back to **`normal`** afterwards.
+4. **If it is loaded properly, figure out why it didn't run.** Set **`verbosity: highest`** in **`otherdrops-config.yml`**, run **`/od reload`**, and try again. The console now shows each section OtherDrops checked and which condition stopped it (Ex: `Tool match = false`). Set verbosity back to **`normal`** afterward.
 5. **Check the trigger.** Without a specified **`trigger:`**, the section runs when a block is **broken** or a mob **dies** (`BREAK` trigger is default). Right-clicking, hitting, fishing and so on need their own trigger; see [Triggers](Triggers).
 
 > Still stuck? Join us on [Discord](https://discord.gg/eHBxk5q) and include the section from your config and the console output with **`verbosity: highest`**.
@@ -55,7 +55,7 @@ Check how the mob spawned: **`spawnedby: -SPAWNER`** (not from a spawner), or ma
 ---
 
 #### Does Fortune work with custom drops?
-Add **`fortune_enhance: true`** to the section. To require Silk Touch, put it in the tool: **`tool: DIAMOND_PICKAXE@silk_touch#1`**. By default a tool's enchantments must match **exactly**, so that wouldn't match a pickaxe that also has Efficiency; set **`enchantments_restrict_matching: false`** in the [Global Configuration](Global-Configuration#enchantments) to only require the listed ones.
+Add **`fortune_enhance: true`** to the section. To require Silk Touch, put it in the tool: **`tool: DIAMOND_PICKAXE@silk_touch#1`**. By default, a tool's enchantments must match **exactly**, so that wouldn't match a pickaxe that also has Efficiency; set **`enchantments_restrict_matching: false`** in the [Global Configuration](Global-Configuration#enchantments) to only require the listed ones.
 
 ---
 

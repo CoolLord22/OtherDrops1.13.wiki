@@ -1,6 +1,6 @@
 This page lists everything to check when updating an existing config to **OtherDrops 3.2.8**. Most old configs keep working: the old formats below still load, but log a **deprecation warning** that shows the new form. Update them when you can, since they'll be removed in a future version.
 
-On this page: [Old formats](#old-formats-still-work-for-now) · [Removed](#removed) · [Behaviour changes](#behaviour-changes-to-check) · [After updating](#after-updating)
+On this page: [Old formats](#old-formats-still-work-for-now) · [Removed](#removed) · [Behavior changes](#behavior-changes-to-check) · [After updating](#after-updating)
 
 # Old formats (still work for now)
 
@@ -24,8 +24,8 @@ On this page: [Old formats](#old-formats-still-work-for-now) · [Removed](#remov
 | A plain number on items without durability (**`STONE@3`**)                        | Nothing; it has no meaning on those items, and now logs a warning                                                                                              |
 | Pre-1.13 names (**`GOLD_SPADE`**, **`LEAVES@BIRCH`**, **`PROJECTILE_SNOW_BALL`**) | Minecraft's current names: **`GOLDEN_SHOVEL`**, **`BIRCH_LEAVES`**, **`PROJECTILE_SNOWBALL`**. See [Blocks](Blocks#block-names) and [Items](Items#item-names). |
 
-# Behaviour changes to check
-These don't produce warnings, so check whether your config relies on the old behaviour.
+# Behavior changes to check
+These don't produce warnings, so check whether your config relies on the old behavior.
 
 **Drops**
 - **`quantity:` rolls a drop's own chance once per repeat.** **`drop: IRON_INGOT/1/25%`** with **`quantity: 5`** now gives 0–5 iron instead of 0 or 5. For "all or nothing", put the amount in the drop: **`IRON_INGOT/5/25%`**.

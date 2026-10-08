@@ -1,12 +1,12 @@
-**This page has moved.** Blocks, items and mobs now each have their own page, with an overview on [Targets & Tools](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools).
+**This page has moved.** Blocks, items and mobs now each have their own page, with an overview on [Targets & Tools](Targets-and-Tools).
 
-| You were looking for                                | It's now on                                                                                                                                                                             |
-|-----------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Block and item names                                | [Blocks → Block names](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#block-names) · [Items → Item names](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-names) |
-| Material groups (**`ANY_…`**)                       | [Block groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#block-groups) · [Item groups](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-groups)              |
-| Tag groups (**`TAG_…`**)                            | [Block tags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Blocks#block-tags) · [Item tags](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#item-tags)                      |
-| Special targets (**`ANY`**, **`ANY_BLOCK_EXCEPT`**) | [Targets & Tools → Wildcards](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#wildcards)                                                                            |
-| Vehicles (boats, minecarts)                         | [Mobs → Vehicles](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#vehicles)                                                                                                      |
-| Players as targets or tools                         | [Mobs → Players](https://github.com/CoolLord22/OtherDrops1.13/wiki/Mobs#players)                                                                                                        |
-| Special tools (damage, explosions)                  | [Targets & Tools → Causes](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#causes-damage-projectiles--explosions)                                                   |
-| Projectiles                                         | [Targets & Tools → Projectiles](https://github.com/CoolLord22/OtherDrops1.13/wiki/Targets-and-Tools#projectiles)                                                                        |
+| You were looking for                                | It's now on                                                                         |
+|-----------------------------------------------------|-------------------------------------------------------------------------------------|
+| Block and item names                                | [Blocks → Block names](Blocks#block-names) · [Items → Item names](Items#item-names) |
+| Material groups (**`ANY_…`**)                       | [Block groups](Blocks#block-groups) · [Item groups](Items#item-groups)              |
+| Tag groups (**`TAG_…`**)                            | [Block tags](Blocks#block-tags) · [Item tags](Items#item-tags)                      |
+| Special targets (**`ANY`**, **`ANY_BLOCK_EXCEPT`**) | [Targets & Tools → Wildcards](Targets-and-Tools#wildcards)                          |
+| Vehicles (boats, minecarts)                         | [Mobs → Vehicles](Mobs#vehicles)                                                    |
+| Players as targets or tools                         | [Mobs → Players](Mobs#players)                                                      |
+| Special tools (damage, explosions)                  | [Targets & Tools → Causes](Targets-and-Tools#causes-damage-projectiles--explosions) |
+| Projectiles                                         | [Targets & Tools → Projectiles](Targets-and-Tools#projectiles)                      |

@@ -1,4 +1,4 @@
-When several drop sections match the same event, these parameters decide **which** of them actually run. For the full processing order, see [How a drop is processed](https://github.com/CoolLord22/OtherDrops1.13/wiki/Parameters#how-a-drop-is-processed).
+When several drop sections match the same event, these parameters decide **which** of them actually run. For the full processing order, see [How a drop is processed](Parameters#how-a-drop-is-processed).
 
 On this page: [chance](#chance) · [weight](#weight) · [UNIQUE](#unique) · [exclusive](#exclusive-removed) · [Drop groups](#drop-groups) · [Content filter](#content-filter) · [Conditions that change things](#conditions-that-change-things)
 
@@ -38,7 +38,7 @@ Every break drops **one** of these: 1 diamond 70% of the time, 2 diamonds 25%, 5
 
 - Weights are **relative**, not percentages. **`70/25/5`** works the same as **`14/5/1`**. The chance of a section is its weight divided by the total weight of all matching weighted sections.
 - Only sections that **passed** their chance and conditions take part. If a section's conditions fail, its weight is ignored for that event and the others share the odds.
-- Weighting applies to the sections **directly under the same target** (or directly inside the same [drop group](#drop-groups)). A group's own **`weight`** competes with the sections around it.
+- Weighting applies to the sections **directly under the same target** (or directly inside the same [drop group](#drop-groups)). A group's own **`weight`** competes with the surrounding sections.
 
 > ⚠️ When any matching section in a list has a **`weight`**, **every matching section without one is skipped** (a warning is logged). Put unweighted drops for the same target inside their own [drop group](#drop-groups), or give them a weight too.
 
@@ -152,7 +152,7 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
         - drop: [DEFAULT, CONTENTS]
           drops.keep: [DIAMOND, EMERALD, GOLD_INGOT, OD_ITEM@treasure_map]
 ```
-- Items use the normal item format, including enchantments/names and [saved and plugin items](https://github.com/CoolLord22/OtherDrops1.13/wiki/Items#saved--plugin-items).
+- Items use the normal item format, including enchantments/names and [saved and plugin items](Items#saved--plugin-items).
 - Use one or the other. If both are set, only **`drops.remove`** is used.
 - The filter only applies to items **dropped on the ground**. Items given straight to the player (**`flags: DROP_TO_INVENTORY`** or **`item_falls_on_ground: false`**) aren't filtered.
 
@@ -160,10 +160,10 @@ Right-clicking with a saved fortune cookie item uses it up, shows a random fortu
 # Conditions that change things
 Most conditions only *look* at something. Two also *change* something:
 
-| Condition                                                                                                               | Side effect                               |
-|-------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
-| **[`itemrequirement`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#itemrequirement)** (with a quantity) | Removes items from the player's inventory |
-| **[`cooldown`](https://github.com/CoolLord22/OtherDrops1.13/wiki/Conditions#cooldown)** / **`globalcooldown`**          | Starts the cooldown timer                 |
+| Condition                                                             | Side effect                               |
+|-----------------------------------------------------------------------|-------------------------------------------|
+| **[`itemrequirement`](Conditions#itemrequirement)** (with a quantity) | Removes items from the player's inventory |
+| **[`cooldown`](Conditions#cooldown)** / **`globalcooldown`**          | Starts the cooldown timer                 |
 
 These side effects only happen for sections that **actually run**. While checking, OtherDrops only looks: it notes which items it found and whether the cooldown is free. Once every section has been checked and [weight](#weight) / [UNIQUE](#unique) have picked what runs, the items are taken and the cooldowns started for those sections only.
 
@@ -177,7 +177,7 @@ These side effects only happen for sections that **actually run**. While checkin
 A few details:
 
 - **Section order doesn't matter.** One section taking an item can't stop another section in the same event from seeing it. For example, a section with **`tool: OD_ITEM@fortunecookie`** still matches even if a different section uses up that cookie.
-- **Two sections can't spend the same item.** If two sections both need the player's last diamond, the first one to run takes it and the other one is cancelled. The same goes for two sections sharing a cooldown name: only the first one runs.
+- **Two sections can't spend the same item.** If two sections both need the player's last diamond, the first one to run takes it and the other one is canceled. The same goes for two sections sharing a cooldown name: only the first one runs.
 - **`delay` doesn't postpone it.** Items are taken and cooldowns start at the moment of the event. A delayed drop still takes the item the player had when they clicked, even if they switch items before the drop happens.
 - **Drop groups:** an **`itemrequirement`** or **`cooldown`** on a [drop group](#drop-groups) is applied once, when the first of its drops runs. If none of its drops run, nothing is taken.
 
